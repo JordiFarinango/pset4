@@ -1,0 +1,20 @@
+datasources:
+  postgres:
+    url: jdbc:postgresql://postgres:5432/kestra
+    driver-class-name: org.postgresql.Driver
+    username: kestra
+    password: "${POSTGRES_PASSWORD}"
+    maximum-pool-size: 12
+kestra:
+  server:
+    basic-auth:
+      username: "${KESTRA_ADMIN_EMAIL}"
+      password: "${KESTRA_ADMIN_PASSWORD}"
+  repository: {type: postgres}
+  queue: {type: postgres}
+  storage:
+    type: local
+    local: {base-path: /home/kestra/storage}
+  tasks:
+    tmp-dir: {path: /tmp/kestra-wd/tmp}
+  url: "${KESTRA_PUBLIC_URL}"

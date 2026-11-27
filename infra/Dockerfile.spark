@@ -1,0 +1,11 @@
+FROM apache/spark:3.5.8-scala2.12-java17-python3-ubuntu
+USER root
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp
+RUN install -d -m 0750 -o 185 -g 185 /gold /spark-out \
+    && touch /gold/.volume /spark-out/.volume
+COPY infra/runner.py infra/exchange.py ./infra/
+COPY config/contrato_v1.json config/generacion_v1.json ./config/
+COPY spark/ ./spark/
+USER 185:185
+ENTRYPOINT ["python3", "-m", "spark.worker"]

@@ -1,0 +1,12 @@
+{
+  "verificado_en_utc": "2026-11-27T00:35:08.343278+00:00",
+  "query_id": "01c8ae12-030a-1f57-0013-16ae000bb336",
+  "snapshot_sha256": "c6b64ce3fb2a4306ad4080f8397862a90ea2f7a469aad9e7e9bd203cfc880487",
+  "referencia": "tests/fixtures/obt_pset3.parquet",
+  "referencia_sha256": "f32228ef8521d99308f08d58295d7176157df17eee045b0fd52607c18f95b4fd",
+  "claves": 12000,
+  "columnas": 20,
+  "diferencias": 0,
+  "huella_canonica_v1": "2b7d72b7735e63c83e8763ca131468bf0687c1ec24b100cd969de95064e69c55",
+  "huella_tipificada": "7c20cd264356dcea1f7c3718f83451a352740a7bc65d5daf5b7b3ae027d298a5"
+}

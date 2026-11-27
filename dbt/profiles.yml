@@ -1,0 +1,20 @@
+pset4:
+  target: synthetic
+  outputs:
+    synthetic:
+      type: snowflake
+      account: "{{ env_var('PSET4_DBT_ACCOUNT') }}"
+      user: PSET4_ETL_USER
+      role: PSET4_ETL_ROLE
+      database: PSET4_SINTETICO
+      warehouse: PSET4_ETL_WH
+      schema: BRONZE
+      private_key_path: "{{ env_var('DBT_ENV_SECRET_PRIVATE_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_PRIVATE_KEY_PASSPHRASE') }}"
+      session_parameters:
+        TIMEZONE: UTC
+        STATEMENT_TIMEOUT_IN_SECONDS: 90
+        QUERY_TAG: "{{ env_var('PSET4_DBT_QUERY_TAG') }}"
+      threads: 1
+      connect_retries: 0
+      reuse_connections: true

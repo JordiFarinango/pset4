@@ -1,0 +1,137 @@
+name: pset4-synthetic
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "5m"
+    max-file: "2"
+
+x-worker: &worker
+  user: "185:185"
+  init: true
+  read_only: true
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 128
+  stop_grace_period: 30s
+  logging: *logging
+
+services:
+  postgres:
+    image: postgres:18.6-bookworm
+    env_file:
+      - path: "${PSET4_POSTGRES_ENV:-/etc/pset4/postgres.env}"
+        format: raw
+    environment:
+      POSTGRES_USER: kestra
+      POSTGRES_DB: kestra
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    command: ["postgres", "-c", "shared_buffers=48MB", "-c", "max_connections=40"]
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks: [state]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 80
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "kestra", "-d", "kestra"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+    logging: *logging
+
+  kestra:
+    image: kestra/kestra:v2.0.9
+    user: "1000:1000"
+    env_file:
+      - path: "${PSET4_POSTGRES_ENV:-/etc/pset4/postgres.env}"
+        format: raw
+      - path: "${PSET4_KESTRA_ENV:-/etc/pset4/kestra.env}"
+        format: raw
+    environment:
+      KESTRA_PUBLIC_URL: "http://127.0.0.1:${PSET4_HTTP_PORT:-8085}/"
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx608m -XX:ActiveProcessorCount=2"
+      TZ: UTC
+    command: ["server", "standalone", "--config", "/etc/kestra/application.yaml"]
+    ports:
+      - "127.0.0.1:${PSET4_HTTP_PORT:-8085}:8080"
+    volumes:
+      - ./kestra/application.yaml:/etc/kestra/application.yaml:ro
+      - kestra_data:/home/kestra
+    networks: [ui, state, bridge_control, spark_control]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1400m
+    cpus: 1.5
+    pids_limit: 180
+    depends_on:
+      postgres: {condition: service_healthy}
+      bridge: {condition: service_healthy}
+      spark: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 60s
+    logging: *logging
+
+  bridge:
+    <<: *worker
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.bridge
+    environment:
+      PSET4_ENABLE_SNOWFLAKE: "${PSET4_ENABLE_SNOWFLAKE:-0}"
+      PSET4_WRITE_COHORTS: "${PSET4_WRITE_COHORTS:-}"
+    volumes:
+      - gold_exchange:/gold
+      - spark_exchange:/spark-out:ro
+      - type: bind
+        source: "${PSET4_SNOWFLAKE_DIR:-/etc/pset4/snowflake}"
+        target: /run/pset4-snowflake
+        read_only: true
+        bind: {create_host_path: false}
+    tmpfs:
+      - /tmp:rw,nosuid,size=128m,mode=1777
+    networks: [bridge_control, snowflake_egress]
+    mem_limit: 640m
+    cpus: 1.0
+    healthcheck: &worker-health
+      test: ["CMD", "python3", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8090/health', timeout=2).close()"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+
+  spark:
+    <<: *worker
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.spark
+    environment:
+      SPARK_LOCAL_IP: "127.0.0.1"
+      SPARK_LOCAL_DIRS: /tmp/spark-local
+      PYSPARK_PYTHON: python3
+    volumes:
+      - gold_exchange:/gold:ro
+      - spark_exchange:/spark-out
+    tmpfs:
+      - /tmp:rw,nosuid,size=192m,mode=1777
+    networks: [spark_control]
+    mem_limit: 1200m
+    cpus: 2.0
+    healthcheck: *worker-health
+
+networks:
+  ui:
+  state: {internal: true}
+  bridge_control: {internal: true}
+  spark_control: {internal: true}
+  snowflake_egress:
+
+volumes:
+  postgres_data:
+  kestra_data:
+  gold_exchange:
+  spark_exchange:

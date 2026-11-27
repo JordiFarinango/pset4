@@ -1,0 +1,38 @@
+{
+  "src/sinteticos.py": {
+    "origen": "src/sinteticos.py",
+    "sha256": "b4596f57c102b31cf1b5de9f1f1109270a37ef8fa27a961c5207ad8294b72c58"
+  },
+  "src/contratos.py": {
+    "origen": "src/contratos.py",
+    "sha256": "d26d54ef28ef37976ec0d089bedf06de5278eb9eee8963f1fd30e8c70d30073b"
+  },
+  "config/generacion_v1.json": {
+    "origen": "config/generacion_v1.json",
+    "sha256": "f17c66563bea6e928a28f8dfbc72b1a675dd4bbda7b9300c285890e0a4838b38"
+  },
+  "config/obt_schema_pset3_v1.json": {
+    "origen": "config/obt_schema_pset3_v1.json",
+    "sha256": "6e0d293944af55a8fcb3b69d54ae900b13978a80894799f3419e7a6c4a4cde34"
+  },
+  "data/synthetic_v1/manifest.json": {
+    "origen": "data/synthetic_v1/manifest.json",
+    "sha256": "06304c20ae0bedcdf7dfa4f1127c4b68664a246f4df1b25e877965db8afae597"
+  },
+  "data/synthetic_v1/obligaciones.parquet": {
+    "origen": "data/synthetic_v1/obligaciones.parquet",
+    "sha256": "344f102a58ae67312952c9266c542b9eab47836867db49186ca52a910e4c7b7b"
+  },
+  "data/synthetic_v1/movimientos.parquet": {
+    "origen": "data/synthetic_v1/movimientos.parquet",
+    "sha256": "4f48f0fa3b4da38c0555bec037e8f9007caed2cb71c8b35a9fcfaf3b146752eb"
+  },
+  "data/synthetic_v1/partitions.json": {
+    "origen": "data/synthetic_v1/partitions.json",
+    "sha256": "d4a7839bf9bdc17e8c000ff76bd3f0f30bbdf63347a57440caf36e394ad4ab40"
+  },
+  "tests/fixtures/obt_pset3.parquet": {
+    "origen": "data/synthetic_v1/obt.parquet",
+    "sha256": "f32228ef8521d99308f08d58295d7176157df17eee045b0fd52607c18f95b4fd"
+  }
+}

@@ -1,0 +1,619 @@
+{
+  "query_id": "01c8ae12-030a-1f57-0013-16ae000bb336",
+  "huella_canonica_v1": "2b7d72b7735e63c83e8763ca131468bf0687c1ec24b100cd969de95064e69c55",
+  "poblacion": {
+    "filas": 12000,
+    "perfil": {
+      "LOTE_ID": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 1
+      },
+      "OBLIGACION_ID": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 12000
+      },
+      "ANIO_FISCAL": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 6
+      },
+      "FECHA_EMISION_DECLARADA": {
+        "tipo_snowflake_normalizado": "timestamp[us, tz=UTC]",
+        "tipo_pandas": "datetime64[us, UTC]",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 2180
+      },
+      "TOTAL_CENT": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 6545
+      },
+      "IMPORTE_PRINCIPAL": {
+        "tipo_snowflake_normalizado": "decimal128(16, 2)",
+        "tipo_pandas": "object",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 6545
+      },
+      "TOTAL_OBLIGACION_DECLARADO": {
+        "tipo_snowflake_normalizado": "decimal128(16, 2)",
+        "tipo_pandas": "object",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 6545
+      },
+      "AVALUO_SIMULADO": {
+        "tipo_snowflake_normalizado": "decimal128(16, 2)",
+        "tipo_pandas": "object",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 11991
+      },
+      "AREA_M2": {
+        "tipo_snowflake_normalizado": "decimal128(16, 2)",
+        "tipo_pandas": "object",
+        "nulos": 438,
+        "nulos_pct": 3.65,
+        "distintos_no_nulos": 9892
+      },
+      "ZONA_SIMULADA": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 3
+      },
+      "USO_PREDIO": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 3
+      },
+      "CANAL_NOTIFICACION": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 231,
+        "nulos_pct": 1.925,
+        "distintos_no_nulos": 3
+      },
+      "PLAZO_DIAS_SIMULADO": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 3
+      },
+      "DATA_CLASSIFICATION": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 1
+      },
+      "GENERATOR_VERSION": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 1
+      },
+      "PAGADO_90_CENT": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 5064
+      },
+      "SALDO_90_CENT": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 4753
+      },
+      "LABEL_AVAILABLE_AT": {
+        "tipo_snowflake_normalizado": "timestamp[us, tz=UTC]",
+        "tipo_pandas": "datetime64[us, UTC]",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 2180
+      },
+      "TARGET_NO_PAGADA_90D": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 2
+      },
+      "N_MOVIMIENTOS": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 12
+      }
+    },
+    "cohortes": {
+      "2019": {
+        "filas": 2000,
+        "positivas": 1157,
+        "negativas": 843,
+        "positivas_pct": 57.85
+      },
+      "2020": {
+        "filas": 2000,
+        "positivas": 1099,
+        "negativas": 901,
+        "positivas_pct": 54.95
+      },
+      "2021": {
+        "filas": 2000,
+        "positivas": 1098,
+        "negativas": 902,
+        "positivas_pct": 54.9
+      },
+      "2022": {
+        "filas": 2000,
+        "positivas": 1152,
+        "negativas": 848,
+        "positivas_pct": 57.6
+      },
+      "2023": {
+        "filas": 2000,
+        "positivas": 1156,
+        "negativas": 844,
+        "positivas_pct": 57.8
+      },
+      "2024": {
+        "filas": 2000,
+        "positivas": 1203,
+        "negativas": 797,
+        "positivas_pct": 60.15
+      }
+    }
+  },
+  "desarrollo": {
+    "filas": 9510,
+    "cohortes": {
+      "2019": {
+        "filas": 2000,
+        "positivas": 1157,
+        "negativas": 843,
+        "positivas_pct": 57.85
+      },
+      "2020": {
+        "filas": 2000,
+        "positivas": 1099,
+        "negativas": 901,
+        "positivas_pct": 54.95
+      },
+      "2021": {
+        "filas": 2000,
+        "positivas": 1098,
+        "negativas": 902,
+        "positivas_pct": 54.9
+      },
+      "2022": {
+        "filas": 2000,
+        "positivas": 1152,
+        "negativas": 848,
+        "positivas_pct": 57.6
+      },
+      "2023": {
+        "filas": 1510,
+        "positivas": 858,
+        "negativas": 652,
+        "positivas_pct": 56.82119205
+      }
+    },
+    "perfil": {
+      "LOTE_ID": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 1
+      },
+      "OBLIGACION_ID": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 9510
+      },
+      "ANIO_FISCAL": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 5
+      },
+      "FECHA_EMISION_DECLARADA": {
+        "tipo_snowflake_normalizado": "timestamp[us, tz=UTC]",
+        "tipo_pandas": "datetime64[us, UTC]",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 1726
+      },
+      "TOTAL_CENT": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 5661
+      },
+      "IMPORTE_PRINCIPAL": {
+        "tipo_snowflake_normalizado": "decimal128(16, 2)",
+        "tipo_pandas": "object",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 5661
+      },
+      "TOTAL_OBLIGACION_DECLARADO": {
+        "tipo_snowflake_normalizado": "decimal128(16, 2)",
+        "tipo_pandas": "object",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 5661
+      },
+      "AVALUO_SIMULADO": {
+        "tipo_snowflake_normalizado": "decimal128(16, 2)",
+        "tipo_pandas": "object",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 9504
+      },
+      "AREA_M2": {
+        "tipo_snowflake_normalizado": "decimal128(16, 2)",
+        "tipo_pandas": "object",
+        "nulos": 367,
+        "nulos_pct": 3.85909569,
+        "distintos_no_nulos": 8049
+      },
+      "ZONA_SIMULADA": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 3
+      },
+      "USO_PREDIO": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 3
+      },
+      "CANAL_NOTIFICACION": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 190,
+        "nulos_pct": 1.99789695,
+        "distintos_no_nulos": 3
+      },
+      "PLAZO_DIAS_SIMULADO": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 3
+      },
+      "DATA_CLASSIFICATION": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 1
+      },
+      "GENERATOR_VERSION": {
+        "tipo_snowflake_normalizado": "string",
+        "tipo_pandas": "str",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 1
+      },
+      "PAGADO_90_CENT": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 4331
+      },
+      "SALDO_90_CENT": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 3972
+      },
+      "LABEL_AVAILABLE_AT": {
+        "tipo_snowflake_normalizado": "timestamp[us, tz=UTC]",
+        "tipo_pandas": "datetime64[us, UTC]",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 1726
+      },
+      "TARGET_NO_PAGADA_90D": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 2
+      },
+      "N_MOVIMIENTOS": {
+        "tipo_snowflake_normalizado": "int64",
+        "tipo_pandas": "int64",
+        "nulos": 0,
+        "nulos_pct": 0.0,
+        "distintos_no_nulos": 12
+      }
+    },
+    "estadistica": {
+      "TOTAL_OBLIGACION_DECLARADO": {
+        "count": 9510.0,
+        "mean": 54.07810726,
+        "std": 52.32466646,
+        "min": 12.94,
+        "5%": 17.32,
+        "25%": 25.34,
+        "50%": 38.105,
+        "75%": 63.3675,
+        "95%": 142.684,
+        "99%": 257.1182,
+        "max": 1098.16,
+        "asimetria": 5.29390461
+      },
+      "AVALUO_SIMULADO": {
+        "count": 9510.0,
+        "mean": 35065.14464774,
+        "std": 43603.91141734,
+        "min": 782.32,
+        "5%": 4432.938,
+        "25%": 11113.905,
+        "50%": 21757.25,
+        "75%": 42803.1925,
+        "95%": 108900.964,
+        "99%": 204267.9033,
+        "max": 905130.76,
+        "asimetria": 5.29389016
+      },
+      "AREA_M2": {
+        "count": 9143.0,
+        "mean": 207.43475993,
+        "std": 205.92901807,
+        "min": 20.0,
+        "5%": 38.8,
+        "25%": 86.3,
+        "50%": 151.77,
+        "75%": 255.225,
+        "95%": 560.458,
+        "99%": 1057.5042,
+        "max": 3657.89,
+        "asimetria": 4.16455373
+      },
+      "PLAZO_DIAS_SIMULADO": {
+        "count": 9510.0,
+        "mean": 40.25078864,
+        "std": 11.67611095,
+        "min": 30.0,
+        "5%": 30.0,
+        "25%": 30.0,
+        "50%": 30.0,
+        "75%": 45.0,
+        "95%": 60.0,
+        "99%": 60.0,
+        "max": 60.0,
+        "asimetria": 0.61630831
+      }
+    },
+    "categorias": {
+      "ZONA_SIMULADA": {
+        "Z1": {
+          "filas": 3804,
+          "porcentaje": 40.0
+        },
+        "Z2": {
+          "filas": 3621,
+          "porcentaje": 38.07570978
+        },
+        "Z3": {
+          "filas": 2085,
+          "porcentaje": 21.92429022
+        }
+      },
+      "USO_PREDIO": {
+        "RESIDENCIAL": {
+          "filas": 6635,
+          "porcentaje": 69.76866456
+        },
+        "COMERCIAL": {
+          "filas": 1938,
+          "porcentaje": 20.3785489
+        },
+        "MIXTO": {
+          "filas": 937,
+          "porcentaje": 9.85278654
+        }
+      },
+      "CANAL_NOTIFICACION": {
+        "PAPEL": {
+          "filas": 3738,
+          "porcentaje": 39.30599369
+        },
+        "DIGITAL": {
+          "filas": 3376,
+          "porcentaje": 35.49947424
+        },
+        "PRESENCIAL": {
+          "filas": 2206,
+          "porcentaje": 23.19663512
+        },
+        "(faltante)": {
+          "filas": 190,
+          "porcentaje": 1.99789695
+        }
+      }
+    },
+    "outliers": {
+      "TOTAL_OBLIGACION_DECLARADO": {
+        "observados": 9510,
+        "limite_iqr_inferior": -31.70125,
+        "limite_iqr_superior": 120.40875,
+        "extremos_iqr": 682,
+        "extremos_z": 165
+      },
+      "AVALUO_SIMULADO": {
+        "observados": 9510,
+        "limite_iqr_inferior": -36420.02625,
+        "limite_iqr_superior": 90337.12375,
+        "extremos_iqr": 682,
+        "extremos_z": 165
+      },
+      "AREA_M2": {
+        "observados": 9143,
+        "limite_iqr_inferior": -167.0875,
+        "limite_iqr_superior": 508.6125,
+        "extremos_iqr": 573,
+        "extremos_z": 159
+      },
+      "PLAZO_DIAS_SIMULADO": {
+        "observados": 9510,
+        "limite_iqr_inferior": 7.5,
+        "limite_iqr_superior": 67.5,
+        "extremos_iqr": 0,
+        "extremos_z": 0
+      }
+    },
+    "pearson": {
+      "TOTAL_OBLIGACION_DECLARADO": {
+        "TOTAL_OBLIGACION_DECLARADO": 1.0,
+        "AVALUO_SIMULADO": 1.0,
+        "AREA_M2": 0.7647433,
+        "PLAZO_DIAS_SIMULADO": -0.01198534,
+        "TARGET_NO_PAGADA_90D": 0.01707758
+      },
+      "AVALUO_SIMULADO": {
+        "TOTAL_OBLIGACION_DECLARADO": 1.0,
+        "AVALUO_SIMULADO": 1.0,
+        "AREA_M2": 0.76474317,
+        "PLAZO_DIAS_SIMULADO": -0.01198562,
+        "TARGET_NO_PAGADA_90D": 0.0170777
+      },
+      "AREA_M2": {
+        "TOTAL_OBLIGACION_DECLARADO": 0.7647433,
+        "AVALUO_SIMULADO": 0.76474317,
+        "AREA_M2": 1.0,
+        "PLAZO_DIAS_SIMULADO": -0.01424188,
+        "TARGET_NO_PAGADA_90D": 0.01288948
+      },
+      "PLAZO_DIAS_SIMULADO": {
+        "TOTAL_OBLIGACION_DECLARADO": -0.01198534,
+        "AVALUO_SIMULADO": -0.01198562,
+        "AREA_M2": -0.01424188,
+        "PLAZO_DIAS_SIMULADO": 1.0,
+        "TARGET_NO_PAGADA_90D": -0.00263768
+      },
+      "TARGET_NO_PAGADA_90D": {
+        "TOTAL_OBLIGACION_DECLARADO": 0.01707758,
+        "AVALUO_SIMULADO": 0.0170777,
+        "AREA_M2": 0.01288948,
+        "PLAZO_DIAS_SIMULADO": -0.00263768,
+        "TARGET_NO_PAGADA_90D": 1.0
+      }
+    },
+    "spearman": {
+      "TOTAL_OBLIGACION_DECLARADO": {
+        "TOTAL_OBLIGACION_DECLARADO": 1.0,
+        "AVALUO_SIMULADO": 0.99999997,
+        "AREA_M2": 0.80362739,
+        "PLAZO_DIAS_SIMULADO": -0.01374614,
+        "TARGET_NO_PAGADA_90D": 0.00614511
+      },
+      "AVALUO_SIMULADO": {
+        "TOTAL_OBLIGACION_DECLARADO": 0.99999997,
+        "AVALUO_SIMULADO": 1.0,
+        "AREA_M2": 0.80362887,
+        "PLAZO_DIAS_SIMULADO": -0.01375168,
+        "TARGET_NO_PAGADA_90D": 0.00614565
+      },
+      "AREA_M2": {
+        "TOTAL_OBLIGACION_DECLARADO": 0.80362739,
+        "AVALUO_SIMULADO": 0.80362887,
+        "AREA_M2": 1.0,
+        "PLAZO_DIAS_SIMULADO": -0.01221786,
+        "TARGET_NO_PAGADA_90D": 0.008505
+      },
+      "PLAZO_DIAS_SIMULADO": {
+        "TOTAL_OBLIGACION_DECLARADO": -0.01374614,
+        "AVALUO_SIMULADO": -0.01375168,
+        "AREA_M2": -0.01221786,
+        "PLAZO_DIAS_SIMULADO": 1.0,
+        "TARGET_NO_PAGADA_90D": -0.00013076
+      },
+      "TARGET_NO_PAGADA_90D": {
+        "TOTAL_OBLIGACION_DECLARADO": 0.00614511,
+        "AVALUO_SIMULADO": 0.00614565,
+        "AREA_M2": 0.008505,
+        "PLAZO_DIAS_SIMULADO": -0.00013076,
+        "TARGET_NO_PAGADA_90D": 1.0
+      }
+    },
+    "n_pares": {
+      "TOTAL_OBLIGACION_DECLARADO": {
+        "TOTAL_OBLIGACION_DECLARADO": 9510,
+        "AVALUO_SIMULADO": 9510,
+        "AREA_M2": 9143,
+        "PLAZO_DIAS_SIMULADO": 9510,
+        "TARGET_NO_PAGADA_90D": 9510
+      },
+      "AVALUO_SIMULADO": {
+        "TOTAL_OBLIGACION_DECLARADO": 9510,
+        "AVALUO_SIMULADO": 9510,
+        "AREA_M2": 9143,
+        "PLAZO_DIAS_SIMULADO": 9510,
+        "TARGET_NO_PAGADA_90D": 9510
+      },
+      "AREA_M2": {
+        "TOTAL_OBLIGACION_DECLARADO": 9143,
+        "AVALUO_SIMULADO": 9143,
+        "AREA_M2": 9143,
+        "PLAZO_DIAS_SIMULADO": 9143,
+        "TARGET_NO_PAGADA_90D": 9143
+      },
+      "PLAZO_DIAS_SIMULADO": {
+        "TOTAL_OBLIGACION_DECLARADO": 9510,
+        "AVALUO_SIMULADO": 9510,
+        "AREA_M2": 9143,
+        "PLAZO_DIAS_SIMULADO": 9510,
+        "TARGET_NO_PAGADA_90D": 9510
+      },
+      "TARGET_NO_PAGADA_90D": {
+        "TOTAL_OBLIGACION_DECLARADO": 9510,
+        "AVALUO_SIMULADO": 9510,
+        "AREA_M2": 9143,
+        "PLAZO_DIAS_SIMULADO": 9510,
+        "TARGET_NO_PAGADA_90D": 9510
+      }
+    }
+  },
+  "hallazgos": [
+    "Importe con asimetría 5.29, 682 extremos por IQR y 165 por Z. Mantener log1p y conservar las observaciones extremas.",
+    "Área y canal con 367 y 190 faltantes. Mantener mediana de train para área y una categoría explícita para canal ausente.",
+    "Spearman entre avalúo e importe = 1.00000. Mantener avalúo fuera de las ocho features para evitar duplicar la señal del importe.",
+    [
+      "Proporción positiva entre 54.9% y 57.9% por cohorte elegible. Conservar CV temporal y reportar AP junto con prevalencia."
+    ]
+  ]
+}

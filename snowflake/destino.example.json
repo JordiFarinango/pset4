@@ -1,0 +1,9 @@
+{
+  "account": "<ORGANIZACION-CUENTA>",
+  "account_locator": "<LOCALIZADOR_DEVUELTO_POR_CURRENT_ACCOUNT>",
+  "database": "PSET4_SINTETICO",
+  "role": "PSET4_ETL_ROLE",
+  "warehouse": "PSET4_ETL_WH",
+  "user": "PSET4_ETL_USER",
+  "classification": "SYNTHETIC"
+}

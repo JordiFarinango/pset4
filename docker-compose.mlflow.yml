@@ -1,0 +1,43 @@
+name: pset4-tracking
+
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0-full@sha256:a8459ca08b1e8a0dc287b4e226d4f2338f56052d7e2d333a4aa5891be0670919
+    entrypoint: ["mlflow", "server"]
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --backend-store-uri
+      - sqlite:////backend/tracking.db
+      - --serve-artifacts
+      - --artifacts-destination
+      - /artifacts
+    environment:
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+      MLFLOW_DISABLE_TELEMETRY: "true"
+      DO_NOT_TRACK: "true"
+    ports: ["127.0.0.1:5004:5000"]
+    volumes:
+      - mlflow_backend:/backend
+      - mlflow_artifacts:/artifacts
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 96
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+
+volumes:
+  mlflow_backend:
+  mlflow_artifacts:

@@ -1,0 +1,133 @@
+id: ingesta
+namespace: pset4.sintetico
+description: "Validación o reconstrucción por cohorte desde las obligaciones y movimientos v1."
+concurrency:
+  limit: 1
+  behavior: QUEUE
+variables:
+  prueba_retry_habilitada: false
+inputs:
+  - id: modo
+    type: SELECT
+    defaults: validar
+    values: [validar, cargar, reconciliar]
+  - id: cohortes
+    type: ARRAY
+    itemType: INT
+    defaults: [2019, 2020, 2021, 2022, 2023, 2024]
+  - id: prueba_retry
+    type: BOOL
+    defaults: false
+  - id: verificar_ventanas
+    type: BOOL
+    defaults: false
+tasks:
+  - id: retry_controlado
+    type: io.kestra.plugin.scripts.shell.Commands
+    runIf: "{{ vars.prueba_retry_habilitada and inputs.prueba_retry and inputs.modo == 'validar' and (inputs.cohortes | toJson) == '[2019]' }}"
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - |
+        if [ "{{ taskrun.attemptsCount }}" -eq 0 ]; then
+          printf '%s\n' 'FALLO_TRANSITORIO_PRUEBA_UNICA (EX_TEMPFAIL 75)' >&2
+          exit 75
+        fi
+        printf '%s\n' 'RETRY_KESTRA_RECUPERADO'
+    retry:
+      type: constant
+      maxAttempts: 2
+      interval: PT10S
+  - id: periodos
+    type: io.kestra.plugin.core.flow.Loop
+    values: "{{ inputs.cohortes | toJson }}"
+    concurrencyLimit: 1
+    transmitFailed: true
+    breakWhen: "{{ iteration.state == 'FAILED' }}"
+    tasks:
+      - id: raw
+        type: io.kestra.plugin.core.http.Request
+        runIf: "{{ inputs.modo != 'reconciliar' }}"
+        uri: http://bridge:8090/raw
+        method: POST
+        timeout: PT12M
+        retry:
+          type: constant
+          maxAttempts: 2
+          interval: PT10S
+        options:
+          followRedirects: false
+          retryOnStatusCodes: "[]"
+          retry:
+            type: constant
+            maxAttempts: 1
+            interval: PT1S
+          timeout: {connectTimeout: PT5S, readIdleTimeout: PT11M}
+        body: >-
+          {"ejecucion":"{{ execution.id }}","cohorte":{{ item.value }},"modo":{{ inputs.modo | toJson }}}
+      - id: dbt_gold
+        type: io.kestra.plugin.core.http.Request
+        runIf: "{{ inputs.modo == 'cargar' }}"
+        uri: http://bridge:8090/dbt-export
+        method: POST
+        timeout: PT12M
+        options:
+          followRedirects: false
+          timeout: {connectTimeout: PT5S, readIdleTimeout: PT11M}
+        body: >-
+          {"ejecucion":"{{ execution.id }}","cohorte":{{ item.value }},"modo":"cargar"}
+      - id: spark
+        type: io.kestra.plugin.core.http.Request
+        runIf: "{{ inputs.modo == 'cargar' }}"
+        uri: http://spark:8090/spark
+        method: POST
+        timeout: PT5M
+        options:
+          followRedirects: false
+          timeout: {connectTimeout: PT5S, readIdleTimeout: PT4M30S}
+        body: >-
+          {"ejecucion":"{{ execution.id }}","cohorte":{{ item.value }},"modo":"cargar"}
+      - id: publicar
+        type: io.kestra.plugin.core.http.Request
+        runIf: "{{ inputs.modo == 'cargar' }}"
+        uri: http://bridge:8090/publish
+        method: POST
+        timeout: PT12M
+        options:
+          followRedirects: false
+          timeout: {connectTimeout: PT5S, readIdleTimeout: PT11M}
+        body: >-
+          {"ejecucion":"{{ execution.id }}","cohorte":{{ item.value }},"modo":"cargar"}
+      - id: verificar
+        type: io.kestra.plugin.core.http.Request
+        runIf: "{{ inputs.modo == 'reconciliar' or (inputs.modo == 'cargar' and inputs.verificar_ventanas) }}"
+        uri: http://bridge:8090/verify-window
+        method: POST
+        timeout: PT5M
+        options:
+          followRedirects: false
+          timeout: {connectTimeout: PT5S, readIdleTimeout: PT4M30S}
+        body: >-
+          {"ejecucion":"{{ execution.id }}","cohorte":{{ item.value }},"modo":{{ inputs.modo | toJson }}}
+triggers:
+  - id: revision_mensual
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 3 1 * *"
+    timezone: America/Guayaquil
+    recoverMissedSchedules: NONE
+    lateMaximumDelay: PT20M
+    inputs:
+      modo: validar
+      cohortes: [2019]
+  - id: demostracion_acotada
+    type: io.kestra.plugin.core.trigger.Schedule
+    disabled: true
+    cron: "* * * * *"
+    timezone: UTC
+    recoverMissedSchedules: NONE
+    lateMaximumDelay: PT1M
+    when: "{{ false }}"
+    stopAfter: [SUCCESS, FAILED, WARNING, KILLED, CANCELLED]
+    inputs:
+      modo: validar
+      cohortes: [2019]

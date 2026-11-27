@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: eventos_sinteticos
+    database: PSET4_SINTETICO
+    schema: RAW
+    tables:
+      - name: obligaciones
+      - name: movimientos
+      - name: ledger_particiones

@@ -1,0 +1,56 @@
+{
+  "version": "pset4-synthetic-v1",
+  "classification": "SYNTHETIC",
+  "generator": "mc-eventos-v1",
+  "types": {
+    "text": {"snowflake": "VARCHAR", "arrow": "string", "spark": "string"},
+    "int": {"snowflake": "NUMBER(38,0)", "arrow": "int64", "spark": "bigint"},
+    "decimal": {"snowflake": "NUMBER(16,2)", "arrow": "decimal128(16,2)", "spark": "decimal(16,2)"},
+    "utc": {"snowflake": "TIMESTAMP_TZ(6)", "arrow": "timestamp[us, tz=UTC]", "spark": "timestamp"}
+  },
+  "keys": {
+    "obligaciones": ["LOTE_ID", "OBLIGACION_ID"],
+    "movimientos": ["LOTE_ID", "OBLIGACION_ID", "MOVIMIENTO_ID"],
+    "obt": ["LOTE_ID", "OBLIGACION_ID"]
+  },
+  "obligaciones": [
+    ["LOTE_ID", "text", false],
+    ["OBLIGACION_ID", "text", false],
+    ["ANIO_FISCAL", "int", false],
+    ["FECHA_EMISION_DECLARADA", "utc", false],
+    ["TOTAL_CENT", "int", false],
+    ["IMPORTE_PRINCIPAL", "decimal", false],
+    ["TOTAL_OBLIGACION_DECLARADO", "decimal", false],
+    ["AVALUO_SIMULADO", "decimal", false],
+    ["AREA_M2", "decimal", true],
+    ["ZONA_SIMULADA", "text", false],
+    ["USO_PREDIO", "text", false],
+    ["CANAL_NOTIFICACION", "text", true],
+    ["PLAZO_DIAS_SIMULADO", "int", false],
+    ["DATA_CLASSIFICATION", "text", false],
+    ["GENERATOR_VERSION", "text", false]
+  ],
+  "movimientos": [
+    ["LOTE_ID", "text", false],
+    ["OBLIGACION_ID", "text", false],
+    ["MOVIMIENTO_ID", "text", false],
+    ["FECHA_EVENTO", "utc", false],
+    ["IMPORTE_CENT", "int", false],
+    ["TIPO_EVENTO", "text", false]
+  ],
+  "obt_derivadas": [
+    ["PAGADO_90_CENT", "int", false],
+    ["SALDO_90_CENT", "int", false],
+    ["LABEL_AVAILABLE_AT", "utc", false],
+    ["TARGET_NO_PAGADA_90D", "int", true],
+    ["N_MOVIMIENTOS", "int", false]
+  ],
+  "categories": {
+    "ZONA_SIMULADA": ["Z1", "Z2", "Z3"],
+    "USO_PREDIO": ["RESIDENCIAL", "COMERCIAL", "MIXTO"],
+    "CANAL_NOTIFICACION": ["DIGITAL", "PAPEL", "PRESENCIAL"],
+    "PLAZO_DIAS_SIMULADO": [30, 45, 60],
+    "TIPO_EVENTO": ["PAGO", "REVERSO", "ADMINISTRATIVO"],
+    "TARGET_NO_PAGADA_90D": [0, 1]
+  }
+}

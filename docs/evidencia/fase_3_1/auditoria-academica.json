@@ -1,0 +1,196 @@
+{
+  "documentos": [
+    {
+      "archivo": "CD_PSet_3.pdf",
+      "sha256": "dcf6288038dd1983d07112f79848cebd687f7f661b3f034b550e8b4e016f186d"
+    },
+    {
+      "archivo": "CD-PSet-4.pdf",
+      "sha256": "f354204512cfd1c73268936608b5de3fcd64be85367ac10f24b995af1babe7c7"
+    },
+    {
+      "archivo": "PSet3_memo_Farinango_Andrango.pdf",
+      "sha256": "2073a3079ece4b2f9f5e5a9bb45eb10c015c6dc58a23d06d1668a1fbafc92f6c"
+    },
+    {
+      "archivo": "PSet1_memo_Farinango_Andrango_corregido.pdf",
+      "sha256": "5cbf1b02a4a08508749a933072d56a19db2f0f1a6f0b389e0a147476714fbe7a"
+    }
+  ],
+  "identidad_corridas_disjunta": true,
+  "original": {
+    "archivo": "runs_originales.jsonl",
+    "sha256": "ad13b7548c6c22784dbea3bcce7b997a184f1b77856b1f0c292a092ebeb84f17",
+    "origen": "LOCAL_PARQUET",
+    "huella_datos": "2b7d72b7735e63c83e8763ca131468bf0687c1ec24b100cd969de95064e69c55",
+    "corridas": 396,
+    "ids_distintos": 396,
+    "estados": {
+      "FINISHED": 394,
+      "FAILED": 2
+    },
+    "hijas": 383,
+    "metricas": 8192,
+    "tags": {
+      "pset3.phase": {
+        "tuning": 363,
+        "baseline_candidates": 28,
+        "final_selection": 2,
+        "foundation_candidate": 3
+      },
+      "pset3.family": {
+        "lineal_regularizada": 126,
+        "bagging": 125,
+        "red_neuronal": 126,
+        "boosting": 4,
+        "baseline_ingenuo": 4,
+        "kernel_svm": 4,
+        "baseline_regla": 4,
+        "tabular_foundation": 3
+      },
+      "pset3.role": {
+        "tuning_fold": 270,
+        "tuning_configuration": 90,
+        "cv_fold": 23,
+        "champion": 1,
+        "None": 8,
+        "tuning_parent": 3,
+        "challenger": 1
+      },
+      "git.sha": {
+        "UNAVAILABLE_PSET3_NOT_VERSIONED": 396
+      },
+      "git.head_observed": {
+        "None": 396
+      },
+      "pset3.code_version": {
+        "sha256:72f1728373264c78c2b543e509388017cb69adf25e696ef1c44527d670b174fc": 360,
+        "sha256:679356ec2be34e7b59360d894dda196a066a4bef1a351664b33783501acea6e5": 28,
+        "sha256:7c4f24ac6d617e381169635da9f1a7c6c3f342c8d25636e98fdff2d6bd704ae4": 2,
+        "None": 3,
+        "sha256:a10ef2c8a4e7c7bb7363035fba97be9072a02e80c8c13d109f5a13b7ffc02514": 3
+      }
+    },
+    "inicio_utc": "2026-11-18T03:12:29.928000+00:00",
+    "fin_utc": "2026-11-18T03:42:36.573000+00:00",
+    "ids_fallidos": [
+      "6e848340d3804eceab6672fc84a59ebf",
+      "b7c4e87d0d374625a2e1ab111f0821f1"
+    ]
+  },
+  "complementario": {
+    "archivo": "defaults_snowflake_runs.jsonl",
+    "sha256": "74380ecc82935a5c467def45426d912971e719f8a2b077a253b260a3802d72d1",
+    "origen": "SNOWFLAKE",
+    "huella_datos": "2b7d72b7735e63c83e8763ca131468bf0687c1ec24b100cd969de95064e69c55",
+    "corridas": 42,
+    "ids_distintos": 42,
+    "estados": {
+      "FAILED": 6,
+      "FINISHED": 36
+    },
+    "hijas": 39,
+    "metricas": 715,
+    "tags": {
+      "pset3.phase": {
+        "new_candidates": 42
+      },
+      "pset3.family": {
+        "aggregate": 3,
+        "baseline_ingenuo": 5,
+        "baseline_regla": 5,
+        "lineal_regularizada": 5,
+        "bagging": 5,
+        "boosting": 9,
+        "red_neuronal": 5,
+        "kernel_svm": 5
+      },
+      "pset3.role": {
+        "None": 42
+      },
+      "git.sha": {
+        "UNAVAILABLE_WORKTREE_DIRTY": 42
+      },
+      "git.head_observed": {
+        "91eebdfc7a8b5b3000a56fc3d7878403c241c02d": 42
+      },
+      "pset3.code_version": {
+        "sha256:c6eb5419273aec091195b189b60fc14e4f412948f1b6d9e4efd733f0e53f7f97": 23,
+        "sha256:148052068ae68d172e390973d5216ff47d5be4614dc238f43327d836efc9943d": 6,
+        "sha256:b078bf4abed7fd09af967b6f9ef442f394d8789295e36ceeeb6a66ac466ba7a5": 13
+      }
+    },
+    "inicio_utc": "2026-11-20T05:34:53.477000+00:00",
+    "fin_utc": "2026-11-20T05:50:32.079000+00:00",
+    "ids_fallidos": [
+      "69e64ee094034809a02ea1e410a74fc7",
+      "8b6574258187474e8f7bcf7572490120",
+      "c41f3a3442844d5ab7a86e8825f27870",
+      "ca57bf8c346e48aab8323e88c24b74e5",
+      "d95c8c89ead84af693cc7a3a2b46a6a4",
+      "dcffabf2562c4bee97445fc55a71286c"
+    ],
+    "lecturas_snowflake": [
+      {
+        "query_id": "01c887ee-030a-0263-0013-16ae0007b022",
+        "read_at_utc": "2026-11-20T05:34:52.853405+00:00",
+        "table": "\"PSET3_SINTETICO\".\"EXPERIMENTOS\".\"OBT_PREDIAL_2B7D72B7735E\""
+      },
+      {
+        "query_id": "01c887f5-030a-0263-0013-16ae0007b02a",
+        "read_at_utc": "2026-11-20T05:42:04.616697+00:00",
+        "table": "\"PSET3_SINTETICO\".\"EXPERIMENTOS\".\"OBT_PREDIAL_2B7D72B7735E\""
+      },
+      {
+        "query_id": "01c887fb-010a-0265-0013-16ae00079052",
+        "read_at_utc": "2026-11-20T05:47:45.448125+00:00",
+        "table": "\"PSET3_SINTETICO\".\"EXPERIMENTOS\".\"OBT_PREDIAL_2B7D72B7735E\""
+      }
+    ],
+    "modelos_inventariados": 28,
+    "configuraciones_comparadas_csv": 7,
+    "metricas_holdout": 0
+  },
+  "csv_original_validado": {
+    "filas": 396,
+    "metricas": 8192,
+    "tolerancia_absoluta": 1e-12
+  },
+  "notebooks_historicos": [
+    {
+      "archivo": "01_eda.ipynb",
+      "sha256": "2908ab05c710a253131c365857537b7619505a561b2b4c77eef623464f1c8efe",
+      "celdas_codigo": 4,
+      "celdas_ejecutadas": 4,
+      "errores": 0
+    },
+    {
+      "archivo": "02_features.ipynb",
+      "sha256": "9f4c556ed2b2dbdc1d5415bc59499d63ab41127532338f76cc7f4018a51b2b0f",
+      "celdas_codigo": 3,
+      "celdas_ejecutadas": 3,
+      "errores": 0
+    },
+    {
+      "archivo": "03_baseline_candidatos.ipynb",
+      "sha256": "47a66deced5f5ad133f3c87b2d37ea8e378866d90224caa204ecb1405a351b8f",
+      "celdas_codigo": 4,
+      "celdas_ejecutadas": 4,
+      "errores": 0
+    },
+    {
+      "archivo": "04_tuning.ipynb",
+      "sha256": "b9943b9b2835fba4d3fca5bdef4e132251ef9fdcff2091fddc6adc6720030811",
+      "celdas_codigo": 3,
+      "celdas_ejecutadas": 3,
+      "errores": 0
+    },
+    {
+      "archivo": "05_seleccion.ipynb",
+      "sha256": "f1126beaa5c41502befea85e4f815c4f6b8227d824c49b07cc11ee2246150286",
+      "celdas_codigo": 3,
+      "celdas_ejecutadas": 3,
+      "errores": 0
+    }
+  ]
+}

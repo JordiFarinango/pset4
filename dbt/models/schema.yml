@@ -1,0 +1,24 @@
+version: 2
+models:
+  - name: dim_fecha
+    description: "Una fila por fecha calendario UTC. Roles emisión y evento."
+    columns:
+      - name: fecha_key
+        data_tests: [unique, not_null]
+  - name: dim_contexto_sintetico
+    description: "Una fila por combinación de zona, uso y canal sintéticos. Se conserva canal nulo."
+    columns:
+      - name: contexto_key
+        data_tests: [unique, not_null]
+  - name: fct_obligaciones
+    description: "Una fila por (LOTE_ID, OBLIGACION_ID) en todas las cohortes confirmadas."
+    columns:
+      - name: fecha_emision_key
+        data_tests: [not_null]
+      - name: contexto_key
+        data_tests: [not_null]
+  - name: fct_movimientos
+    description: "Una fila por (LOTE_ID, MOVIMIENTO_ID). FK (LOTE_ID, OBLIGACION_ID) a FCT_OBLIGACIONES."
+    columns:
+      - name: fecha_evento_key
+        data_tests: [not_null]

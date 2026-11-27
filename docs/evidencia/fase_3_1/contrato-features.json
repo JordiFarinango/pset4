@@ -1,0 +1,315 @@
+{
+  "query_id": "01c8ae12-030a-1f57-0013-16ae000bb336",
+  "huella_canonica_v1": "2b7d72b7735e63c83e8763ca131468bf0687c1ec24b100cd969de95064e69c55",
+  "instante_prediccion": "emision UTC",
+  "horizonte_inclusivo_dias": 90,
+  "maduracion_dias": 91,
+  "target": "TARGET_NO_PAGADA_90D",
+  "features": [
+    {
+      "feature": "LOG_IMPORTE_EMISION",
+      "insumo OBT": "TOTAL_OBLIGACION_DECLARADO",
+      "regla": "log1p",
+      "disponibilidad": "Importe declarado al emitir"
+    },
+    {
+      "feature": "LOG_AREA_M2",
+      "insumo OBT": "AREA_M2",
+      "regla": "log1p",
+      "disponibilidad": "Área del predio registrada al emitir"
+    },
+    {
+      "feature": "PLAZO_DIAS_SIMULADO",
+      "insumo OBT": "PLAZO_DIAS_SIMULADO",
+      "regla": "identidad",
+      "disponibilidad": "Plazo académico fijado al emitir"
+    },
+    {
+      "feature": "MES_EMISION_SIN",
+      "insumo OBT": "FECHA_EMISION_DECLARADA",
+      "regla": "sin(2π mes UTC / 12)",
+      "disponibilidad": "Estacionalidad de emisión"
+    },
+    {
+      "feature": "MES_EMISION_COS",
+      "insumo OBT": "FECHA_EMISION_DECLARADA",
+      "regla": "cos(2π mes UTC / 12)",
+      "disponibilidad": "Continuidad diciembre–enero"
+    },
+    {
+      "feature": "ZONA_SIMULADA",
+      "insumo OBT": "ZONA_SIMULADA",
+      "regla": "one-hot en train",
+      "disponibilidad": "Zona académica del predio"
+    },
+    {
+      "feature": "USO_PREDIO",
+      "insumo OBT": "USO_PREDIO",
+      "regla": "one-hot en train",
+      "disponibilidad": "Uso del predio al emitir"
+    },
+    {
+      "feature": "CANAL_NOTIFICACION",
+      "insumo OBT": "CANAL_NOTIFICACION",
+      "regla": "one-hot en train",
+      "disponibilidad": "Canal asignado al emitir"
+    }
+  ],
+  "columnas_excluidas": [
+    "ANIO_FISCAL",
+    "AVALUO_SIMULADO",
+    "DATA_CLASSIFICATION",
+    "GENERATOR_VERSION",
+    "IMPORTE_PRINCIPAL",
+    "LABEL_AVAILABLE_AT",
+    "LOTE_ID",
+    "N_MOVIMIENTOS",
+    "OBLIGACION_ID",
+    "PAGADO_90_CENT",
+    "SALDO_90_CENT",
+    "TARGET_NO_PAGADA_90D",
+    "TOTAL_CENT"
+  ],
+  "preprocesamiento": {
+    "numericas": "mediana + StandardScaler",
+    "categoricas": "imputación constante + one-hot",
+    "categoria_nula": "__MISSING__",
+    "categoria_inedita": "bloque de ceros"
+  },
+  "control_target": {
+    "eventos_dia_90": 83,
+    "eventos_dia_91": 81,
+    "reversos_dentro_del_horizonte": 260,
+    "etiquetas_inmaduras": 0
+  },
+  "rechazo_columnas": {
+    "FECHA_EVENTO": true,
+    "N_MOVIMIENTOS": true,
+    "TARGET_NO_PAGADA_90D": true,
+    "ESTADO_ACTUAL": true,
+    "GENERATOR_VERSION": true,
+    "LABEL_AVAILABLE_AT": true,
+    "SALDO_ACTUAL": true,
+    "PAGADO_90_CENT": true,
+    "AVALUO_SIMULADO": true,
+    "ANIO_FISCAL": true,
+    "TOTAL_CENT": true,
+    "OBLIGACION_ID": true,
+    "SALDO_90_CENT": true,
+    "FECHA_PAGO": true,
+    "DATA_CLASSIFICATION": true,
+    "LOTE_ID": true,
+    "IMPORTE_PRINCIPAL": true
+  },
+  "controles": [
+    "proyección invariante a valores excluidos",
+    "rechazo de duplicados, ausencias e infinitos",
+    "ajuste verificado contra estadísticas y vocabulario de train",
+    "transformación reproducible"
+  ],
+  "folds": [
+    {
+      "validacion": 2021,
+      "n_train": 3513,
+      "n_validacion": 2000,
+      "ultima_etiqueta_train_utc": "2020-12-31T00:00:00+00:00",
+      "primera_emision_validacion_utc": "2021-01-01T00:00:00+00:00",
+      "ultima_emision_validacion_utc": "2021-12-31T00:00:00+00:00",
+      "salidas": [
+        "numeric__LOG_IMPORTE_EMISION",
+        "numeric__LOG_AREA_M2",
+        "numeric__PLAZO_DIAS_SIMULADO",
+        "numeric__MES_EMISION_SIN",
+        "numeric__MES_EMISION_COS",
+        "categorical__ZONA_SIMULADA_Z1",
+        "categorical__ZONA_SIMULADA_Z2",
+        "categorical__ZONA_SIMULADA_Z3",
+        "categorical__USO_PREDIO_COMERCIAL",
+        "categorical__USO_PREDIO_MIXTO",
+        "categorical__USO_PREDIO_RESIDENCIAL",
+        "categorical__CANAL_NOTIFICACION_DIGITAL",
+        "categorical__CANAL_NOTIFICACION_PAPEL",
+        "categorical__CANAL_NOTIFICACION_PRESENCIAL",
+        "categorical__CANAL_NOTIFICACION___MISSING__"
+      ],
+      "medianas_train": {
+        "LOG_IMPORTE_EMISION": 3.636269503841639,
+        "LOG_AREA_M2": 5.036270318932731,
+        "PLAZO_DIAS_SIMULADO": 30.0,
+        "MES_EMISION_SIN": 1.2246467991473532e-16,
+        "MES_EMISION_COS": -1.8369701987210297e-16
+      },
+      "medias_train_imputado": {
+        "LOG_IMPORTE_EMISION": 3.7410966801357195,
+        "LOG_AREA_M2": 5.021277847465617,
+        "PLAZO_DIAS_SIMULADO": 40.17933390264731,
+        "MES_EMISION_SIN": 0.048253368377547415,
+        "MES_EMISION_COS": -0.1378091844702334
+      },
+      "varianzas_train_imputado": {
+        "LOG_IMPORTE_EMISION": 0.40670472313904155,
+        "LOG_AREA_M2": 0.6093771775389015,
+        "PLAZO_DIAS_SIMULADO": 135.4076343983297,
+        "MES_EMISION_SIN": 0.513825896527895,
+        "MES_EMISION_COS": 0.4648543445879749
+      },
+      "categorias_train": {
+        "ZONA_SIMULADA": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "USO_PREDIO": [
+          "COMERCIAL",
+          "MIXTO",
+          "RESIDENCIAL"
+        ],
+        "CANAL_NOTIFICACION": [
+          "DIGITAL",
+          "PAPEL",
+          "PRESENCIAL",
+          "__MISSING__"
+        ]
+      },
+      "filas_transformadas_validacion": 2000,
+      "columnas_transformadas": 15,
+      "verificacion": "PASS"
+    },
+    {
+      "validacion": 2022,
+      "n_train": 5487,
+      "n_validacion": 2000,
+      "ultima_etiqueta_train_utc": "2021-12-31T00:00:00+00:00",
+      "primera_emision_validacion_utc": "2022-01-01T00:00:00+00:00",
+      "ultima_emision_validacion_utc": "2022-12-31T00:00:00+00:00",
+      "salidas": [
+        "numeric__LOG_IMPORTE_EMISION",
+        "numeric__LOG_AREA_M2",
+        "numeric__PLAZO_DIAS_SIMULADO",
+        "numeric__MES_EMISION_SIN",
+        "numeric__MES_EMISION_COS",
+        "categorical__ZONA_SIMULADA_Z1",
+        "categorical__ZONA_SIMULADA_Z2",
+        "categorical__ZONA_SIMULADA_Z3",
+        "categorical__USO_PREDIO_COMERCIAL",
+        "categorical__USO_PREDIO_MIXTO",
+        "categorical__USO_PREDIO_RESIDENCIAL",
+        "categorical__CANAL_NOTIFICACION_DIGITAL",
+        "categorical__CANAL_NOTIFICACION_PAPEL",
+        "categorical__CANAL_NOTIFICACION_PRESENCIAL",
+        "categorical__CANAL_NOTIFICACION___MISSING__"
+      ],
+      "medianas_train": {
+        "LOG_IMPORTE_EMISION": 3.6407390787860012,
+        "LOG_AREA_M2": 5.033211834999451,
+        "PLAZO_DIAS_SIMULADO": 30.0,
+        "MES_EMISION_SIN": 1.2246467991473532e-16,
+        "MES_EMISION_COS": -1.8369701987210297e-16
+      },
+      "medias_train_imputado": {
+        "LOG_IMPORTE_EMISION": 3.7445983395295137,
+        "LOG_AREA_M2": 5.012789508603872,
+        "PLAZO_DIAS_SIMULADO": 40.2159650082012,
+        "MES_EMISION_SIN": 0.02959535765579404,
+        "MES_EMISION_COS": -0.09068484903573315
+      },
+      "varianzas_train_imputado": {
+        "LOG_IMPORTE_EMISION": 0.40051311007468005,
+        "LOG_AREA_M2": 0.600535471242524,
+        "PLAZO_DIAS_SIMULADO": 135.80628421091336,
+        "MES_EMISION_SIN": 0.5116537302599368,
+        "MES_EMISION_COS": 0.47924664270065526
+      },
+      "categorias_train": {
+        "ZONA_SIMULADA": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "USO_PREDIO": [
+          "COMERCIAL",
+          "MIXTO",
+          "RESIDENCIAL"
+        ],
+        "CANAL_NOTIFICACION": [
+          "DIGITAL",
+          "PAPEL",
+          "PRESENCIAL",
+          "__MISSING__"
+        ]
+      },
+      "filas_transformadas_validacion": 2000,
+      "columnas_transformadas": 15,
+      "verificacion": "PASS"
+    },
+    {
+      "validacion": 2023,
+      "n_train": 7514,
+      "n_validacion": 1510,
+      "ultima_etiqueta_train_utc": "2022-12-31T00:00:00+00:00",
+      "primera_emision_validacion_utc": "2023-01-01T00:00:00+00:00",
+      "ultima_emision_validacion_utc": "2023-10-01T00:00:00+00:00",
+      "salidas": [
+        "numeric__LOG_IMPORTE_EMISION",
+        "numeric__LOG_AREA_M2",
+        "numeric__PLAZO_DIAS_SIMULADO",
+        "numeric__MES_EMISION_SIN",
+        "numeric__MES_EMISION_COS",
+        "categorical__ZONA_SIMULADA_Z1",
+        "categorical__ZONA_SIMULADA_Z2",
+        "categorical__ZONA_SIMULADA_Z3",
+        "categorical__USO_PREDIO_COMERCIAL",
+        "categorical__USO_PREDIO_MIXTO",
+        "categorical__USO_PREDIO_RESIDENCIAL",
+        "categorical__CANAL_NOTIFICACION_DIGITAL",
+        "categorical__CANAL_NOTIFICACION_PAPEL",
+        "categorical__CANAL_NOTIFICACION_PRESENCIAL",
+        "categorical__CANAL_NOTIFICACION___MISSING__"
+      ],
+      "medianas_train": {
+        "LOG_IMPORTE_EMISION": 3.650658207561236,
+        "LOG_AREA_M2": 5.026967855383815,
+        "PLAZO_DIAS_SIMULADO": 30.0,
+        "MES_EMISION_SIN": 1.2246467991473532e-16,
+        "MES_EMISION_COS": -1.8369701987210297e-16
+      },
+      "medias_train_imputado": {
+        "LOG_IMPORTE_EMISION": 3.7557053590050784,
+        "LOG_AREA_M2": 5.011029563763768,
+        "PLAZO_DIAS_SIMULADO": 40.208943305829116,
+        "MES_EMISION_SIN": 0.020276338363128966,
+        "MES_EMISION_COS": -0.06520895282199644
+      },
+      "varianzas_train_imputado": {
+        "LOG_IMPORTE_EMISION": 0.40685672131055234,
+        "LOG_AREA_M2": 0.6018795129527369,
+        "PLAZO_DIAS_SIMULADO": 136.40829904309928,
+        "MES_EMISION_SIN": 0.5085388301771114,
+        "MES_EMISION_COS": 0.4867978323973311
+      },
+      "categorias_train": {
+        "ZONA_SIMULADA": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "USO_PREDIO": [
+          "COMERCIAL",
+          "MIXTO",
+          "RESIDENCIAL"
+        ],
+        "CANAL_NOTIFICACION": [
+          "DIGITAL",
+          "PAPEL",
+          "PRESENCIAL",
+          "__MISSING__"
+        ]
+      },
+      "filas_transformadas_validacion": 1510,
+      "columnas_transformadas": 15,
+      "verificacion": "PASS"
+    }
+  ],
+  "holdout_historico_ajustado": false,
+  "estimadores_ajustados": 0
+}

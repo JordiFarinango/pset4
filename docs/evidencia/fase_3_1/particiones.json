@@ -1,0 +1,87 @@
+{
+  "query_id": "01c8ae12-030a-1f57-0013-16ae000bb336",
+  "particiones_sha256": "d4a7839bf9bdc17e8c000ff76bd3f0f30bbdf63347a57440caf36e394ad4ab40",
+  "orden": "claves del Parquet original de obligaciones verificadas por hash",
+  "huella_canonica_v1": "2b7d72b7735e63c83e8763ca131468bf0687c1ec24b100cd969de95064e69c55",
+  "corte_utc": "2024-01-01T00:00:00Z",
+  "desarrollo": 9510,
+  "holdout_historico": 2000,
+  "embargo": 490,
+  "folds": [
+    {
+      "validacion": 2021,
+      "n_train": 3513,
+      "n_validacion": 2000,
+      "ultima_etiqueta_train_utc": "2020-12-31T00:00:00+00:00",
+      "primera_emision_validacion_utc": "2021-01-01T00:00:00+00:00",
+      "ultima_emision_validacion_utc": "2021-12-31T00:00:00+00:00"
+    },
+    {
+      "validacion": 2022,
+      "n_train": 5487,
+      "n_validacion": 2000,
+      "ultima_etiqueta_train_utc": "2021-12-31T00:00:00+00:00",
+      "primera_emision_validacion_utc": "2022-01-01T00:00:00+00:00",
+      "ultima_emision_validacion_utc": "2022-12-31T00:00:00+00:00"
+    },
+    {
+      "validacion": 2023,
+      "n_train": 7514,
+      "n_validacion": 1510,
+      "ultima_etiqueta_train_utc": "2022-12-31T00:00:00+00:00",
+      "primera_emision_validacion_utc": "2023-01-01T00:00:00+00:00",
+      "ultima_emision_validacion_utc": "2023-10-01T00:00:00+00:00"
+    }
+  ],
+  "igualdad_de_indices_claves_y_folds": true,
+  "regla_dias_90_y_91_por_cohorte": {
+    "2019": {
+      "obligaciones_cotejadas": 2000,
+      "obligaciones_con_pago_parcial": 443,
+      "reversos_dentro_del_horizonte": 47,
+      "eventos_dia_90": 17,
+      "eventos_dia_91": 14,
+      "etiquetas_inmaduras": 0
+    },
+    "2020": {
+      "obligaciones_cotejadas": 2000,
+      "obligaciones_con_pago_parcial": 405,
+      "reversos_dentro_del_horizonte": 43,
+      "eventos_dia_90": 14,
+      "eventos_dia_91": 14,
+      "etiquetas_inmaduras": 0
+    },
+    "2021": {
+      "obligaciones_cotejadas": 2000,
+      "obligaciones_con_pago_parcial": 400,
+      "reversos_dentro_del_horizonte": 47,
+      "eventos_dia_90": 16,
+      "eventos_dia_91": 9,
+      "etiquetas_inmaduras": 0
+    },
+    "2022": {
+      "obligaciones_cotejadas": 2000,
+      "obligaciones_con_pago_parcial": 438,
+      "reversos_dentro_del_horizonte": 41,
+      "eventos_dia_90": 15,
+      "eventos_dia_91": 9,
+      "etiquetas_inmaduras": 0
+    },
+    "2023": {
+      "obligaciones_cotejadas": 2000,
+      "obligaciones_con_pago_parcial": 384,
+      "reversos_dentro_del_horizonte": 28,
+      "eventos_dia_90": 6,
+      "eventos_dia_91": 18,
+      "etiquetas_inmaduras": 0
+    },
+    "2024": {
+      "obligaciones_cotejadas": 2000,
+      "obligaciones_con_pago_parcial": 429,
+      "reversos_dentro_del_horizonte": 54,
+      "eventos_dia_90": 15,
+      "eventos_dia_91": 17,
+      "etiquetas_inmaduras": 0
+    }
+  }
+}
