@@ -1,0 +1,161 @@
+name: pset4-aislado47a
+
+x-python: &python
+  image: pset4-api:fase46
+  pull_policy: never
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:rw,nosuid,size=128m,mode=1777"]
+  cpus: 1
+  pids_limit: 75
+  environment:
+    OPENBLAS_NUM_THREADS: "1"
+    OMP_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    MLFLOW_DISABLE_TELEMETRY: "true"
+    DO_NOT_TRACK: "true"
+
+services:
+  postgres:
+    image: postgres:18.6-bookworm
+    env_file:
+      - path: ./.runtime/fase_4_7a/postgres.env
+        format: raw
+    environment:
+      POSTGRES_USER: kestra
+      POSTGRES_DB: kestra
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=30"]
+    volumes: [pgsql:/var/lib/postgresql]
+    networks: [state]
+    mem_limit: 192m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "kestra", "-d", "kestra"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+  kestra:
+    image: kestra/kestra:v2.0.9
+    user: "1000:1000"
+    env_file:
+      - path: ./.runtime/fase_4_7a/postgres.env
+        format: raw
+      - path: ./.runtime/fase_4_7a/kestra.env
+        format: raw
+    environment:
+      KESTRA_PUBLIC_URL: http://127.0.0.1:18087/
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx608m -XX:ActiveProcessorCount=2"
+      TZ: UTC
+    command: ["server", "standalone", "--config", "/etc/kestra/application.yaml"]
+    ports: ["127.0.0.1:18087:8080"]
+    volumes:
+      - ./kestra/application.yaml:/etc/kestra/application.yaml:ro
+      - kestra:/home/kestra
+    networks: [ui, state, jobs]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1568m
+    cpus: 1.5
+    pids_limit: 180
+    depends_on:
+      postgres: {condition: service_healthy}
+      worker: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0-full@sha256:a8459ca08b1e8a0dc287b4e226d4f2338f56052d7e2d333a4aa5891be0670919
+    entrypoint: ["mlflow", "server"]
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --backend-store-uri
+      - sqlite:////backend/tracking.db
+      - --serve-artifacts
+      - --artifacts-destination
+      - /artifacts
+    environment:
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+      MLFLOW_DISABLE_TELEMETRY: "true"
+      DO_NOT_TRACK: "true"
+    ports: ["127.0.0.1:15047:5000"]
+    volumes: [mlflow_backend:/backend, mlflow_artifacts:/artifacts]
+    networks: [ui, registry]
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 96
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  custodia:
+    <<: *python
+    command: ["uvicorn", "fase47a.custodia:app", "--host", "0.0.0.0", "--port", "8098"]
+    mem_limit: 256m
+    volumes:
+      - ./fase47a:/app/fase47a:ro
+      - ./config:/app/config:ro
+      - ./.runtime/fase_4_7a/poblacion/datos:/datos:ro
+      - ./.runtime/fase_4_7a/poblacion/custodia:/custodia:ro
+      - ./.runtime/fase_4_7a/sellos:/sellos:ro
+    networks: [custody]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8098/salud', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  worker:
+    <<: *python
+    env_file:
+      - path: ./.runtime/fase_4_7a/kestra.env
+        format: raw
+    command: ["uvicorn", "fase47a.worker:app", "--host", "0.0.0.0", "--port", "8097"]
+    mem_limit: 736m
+    volumes:
+      - ./fase47a:/app/fase47a:ro
+      - ./monitoreo:/app/monitoreo:ro
+      - ./config:/app/config:ro
+      - ./.runtime/fase_4_3:/referencia:ro
+      - ./.runtime/fase_4_7a/poblacion/datos:/datos:ro
+      - ./.runtime/fase_4_7a/sellos:/sellos
+      - ./.runtime/fase_4_7a/origen:/origen:ro
+      - ./.runtime/fase_4_7a/snowflake:/aislado-snowflake:ro
+    networks: [jobs, custody, registry, snowflake]
+    depends_on:
+      mlflow: {condition: service_healthy}
+      custodia: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8097/salud', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  state: {internal: true}
+  jobs: {internal: true}
+  custody: {internal: true}
+  registry: {internal: true}
+  ui: {}
+  snowflake: {}
+
+volumes:
+  pgsql:
+  kestra:
+  mlflow_backend:
+  mlflow_artifacts:

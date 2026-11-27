@@ -37,8 +37,13 @@ def label_from_events(obligations, events, observation_end, horizon_days=90):
     return out
 
 
-def generate(config=None):
+def generate(config=None, *, dates=None, event_regime=None, streams=None):
+    """Generate a population. Optional inputs describe a single predeclared cohort."""
     c=config or configuration(); a=c['assumptions']
+    if dates is not None and (len(c['years']) != 1 or len(dates) != c['per_year']):
+        raise ValueError('Calendario no coincide con la cohorte.')
+    if streams is not None and (len(c['years']) != 1 or len(streams) != 2):
+        raise ValueError('Subflujos no coinciden con la cohorte.')
     if not 100<=c['per_year']<=10000 or len(c['years'])>10 or c['horizon_days']!=90:
         raise ValueError('Configuracion fuera del presupuesto/contrato v1.')
     seeds=np.random.SeedSequence(c['seed']).spawn(len(c['years']))
@@ -46,11 +51,13 @@ def generate(config=None):
     lote=str(uuid5(NAMESPACE_URL,'pset3:'+cfg_hash))
     obligations=[]; events=[]; event_number=0
     for cohort,(year,seed) in enumerate(zip(c['years'],seeds)):
-        feature_seed,event_seed=np.random.SeedSequence(seed.entropy,spawn_key=seed.spawn_key).spawn(2)
+        feature_seed,event_seed=(np.random.SeedSequence(seed.entropy,spawn_key=seed.spawn_key).spawn(2)
+                                 if streams is None else streams)
         rng=np.random.default_rng(feature_seed); ev=np.random.default_rng(event_seed)
         for i in range(c['per_year']):
             oid=hashlib.sha256(f"{lote}:{year}:{i}".encode()).hexdigest()
-            issued=pd.Timestamp(f'{year}-01-01',tz='UTC')+pd.Timedelta(days=int(rng.integers(0,365)))
+            issued=(pd.Timestamp(f'{year}-01-01',tz='UTC')+pd.Timedelta(days=int(rng.integers(0,365)))
+                    if dates is None else pd.Timestamp(dates[i],tz='UTC'))
             zone=int(rng.choice(3,p=[.40,.38,.22])); use=str(rng.choice(['RESIDENCIAL','COMERCIAL','MIXTO'],p=[.70,.20,.10]))
             area=float(np.clip(rng.lognormal(a['area_log_mean']+.12*(use=='COMERCIAL'),a['area_log_sd']),20,4500))
             value=area*a['value_per_m2'][zone]*rng.lognormal(0,a['value_log_sd'])*(1+.035*cohort)
@@ -78,13 +85,15 @@ def generate(config=None):
                     'MOVIMIENTO_ID':hashlib.sha256(f'{lote}:event:{event_number}'.encode()).hexdigest(),
                     'FECHA_EVENTO':date,'IMPORTE_CENT':int(amount),'TIPO_EVENTO':kind})
             balance=total; day=0
+            scale,full_base=(a['arrival_scale_days'],a['full_payment_probability']) if event_regime is None else (
+                event_regime(use, f'Z{zone+1}', total))
             # Masa sin oportunidades y proceso de renovacion Weibull; no se sortea etiqueta.
             no_contact=ev.random()<expit(-1.25-.45*eta)
             if not no_contact:
                 for _ in range(a['max_opportunities']):
-                    day+=max(1,int(np.ceil(ev.weibull(a['weibull_shape'])*a['arrival_scale_days']*np.exp(-.40*eta))))
+                    day+=max(1,int(np.ceil(ev.weibull(a['weibull_shape'])*scale*np.exp(-.40*eta))))
                     if day>c['trajectory_days']: break
-                    full=ev.random()<expit(np.log(a['full_payment_probability']/(1-a['full_payment_probability']))+.35*eta+.002*day)
+                    full=ev.random()<expit(np.log(full_base/(1-full_base))+.35*eta+.002*day)
                     payment=balance if full else max(1,int(round(balance*ev.beta(2,3))))
                     payment=min(payment,balance); add(day,payment,'PAGO'); balance-=payment
                     if ev.random()<a['reversal_probability']:

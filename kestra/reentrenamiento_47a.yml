@@ -1,0 +1,62 @@
+id: reentrenamiento
+namespace: pset4.aislado47a
+description: Ajusta por alerta confirmada y pausa ante la decisión humana.
+concurrency:
+  limit: 1
+  behavior: QUEUE
+inputs:
+  - id: alerta_id
+    type: STRING
+  - id: alerta_sha256
+    type: STRING
+  - id: origen_ejecucion
+    type: STRING
+tasks:
+  - id: ajustar
+    type: io.kestra.plugin.core.http.Request
+    uri: http://worker:8097/ajustar
+    method: POST
+    contentType: application/json
+    timeout: PT5M
+    options:
+      timeout: {connectTimeout: PT5S, readIdleTimeout: PT4M}
+    body: >-
+      {"ejecucion":{{ execution.id | toJson }},"alerta_id":{{ inputs.alerta_id | toJson }},"alerta_sha256":{{ inputs.alerta_sha256 | toJson }},"origen_ejecucion":{{ inputs.origen_ejecucion | toJson }},"corte":"2031-06-02"}
+  - id: comparar
+    type: io.kestra.plugin.core.http.Request
+    uri: http://worker:8097/comparar
+    method: POST
+    contentType: application/json
+    timeout: PT5M
+    options:
+      timeout: {connectTimeout: PT5S, readIdleTimeout: PT4M}
+    body: >-
+      {"ejecucion":{{ execution.id | toJson }},"corte":"2031-12-08"}
+  - id: aprobacion_humana
+    type: io.kestra.plugin.core.flow.Pause
+    onResume:
+      - id: aprobada
+        type: BOOL
+        required: true
+      - id: motivo
+        type: STRING
+        required: true
+  - id: registrar_decision
+    type: io.kestra.plugin.core.http.Request
+    uri: http://worker:8097/decidir
+    method: POST
+    contentType: application/json
+    body: >-
+      {"ejecucion":{{ execution.id | toJson }},"aprobada":{{ outputs.aprobacion_humana.onResume.aprobada | toJson }},"motivo":{{ outputs.aprobacion_humana.onResume.motivo | toJson }},"por":{{ (outputs.aprobacion_humana.resumed.by ?? null) | toJson }}}
+triggers:
+  - id: perdida_confirmada
+    type: io.kestra.plugin.core.trigger.Flow
+    dependsOn:
+      - namespace: pset4.aislado47a
+        flowId: monitoreo
+        states: [SUCCESS]
+        when: "{{ (execution.outputs.reentrenamiento_elegible ?? false) == true }}"
+    inputs:
+      alerta_id: "{{ trigger.outputs.alerta_id }}"
+      alerta_sha256: "{{ trigger.outputs.alerta_sha256 }}"
+      origen_ejecucion: "{{ trigger.executionId }}"

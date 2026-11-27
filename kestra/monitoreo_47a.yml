@@ -1,0 +1,43 @@
+id: monitoreo
+namespace: pset4.aislado47a
+description: Sella scores y mide un lote maduro del protocolo congelado.
+concurrency:
+  limit: 1
+  behavior: QUEUE
+inputs:
+  - id: lote
+    type: SELECT
+    values: [2031-v01, 2031-v02]
+  - id: corte
+    type: STRING
+tasks:
+  - id: sellar
+    type: io.kestra.plugin.core.http.Request
+    uri: http://worker:8097/sellar
+    method: POST
+    contentType: application/json
+    body: >-
+      {"ejecucion":{{ execution.id | toJson }},"lote":{{ inputs.lote | toJson }}}
+  - id: medir
+    type: io.kestra.plugin.core.http.Request
+    uri: http://worker:8097/monitorear
+    method: POST
+    contentType: application/json
+    timeout: PT4M
+    options:
+      timeout: {connectTimeout: PT5S, readIdleTimeout: PT3M}
+    body: >-
+      {"ejecucion":{{ execution.id | toJson }},"lote":{{ inputs.lote | toJson }},"corte":{{ inputs.corte | toJson }}}
+outputs:
+  - id: reentrenamiento_elegible
+    type: BOOL
+    value: "{{ (fromJson(outputs.medir.body).alerta ?? null) is not null }}"
+  - id: alerta_id
+    type: STRING
+    value: "{{ fromJson(outputs.medir.body).alerta.id ?? 'sin-alerta' }}"
+  - id: alerta_sha256
+    type: STRING
+    value: "{{ fromJson(outputs.medir.body).alerta.sha256 ?? 'sin-alerta' }}"
+  - id: origen_ejecucion
+    type: STRING
+    value: "{{ execution.id }}"

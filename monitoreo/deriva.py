@@ -118,12 +118,12 @@ def ms(values):
             "p95_ms":float(np.quantile(values,.95)) if values else None}
 
 
-def metrics(lot, forecasts, ref, context, policy, contract, origin):
+def metrics(lot, forecasts, ref, context, policy, contract, origin, *, auc_interval=interval_auc):
     slot=policy["required_lots"].index(lot)
     data=pd.DataFrame(forecasts).rename(columns={"emision":"emision_utc"}).assign(lote=lot)
     target=data.target.astype(int)
     prob=data.champion
-    model_roc,ci=interval_auc(target,prob,policy["auc"],slot)
+    model_roc,ci=auc_interval(target,prob,policy["auc"],slot)
     counts,edges=np.histogram(prob,bins=np.linspace(0,1,11))
     feature=pd.DataFrame(data.features.tolist(),columns=FEATURES.features)
     cv=context["cv"]

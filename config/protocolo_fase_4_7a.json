@@ -1,0 +1,82 @@
+{
+  "id": "desempeno-2031-v1",
+  "estado": "propuesta_predeclarada_no_ejecutada",
+  "timezone": "UTC",
+  "semilla": {
+    "texto": "pset4/4.7A/desempeno/v1",
+    "derivacion": "entero sin signo de los primeros 8 bytes de SHA-256, big-endian",
+    "valor_uint64": "8365233266640576495",
+    "subflujos": {
+      "vigilancia_1": 0,
+      "vigilancia_2": 1,
+      "evaluacion": 2
+    },
+    "asignacion": "SeedSequence(semilla).spawn(3), en el orden anterior. Por lote, separar calendario, emisión y eventos en ese orden."
+  },
+  "generador": {
+    "base": "mc-eventos-v1",
+    "version_propuesta": "mc-eventos-desempeno-47a-v1",
+    "area_log_mean": 5.55,
+    "asignacion": "Calendario con cuotas exactas ISO por semana. Fecha uniforme dentro de la semana UTC. Clave determinista por escenario, lote e índice. Generar cada caso una vez.",
+    "regimen": [
+      {
+        "condicion": "USO_PREDIO == COMERCIAL o ZONA_SIMULADA == Z1",
+        "escala_espera_dias": 18.56,
+        "prob_pago_completo_base": 0.67
+      },
+      {
+        "condicion": "Si la anterior no aplica y TOTAL_CENT >= 7500",
+        "escala_espera_dias": 84.1,
+        "prob_pago_completo_base": 0.42
+      },
+      {
+        "condicion": "Resto",
+        "escala_espera_dias": 58,
+        "prob_pago_completo_base": 0.42
+      }
+    ],
+    "invariantes": "Conservar el resto de la configuración original, salvo calendario, identidad y cierre de observación. Mantener los términos de eta y día en la probabilidad de pago completo. Derivar etiqueta solo de movimientos y saldo."
+  },
+  "ventanas": [
+    {
+      "id": "2031-v01",
+      "fase": "vigilancia_ajuste",
+      "desde": "2031-01-06",
+      "hasta_exclusiva": "2031-02-03",
+      "maduros_al": "2031-05-05",
+      "semanas": 4,
+      "filas_por_semana": 200
+    },
+    {
+      "id": "2031-v02",
+      "fase": "vigilancia_ajuste",
+      "desde": "2031-02-03",
+      "hasta_exclusiva": "2031-03-03",
+      "maduros_al": "2031-06-02",
+      "semanas": 4,
+      "filas_por_semana": 200
+    },
+    {
+      "id": "2031-e01",
+      "fase": "evaluacion",
+      "desde": "2031-06-09",
+      "hasta_exclusiva": "2031-09-08",
+      "maduros_al": "2031-12-08",
+      "semanas": 13,
+      "filas_por_semana": 50
+    }
+  ],
+  "corte_ajuste": "2031-06-02",
+  "horizonte_dias": 90,
+  "disponibilidad_dias": 91,
+  "referencias_congeladas": {
+    "config/generacion_v1.json": "f17c66563bea6e928a28f8dfbc72b1a675dd4bbda7b9300c285890e0a4838b38",
+    "config/monitoreo_fase_4_3.json": "d2e51a270794e46bef18bfcd95e68a078e80c86a5c813774654d970658c145b8",
+    "config/reentrenamiento_fase_4_4.json": "c69d54a5c2240ea5d5e39991b8cf7795b3ada4ee8ac6203be15e92f74a61a204",
+    "champion_original_run_id": "460a2ac4d2a84f6bae55cce0639177dc",
+    "champion_original_skops_sha256": "d7ea2059b12b776a5120a82a7e26a0e7393624a990bbe497de34cb2a591bc714",
+    "regla_skops_sha256": "28bc81ad2dcfb3275aafbc72d78e444e39f0e72dec698088572bdef6f4f8a719"
+  },
+  "reglas": "Para monitoreo reutilizar la política 4.3 y la referencia CV original de 9510 filas. Para promoción reutilizar íntegramente la sección promotion del plan 4.4. Sin redondear métricas antes de decidir.",
+  "politica_no_activacion": "Reportar los dos lotes, métricas y motivos del gate. Cerrar el escenario sin entrenamiento por calendario, nueva semilla, repetición de población ni selección ulterior. Promoción únicamente en Registry aislado y por decisión humana, si es elegible."
+}
