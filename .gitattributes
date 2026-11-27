@@ -1,3 +1,9 @@
 *.pdf binary
 docs/*.csv -text whitespace=cr-at-eol
 docs/evidencia/** -text whitespace=cr-at-eol
+
+# Los manifiestos académicos verifican estos archivos por SHA-256 de sus bytes.
+config/*.json -text whitespace=cr-at-eol
+fase47a/generar.py -text whitespace=cr-at-eol
+fase47a/protocolo.py -text whitespace=cr-at-eol
+src/sinteticos.py -text whitespace=cr-at-eol
