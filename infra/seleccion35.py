@@ -208,7 +208,8 @@ def train():
                        "calibracion": sigmoid_receipt if name == "svc" else {"tipo": "probabilidad nativa"},
                        "lectura_snowflake": reading, "tags": tags, "archivos": hashes(path)}
             record(OUT / f"ajuste-{name}.json", details)
-            tracker.log_params(rid, {k: str(v) for k, v in actual_params.items()})
+            for key, value in actual_params.items():
+                tracker.log_param(rid, key, str(value))
             tracker.log_metric(rid, "fit_seconds", trained)
             tracker.log_metric(rid, "n_train", len(X))
             tracker.log_artifacts(rid, str(path), "modelo")
