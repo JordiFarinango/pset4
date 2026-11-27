@@ -1,0 +1,85 @@
+{
+  "http": 200,
+  "ejecucion": {
+    "tenantId": "main",
+    "id": "5IzQNn72Qna2SIAKGVF7eH",
+    "namespace": "pset4.aislado47a",
+    "flowId": "reentrenamiento",
+    "flowRevision": 2,
+    "taskRunList": [],
+    "labels": [
+      {
+        "key": "system.correlationId",
+        "value": "2qGKqITybpKrvcZeVzRlwC"
+      },
+      {
+        "key": "system.replay",
+        "value": "true"
+      }
+    ],
+    "state": {
+      "current": "KILLED",
+      "histories": [
+        {
+          "state": "CREATED",
+          "date": "2026-11-27T17:45:52.478940Z"
+        },
+        {
+          "state": "QUEUED",
+          "date": "2026-11-27T17:45:52.483380Z"
+        },
+        {
+          "state": "KILLING",
+          "date": "2026-11-27T17:47:13.779820Z"
+        },
+        {
+          "state": "KILLED",
+          "date": "2026-11-27T17:47:14.058906Z"
+        }
+      ],
+      "duration": "PT1M21.579966S",
+      "startDate": "2026-11-27T17:45:52.478940Z",
+      "endDate": "2026-11-27T17:47:14.058906Z"
+    },
+    "parentId": "6YntLRGUA8o9rGaTZK5vWF",
+    "originalId": "6YntLRGUA8o9rGaTZK5vWF",
+    "trigger": {
+      "id": "perdida_confirmada",
+      "type": "io.kestra.plugin.core.trigger.Flow",
+      "variables": {
+        "state": "SUCCESS",
+        "flowId": "monitoreo",
+        "endDate": "2026-11-27T17:43:12.077766Z",
+        "outputs": {
+          "alerta_id": "bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c",
+          "alerta_sha256": "bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c",
+          "origen_ejecucion": "2qGKqITybpKrvcZeVzRlwC",
+          "pset4.aislado47a": {
+            "monitoreo": {
+              "alerta_id": "bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c",
+              "alerta_sha256": "bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c",
+              "origen_ejecucion": "2qGKqITybpKrvcZeVzRlwC",
+              "reentrenamiento_elegible": true
+            }
+          },
+          "reentrenamiento_elegible": true
+        },
+        "namespace": "pset4.aislado47a",
+        "startDate": "2026-11-27T17:42:55.870642Z",
+        "lastTaskId": "medir",
+        "executionId": "2qGKqITybpKrvcZeVzRlwC",
+        "flowRevision": 1,
+        "executionLabels": {
+          "system": {
+            "from": "api"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "attemptNumber": 2,
+      "originalCreatedDate": "2026-11-27T17:43:12.329680Z",
+      "executionDepth": 1
+    }
+  }
+}

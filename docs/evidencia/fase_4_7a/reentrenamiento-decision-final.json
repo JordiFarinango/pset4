@@ -1,0 +1,19 @@
+{
+  "uri": "http://worker:8097/decidir",
+  "body": "{\"sha256\":\"555e053c88425cc2057c8d6a33207814eb963ebf95fc4de3ca0fd86fbee7abfd\",\"ejecucion\":\"7UAz2XzIigL2QbkD0jtWnR\",\"datos\":{\"aprobada\":true,\"champion_anterior\":\"1\",\"champion_version\":\"2\",\"comparacion_sha256\":\"5f76aeb9ca163cefa26ec0f63afcf1b2ec9289925883925ccc3f7576843f86a3\",\"motivo\":\"Se aprueba la promoción del challenger v2 en el entorno académico aislado porque cumple los cuatro criterios de promoción. Reduce el costo por obligación en un 10,3 % frente al champion y mejora el ROC-AUC de 0,4288 a 0,7014 sobre 650 obligaciones independientes. Se reconoce el deterioro del Brier, por lo que su uso se limita a la priorización académica, sin autorizar operaciones municipales reales.\",\"pausa_sha256\":\"304e14455de18d048026a712ef6635336882eaad325b1709df0e60b5ec5694bc\",\"por\":null,\"reanudada_en\":\"2026-11-27T18:02:19.098017027\",\"run_id\":\"d3b0c0a4f4a34150b68bc32101a09018\"}}",
+  "code": 200,
+  "headers": {
+    "date": [
+      "Fri, 27 Nov 2026 18:05:32 GMT"
+    ],
+    "server": [
+      "uvicorn"
+    ],
+    "content-type": [
+      "application/json"
+    ],
+    "content-length": [
+      "879"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "tenantId": "main",
+  "id": "6YntLRGUA8o9rGaTZK5vWF",
+  "namespace": "pset4.aislado47a",
+  "flowId": "reentrenamiento",
+  "flowRevision": 1,
+  "taskRunList": [],
+  "labels": [
+    {
+      "key": "system.correlationId",
+      "value": "2qGKqITybpKrvcZeVzRlwC"
+    }
+  ],
+  "state": {
+    "current": "FAILED",
+    "histories": [
+      {
+        "state": "CREATED",
+        "date": "2026-11-27T17:43:12.329675Z"
+      },
+      {
+        "state": "FAILED",
+        "date": "2026-11-27T17:43:12.329757Z"
+      }
+    ],
+    "duration": "PT0.000082S",
+    "startDate": "2026-11-27T17:43:12.329675Z",
+    "endDate": "2026-11-27T17:43:12.329757Z"
+  },
+  "originalId": "6YntLRGUA8o9rGaTZK5vWF",
+  "trigger": {
+    "id": "perdida_confirmada",
+    "type": "io.kestra.plugin.core.trigger.Flow",
+    "variables": {
+      "state": "SUCCESS",
+      "flowId": "monitoreo",
+      "endDate": "2026-11-27T17:43:12.077766Z",
+      "outputs": {
+        "alerta_id": "bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c",
+        "alerta_sha256": "bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c",
+        "origen_ejecucion": "2qGKqITybpKrvcZeVzRlwC",
+        "pset4.aislado47a": {
+          "monitoreo": {
+            "alerta_id": "bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c",
+            "alerta_sha256": "bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c",
+            "origen_ejecucion": "2qGKqITybpKrvcZeVzRlwC",
+            "reentrenamiento_elegible": true
+          }
+        },
+        "reentrenamiento_elegible": true
+      },
+      "namespace": "pset4.aislado47a",
+      "startDate": "2026-11-27T17:42:55.870642Z",
+      "lastTaskId": "medir",
+      "executionId": "2qGKqITybpKrvcZeVzRlwC",
+      "flowRevision": 1,
+      "executionLabels": {
+        "system": {
+          "from": "api"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "attemptNumber": 1,
+    "originalCreatedDate": "2026-11-27T17:43:12.329680Z",
+    "executionDepth": 1
+  }
+}

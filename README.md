@@ -18,7 +18,7 @@ La simulación redujo el costo agregado 2,71 % frente a la regla y 8,89 % frente
 | `.runtime/fase_4_3/` | `python -m monitoreo.preparar` tras existir la referencia de desarrollo y los recibos de producción. |
 | `.runtime/fase_4_4/` | `python -m infra.generar44` en una instancia nueva, con manifiesto y custodia. Fijar `PSET4_REENTRENO_GIT_SHA` al commit limpio de ajuste. |
 
-La API y el tablero solo se publican en loopback. Puertos predeterminados 8000, 8501, 8085 (Kestra) y 5004 (MLflow). El host actual conserva la API en 8001. La imagen aprobada puede seleccionarse por `PSET4_API_IMAGE`. GHCR queda pendiente de publicar el commit final.
+La API y el tablero solo se publican en loopback. Puertos predeterminados 8000, 8501, 8085 (Kestra) y 5004 (MLflow). El host actual conserva la API en 8001. El arranque completo desde volúmenes vacíos queda pendiente por RAM. Las etiquetas verificables por SHA se publican en [GHCR](https://github.com/JordiFarinango/pset4/pkgs/container/pset4%2Fapi) tras [CI](https://github.com/JordiFarinango/pset4/actions/workflows/ci.yml) y [CD](https://github.com/JordiFarinango/pset4/actions/workflows/cd.yml).
 
 Cuando CD publique la imagen, fijar `PSET4_API_IMAGE=ghcr.io/jordifarinango/pset4/api:SHA_DE_CI` en el entorno o en `.env`. Desde el entorno de destino, ejecutar `docker compose --profile plataforma pull api` y `docker compose --profile plataforma up -d --no-build --pull never --wait` con las demás imágenes ya preparadas. La API y los tres workers comparten la etiqueta. Validar el SHA del paquete publicado antes de aplicarlo a un despliegue existente. [Docker Compose pull](https://docs.docker.com/reference/cli/docker/compose/pull/) · [Docker Compose up](https://docs.docker.com/reference/cli/docker/compose/up/).
 
@@ -41,6 +41,14 @@ Todos los comandos parten de la raíz. Mantener cerradas las escrituras de inges
 Para repetir el diagnóstico contra la lectura real de Snowflake de la Fase 2.4, usar `python -B -m tests.diagnosticar_calidad` con los recibos del [paquete académico de verificación](docs/fase_2_5.md).
 
 ## Pruebas y entrega
+
+### Reentrenamiento verificado en dos escenarios
+
+El entorno original ajustó por calendario. En el hold-out de 400 obligaciones, v3 elevó el costo de 1,885 a 1,905. La revisión humana rechazó la promoción y el registro conserva `champion=v1` y `challenger=v3`. [Escenario original](docs/fase_4_4.md).
+
+El ensayo 4.7A aisló Kestra, MLflow, el ledger Snowflake y la API. Dos lotes maduros activaron un único ajuste por desempeño. En 650 casos independientes, el costo pasó de 1,314 a 1,178 por obligación (−10,3 % frente a v1) y el ROC-AUC de 0,429 a 0,701. El Brier empeoró de 0,279 a 0,319. Se recuperaron el fallo inicial al pasar la alerta y el HTTP 409 del registro de la aprobación. La aprobación quedó persistida, la API aislada cargó v2 con el mismo contenedor e imagen y el entorno original conservó sus aliases. [Informe 4.7A](docs/fase_4_7a.md) · [CSV del ensayo aislado](docs/exportaciones/fase_4_7a/).
+
+El host de grabación usa Kestra aislado en 18087, MLflow aislado en 15047 y la API aislada en 18047. El [guion de 6:55](docs/demo_7_minutos.md) incluye las rutas y comandos de lectura. TabPFN se evaluó en tres folds del benchmark y el tuning del panel acotado quedó incompleto. Este ensayo sintético tampoco acredita la meta de 10 % frente a la regla ni desempeño municipal.
 
 ```sh
 python -m pytest -q

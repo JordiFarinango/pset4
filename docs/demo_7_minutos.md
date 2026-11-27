@@ -1,26 +1,35 @@
-# Demostración de máximo siete minutos
+# Demostración final · 6:55
 
-Preparar el host y verificar memoria, permisos, URL y alias en una toma previa. Abrir únicamente vistas con datos sintéticos. El recorrido usa ejecuciones auténticas ya guardadas cuando una espera excede la duración del video.
+Abrir las pestañas antes de grabar. Entrar al Kestra aislado en ventana privada y cargar la credencial desde `.runtime/fase_4_7a/kestra.env` fuera de cámara. Usar los contenedores activos y los recibos guardados. El video termina a **6:55**.
 
-| Tiempo | Qué mostrar | Qué decir |
+| Tiempo | Pantalla y acción | Narración |
 |---|---|---|
-| 0:00–0:45 | Ejecutar `python -m infra.arrancar` y mostrar el Compose único, contenedores y salud. | Es un solo arranque y conserva contenedores y volúmenes existentes. |
-| 0:45–1:45 | Kestra, corrida histórica de carga, `dbt build` con 17 nodos y recibo Spark de 2.000 × 20. Abrir el contraste aislado. | La carga histórica llegó a OBT. El ensayo nuevo escribió vistas solo en la base aislada y regeneró la OBT de 2019. |
-| 1:45–2:35 | API. Enviar un caso de `tests/fixtures/fase_4_1/muestra.json` con UUID de demostración autorizado o recuperar el recibo 200. Enviar un caso con zona `Z4` para ver 422. | El score individual sugiere revisión. El cupo es una política semanal distinta. |
-| 2:35–3:15 | Abrir el recibo MLflow de `v1 → v2 → v1` y los identificadores de imagen antes y después. | El rollback técnico fue una prueba. El alias vigente conserva v1. |
-| 3:15–4:15 | Streamlit, lote 08, alerta de área, AUC y costo del lote. Mostrar una alerta estacional conservada. | La deriva inducida se detectó. Las señales estacionales se documentaron y los umbrales quedaron congelados. |
-| 4:15–5:30 | Kestra del calendario, pausa guardada, comparación del hold-out y recuperación del rechazo. | El ajuste por calendario produjo v3. El costo aumentó 0,020 por obligación. La decisión humana rechazó la promoción. |
-| 5:30–6:05 | Mostrar recibos de respaldo automático y manual. En una ventana controlada, usar el interruptor vacío en el directorio de control y retirarlo en la misma toma. | El respaldo devuelve el score de la regla. La operación municipal sigue deshabilitada. |
-| 6:05–6:50 | Gráfico de costos, meta propuesta y matriz final. | La simulación redujo 2,71 % frente a la regla, por debajo de la meta del 10 %. |
-| 6:50–7:00 | Identificar documentación y cerrar. | Añadir el enlace de grabación al documento técnico después de aprobarlo. |
+| 0:00–0:35 | Abrir [arquitectura](arquitectura.png) y ejecutar los comandos de salud de abajo. | «La plataforma académica integra Snowflake, dbt, Spark, Kestra, MLflow, FastAPI y Streamlit. Los servicios están activos. El arranque integral con volúmenes vacíos queda pendiente por RAM». |
+| 0:35–1:25 | Abrir [Kestra original, carga 2019](http://127.0.0.1:8085/ui/main/executions/pset4.sintetico/ingesta/3CNwWBBbl7qeKB0TrEVklg). Mostrar el grafo, el recibo dbt y las capturas de retry y backfill del memo, anexo A. | «La OBT original reúne 12.000 obligaciones y 20 columnas. La conciliación incluye 18.988 movimientos. El retry y el backfill recuperaron las ventanas sin duplicarlas». |
+| 1:25–2:05 | Mostrar [MLflow original](http://127.0.0.1:5004), el [informe experimental](fase_3_5.md) y los recibos 200/422, rollback y fallback en el anexo A. | «Logística v1 sirve predicciones. El cambio técnico v1 → v2 → v1 verificó recarga y respaldo. TabPFN se evaluó en tres folds con panel fijo y tuning incompleto». |
+| 2:05–2:50 | Abrir [tablero original](http://127.0.0.1:8501), seleccionar el lote 08 y mostrar el [ciclo original](fase_4_4.md). | «El lote 08 mostró deriva. El ajuste original se abrió por calendario y el challenger v3 se rechazó porque encarecía la revisión y falló la no inferioridad. El original conserva v1/v3». |
+| 2:50–3:55 | Abrir [v02 aislado](http://127.0.0.1:18087/ui/main/executions/pset4.aislado47a/monitoreo/2qGKqITybpKrvcZeVzRlwC) y su [disparo original](http://127.0.0.1:18087/ui/main/executions/pset4.aislado47a/reentrenamiento/6YntLRGUA8o9rGaTZK5vWF). Mostrar captura 69 y el ledger. | «Los lotes v01 y v02 tenían 800 etiquetas maduras cada uno. Ambos confirmaron pérdida de AUC y brecha de costo. El segundo disparó automáticamente un ajuste. Se corrigió el traspaso de la alerta y se recuperó la ejecución con el mismo linaje». |
+| 3:55–5:00 | Mostrar captura 70, la [ejecución aislada final](http://127.0.0.1:18087/ui/main/executions/pset4.aislado47a/reentrenamiento/7UAz2XzIigL2QbkD0jtWnR) y el [recibo de comparación](evidencia/fase_4_7a/reentrenamiento-comparar.json). | «En 650 casos independientes el costo pasó de 1,314 a 1,178 y el AUC de 0,429 a 0,701. El Brier empeoró de 0,279 a 0,319. La aprobación humana quedó registrada. Se recuperó solo la decisión tras el HTTP 409». |
+| 5:00–5:50 | Abrir [MLflow aislado](http://127.0.0.1:15047/#/experiments/1/runs/d3b0c0a4f4a34150b68bc32101a09018). Ejecutar la comparación de aliases y la predicción aislada de abajo. | «El champion aislado ahora es v2. El ID de imagen, el del contenedor y la hora de inicio coincidieron antes y después. La API recargó el alias y puntuó sin persistir una nueva fila». |
+| 5:50–6:55 | Mostrar [CI](https://github.com/JordiFarinango/pset4/actions/workflows/ci.yml), [CD](https://github.com/JordiFarinango/pset4/actions/workflows/cd.yml), [GHCR](https://github.com/JordiFarinango/pset4/pkgs/container/pset4%2Fapi), y la [matriz](matriz_cumplimiento.md). | «El escenario original ahorró 2,71 % frente a la regla. El aislado ahorró 10,3 % frente al champion y 5,4 % frente a la regla. Recomendamos ajustar y revisar calibración y cobertura antes de escalar. El siguiente entregable es el enlace del video». |
 
-Evitar reejecutar tuning y reentrenamientos para grabar. Mantener en pantalla la diferencia entre registro de v3, prueba de rollback y promoción rechazada. Verificar al terminar que `champion=1`, `challenger=3` y que el interruptor manual no quedó activo.
+## Comandos de PowerShell desde pset_4
 
-## Capturas para anexar
+La primera consulta de Docker usa la configuración local ya autorizada. La comparación de aliases es de lectura. La predicción usa la API aislada con persistencia deshabilitada.
 
-- Docker. Mostrar los diez servicios saludables con los nombres y puertos de la instalación y el recibo de preservación.
-- Kestra. Capturar el grafo de la carga original `3CNwWBBbl7qeKB0TrEVklg` y la vista de los recibos `4okcc9FmdlcNsfjeTzFPbP` y `1w3YHS48r0sX0tfPOzf6oP`. Capturar el `PAUSED` ya guardado y la recuperación `6CHVqnepPCn0Coy5zzNDWm` en `SUCCESS`.
-- Snowflake. Mostrar Query History con el rol académico y los Query IDs del dbt aislado. Abrir conteos de Gold, una predicción con su UUID y run, monitoreo del lote 08 y la fila `RECHAZADO` de reentrenamiento. Ocultar identificadores de acceso y configuración sensible.
-- MLflow y API. Mostrar aliases vigentes, carga v1, los HTTP 200 y 422 y el recibo del rollback técnico. Usar el registro de respaldo del mismo ensayo.
-- Streamlit. Mostrar la alerta de log-área del lote 08, los costos por estrategia y el hito del calendario con la decisión humana.
-- Después de la publicación autorizada. Capturar CI en verde, publicación en GHCR y etiqueta que coincida con el SHA probado. Añadir el enlace de la grabación al memo en la última revisión.
+```powershell
+$env:DOCKER_CONFIG = (Resolve-Path .runtime/docker-client).Path
+docker ps --filter 'name=pset4-' --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+$original = Invoke-RestMethod 'http://127.0.0.1:8001/modelo'
+$aislado = Invoke-RestMethod 'http://127.0.0.1:18047/modelo'
+$original, $aislado | Select-Object alias, version, run_id
+Invoke-RestMethod 'http://127.0.0.1:18047/salud'
+$muestra = (Get-Content tests/fixtures/fase_4_1/muestra.json -Raw | ConvertFrom-Json)[0]
+Invoke-RestMethod 'http://127.0.0.1:18047/predecir' -Method Post `
+  -Headers @{'Idempotency-Key' = [guid]::NewGuid().ToString()} `
+  -ContentType 'application/json' -Body ($muestra | ConvertTo-Json -Compress) |
+  Select-Object prediccion_id, probabilidad, version, run_id, operacion_real_habilitada
+git rev-parse HEAD
+```
+
+Mantener abiertos ambos entornos. Para rollback, fallback, reintentos y pausas, mostrar los recibos y capturas. Las decisiones y aliases quedan como en la evidencia. Incorporar al memo el enlace cuando exista la grabación.

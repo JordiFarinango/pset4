@@ -1,0 +1,19 @@
+{
+  "uri": "http://worker:8097/ajustar",
+  "body": "{\"run_id\":\"d3b0c0a4f4a34150b68bc32101a09018\",\"sha256\":\"aa3823724e0a5e022d2716e029d2b6297689c3ab692d20556f90265624062add\",\"train_sha256\":\"1e37734f18efac61cf62ac482ce010fdf8811d72eb182fe485ed7b67ddebe038\",\"n_ajuste\":1600,\"git_sha\":\"50ef93ba082bd9126a994630cf3269f65ab3761d\",\"linaje\":{\"alerta_id\":\"bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c\",\"alerta_sha256\":\"bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c\",\"monitoreo_ejecucion\":\"2qGKqITybpKrvcZeVzRlwC\",\"lotes\":[\"2031-v01\",\"2031-v02\"],\"monitoreo_sha256\":[\"48aadc332c5ce32e9b75ac84240d83f3b8b4d464822674ec429257f9a914ab88\",\"b6450b0cb538fc97405824910b058a785c8a565a4405ca63842709a900c14ac5\"]},\"hiperparametros\":{\"C\":1.0,\"class_weight\":null,\"dual\":false,\"fit_intercept\":true,\"intercept_scaling\":1,\"l1_ratio\":null,\"max_iter\":100,\"multi_class\":\"deprecated\",\"n_jobs\":null,\"penalty\":\"l2\",\"random_state\":20261117,\"solver\":\"lbfgs\",\"tol\":0.0001,\"verbose\":0,\"warm_start\":false}}",
+  "code": 200,
+  "headers": {
+    "date": [
+      "Fri, 27 Nov 2026 17:45:27 GMT"
+    ],
+    "server": [
+      "uvicorn"
+    ],
+    "content-type": [
+      "application/json"
+    ],
+    "content-length": [
+      "955"
+    ]
+  }
+}

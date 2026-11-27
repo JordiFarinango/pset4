@@ -1,0 +1,19 @@
+{
+  "uri": "http://worker:8097/comparar",
+  "body": "{\"champion\":{\"roc_auc\":0.4288278825495345,\"average_precision\":0.4023138242897023,\"brier\":0.27943561174094733,\"costo\":1.3138461538461539,\"contactos\":65,\"tp\":24,\"fp\":41,\"fn\":271},\"challenger\":{\"roc_auc\":0.7014084507042253,\"average_precision\":0.6397463581737124,\"brier\":0.3190278439823185,\"costo\":1.1784615384615384,\"contactos\":65,\"tp\":46,\"fp\":19,\"fn\":249},\"regla\":{\"costo\":1.2461538461538462},\"n\":650,\"positivas\":295,\"semanas\":13,\"delta_costo\":-0.13538461538461544,\"ic_delta_costo\":[-0.17230769230769227,-0.0984615384615384],\"ic_delta_auc\":[0.21862773184530726,0.33748282323047935],\"margen_auc\":0.02,\"criterios\":{\"minimo_semanas\":true,\"mejora_costo\":true,\"costo_ic_superior_negativo\":true,\"auc_no_inferior\":true},\"elegible\":true,\"corte\":\"2031-12-08\",\"claves\":650,\"sello_sha256\":\"814c3222a57fb1cf28bb9f5bee1b93c00c58c0b65a5419dfa48a915fd04e19a7\",\"etiquetas_sha256\":\"4ba74fe927e2d1a81432a7f1ff3b97baef3db5568c2fe7acc7a2d44a8c4d4cfb\",\"lote\":\"2031-e01\",\"champion_version\":\"1\",\"challenger_version\":\"2\",\"run_id\":\"d3b0c0a4f4a34150b68bc32101a09018\",\"origen\":\"desempeno\",\"linaje_alerta\":{\"alerta_id\":\"bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c\",\"alerta_sha256\":\"bb22bbd0a0749ad4325062f84f7974e984a9668677cd6fdb01801529ba02919c\",\"lotes\":[\"2031-v01\",\"2031-v02\"],\"monitoreo_ejecucion\":\"2qGKqITybpKrvcZeVzRlwC\",\"monitoreo_sha256\":[\"48aadc332c5ce32e9b75ac84240d83f3b8b4d464822674ec429257f9a914ab88\",\"b6450b0cb538fc97405824910b058a785c8a565a4405ca63842709a900c14ac5\"]}}",
+  "code": 200,
+  "headers": {
+    "date": [
+      "Fri, 27 Nov 2026 17:45:46 GMT"
+    ],
+    "server": [
+      "uvicorn"
+    ],
+    "content-type": [
+      "application/json"
+    ],
+    "content-length": [
+      "1474"
+    ]
+  }
+}

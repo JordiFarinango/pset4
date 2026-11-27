@@ -1,0 +1,1439 @@
+{
+  "usuario": {
+    "query_id": "01c8b20d-020a-2215-0013-16ae000ca156",
+    "filas": [
+      {
+        "created_on": "2026-11-27 17:15:27.901000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "ROLE",
+        "name": "PSET4_DESEMPENO_47A_ROLE",
+        "role": "PSET4_DESEMPENO_47A_ROLE",
+        "granted_to": "USER",
+        "grantee_name": "PSET4_DESEMPENO_47A_SVC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN",
+        "expires_on": null
+      }
+    ]
+  },
+  "rol": {
+    "query_id": "01c8b20d-020a-21c8-0013-16ae000c8256",
+    "filas": [
+      {
+        "created_on": "2026-11-27 17:15:26.928000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE",
+        "name": "PSET4_DESEMPENO_47A",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-27 17:15:27.101000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "SCHEMA",
+        "name": "PSET4_DESEMPENO_47A.ENSAYO",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-27 17:15:27.632000+00:00",
+        "privilege": "INSERT",
+        "granted_on": "TABLE",
+        "name": "PSET4_DESEMPENO_47A.ENSAYO.ALERTAS",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-27 17:15:27.647000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "PSET4_DESEMPENO_47A.ENSAYO.ALERTAS",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-27 17:15:27.265000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "PSET4_DESEMPENO_47A.ENSAYO.CONTROL_ESCRITURA",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-27 17:15:27.382000+00:00",
+        "privilege": "UPDATE",
+        "granted_on": "TABLE",
+        "name": "PSET4_DESEMPENO_47A.ENSAYO.CONTROL_ESCRITURA",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-27 17:15:27.765000+00:00",
+        "privilege": "INSERT",
+        "granted_on": "TABLE",
+        "name": "PSET4_DESEMPENO_47A.ENSAYO.EVENTOS",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-27 17:15:27.788000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "PSET4_DESEMPENO_47A.ENSAYO.EVENTOS",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-27 17:15:27.492000+00:00",
+        "privilege": "INSERT",
+        "granted_on": "TABLE",
+        "name": "PSET4_DESEMPENO_47A.ENSAYO.MONITOREO",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-27 17:15:27.507000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "PSET4_DESEMPENO_47A.ENSAYO.MONITOREO",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-27 17:15:26.657000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "WAREHOUSE",
+        "name": "PSET4_DESEMPENO_47A_WH",
+        "granted_to": "ROLE",
+        "grantee_name": "PSET4_DESEMPENO_47A_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      }
+    ]
+  },
+  "public": {
+    "query_id": "01c8b20d-020a-21c8-0013-16ae000c825a",
+    "filas": [
+      {
+        "created_on": "2026-11-14 14:48:30.740000+00:00",
+        "privilege": "BIND SERVICE ENDPOINT",
+        "granted_on": "ACCOUNT",
+        "name": "FA37285",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "SECURITYADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:30.734000+00:00",
+        "privilege": "EXECUTE AGENT TASK",
+        "granted_on": "ACCOUNT",
+        "name": "FA37285",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:30.736000+00:00",
+        "privilege": "MANAGE ACCESS ON CHART ARTIFACTS",
+        "granted_on": "ACCOUNT",
+        "name": "FA37285",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:30.737000+00:00",
+        "privilege": "MANAGE ACCESS ON DASHBOARD ARTIFACTS",
+        "granted_on": "ACCOUNT",
+        "name": "FA37285",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:30.739000+00:00",
+        "privilege": "MANAGE ACCESS ON FILE ARTIFACTS",
+        "granted_on": "ACCOUNT",
+        "name": "FA37285",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:30.738000+00:00",
+        "privilege": "MANAGE ACCESS ON REPORT ARTIFACTS",
+        "granted_on": "ACCOUNT",
+        "name": "FA37285",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:30.738000+00:00",
+        "privilege": "MANAGE ACCESS ON THREAD ARTIFACTS",
+        "granted_on": "ACCOUNT",
+        "name": "FA37285",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:30.735000+00:00",
+        "privilege": "USE AI FUNCTIONS",
+        "granted_on": "ACCOUNT",
+        "name": "FA37285",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:30.733000+00:00",
+        "privilege": "VIEW LINEAGE",
+        "granted_on": "ACCOUNT",
+        "name": "FA37285",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:34.772000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "AI_GATEWAY",
+        "name": "SNOWFLAKE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:51.270000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "APPLICATION_ROLE",
+        "name": "SNOWFLAKE.PUBLIC",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:34.456000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "COMPUTE_POOL",
+        "name": "SYSTEM_COMPUTE_POOL_CPU",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:34.456000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "COMPUTE_POOL",
+        "name": "SYSTEM_COMPUTE_POOL_GPU",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.119000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE",
+        "name": "SNOWFLAKE_SAMPLE_DATA",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.528000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.ALERT_VIEWER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.724000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.ANACONDA_REPOSITORY_USER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.585000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.CLASSIFICATION_VIEWER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.692000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.COPILOT_USER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.500000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.CORE_VIEWER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.676000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.CORTEX_USER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.649000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.DATA_METRIC_USER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.513000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.DATA_PRIVACY_VIEWER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.555000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.ML_USER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.541000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.NOTIFICATION_VIEWER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.708000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.PYPI_REPOSITORY_USER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.571000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.SPCS_REGISTRY_VIEWER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.602000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE_ROLE",
+        "name": "SNOWFLAKE.SPCS_VIEWER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": ""
+      },
+      {
+        "created_on": "2026-11-14 14:48:35.786000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "ROLE",
+        "name": "SNOWFLAKE_LEARNING_ROLE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "SCHEMA",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "SCHEMA",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "SCHEMA",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "SCHEMA",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF10",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "SCHEMA",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF100",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "SCHEMA",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1000",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.CALL_CENTER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.CATALOG_PAGE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.CATALOG_RETURNS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.CATALOG_SALES",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.CUSTOMER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.CUSTOMER_ADDRESS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.CUSTOMER_DEMOGRAPHICS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.DATE_DIM",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.HOUSEHOLD_DEMOGRAPHICS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.INCOME_BAND",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.INVENTORY",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.ITEM",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.PROMOTION",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.REASON",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.SHIP_MODE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.STORE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.STORE_RETURNS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.STORE_SALES",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.TIME_DIM",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.WAREHOUSE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.WEB_PAGE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.WEB_RETURNS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.WEB_SALES",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF100TCL.WEB_SITE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.CALL_CENTER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.CATALOG_PAGE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.CATALOG_RETURNS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.CATALOG_SALES",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.CUSTOMER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.CUSTOMER_ADDRESS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.CUSTOMER_DEMOGRAPHICS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.DATE_DIM",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.HOUSEHOLD_DEMOGRAPHICS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.INCOME_BAND",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.INVENTORY",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.ITEM",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.PROMOTION",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.REASON",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.SHIP_MODE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.STORE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.STORE_RETURNS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.STORE_SALES",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.TIME_DIM",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.WAREHOUSE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.WEB_PAGE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.WEB_RETURNS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.WEB_SALES",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.WEB_SITE",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.CUSTOMER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.LINEITEM",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.NATION",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.ORDERS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.PART",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.PARTSUPP",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.REGION",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.SUPPLIER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF10.CUSTOMER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF10.LINEITEM",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF10.NATION",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF10.ORDERS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF10.PART",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF10.PARTSUPP",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF10.REGION",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF10.SUPPLIER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF100.CUSTOMER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF100.LINEITEM",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF100.NATION",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF100.ORDERS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF100.PART",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF100.PARTSUPP",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF100.REGION",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF100.SUPPLIER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1000.CUSTOMER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1000.LINEITEM",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1000.NATION",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1000.ORDERS",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1000.PART",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1000.PARTSUPP",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1000.REGION",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:36.121000+00:00",
+        "privilege": "SELECT",
+        "granted_on": "TABLE",
+        "name": "SNOWFLAKE_SAMPLE_DATA.TPCH_SF1000.SUPPLIER",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:33.847000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "WAREHOUSE",
+        "name": "SYSTEM$STREAMLIT_NOTEBOOK_WH",
+        "granted_to": "ROLE",
+        "grantee_name": "PUBLIC",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      }
+    ]
+  },
+  "bases_visibles": {
+    "query_id": "01c8b20d-020a-21c8-0013-16ae000c825e",
+    "filas": [
+      {
+        "created_on": "2026-11-27 17:15:23.326000+00:00",
+        "name": "PSET4_DESEMPENO_47A",
+        "is_default": "N",
+        "is_current": "Y",
+        "origin": "",
+        "owner": "ACCOUNTADMIN",
+        "comment": "",
+        "options": "",
+        "retention_time": "1",
+        "kind": "STANDARD",
+        "owner_role_type": "ROLE",
+        "object_visibility": null,
+        "data_quality_monitoring_settings": null,
+        "resharing_settings": null
+      },
+      {
+        "created_on": "2026-11-14 14:48:31.351000+00:00",
+        "name": "SNOWFLAKE",
+        "is_default": "N",
+        "is_current": "N",
+        "origin": "SNOWFLAKE.ACCOUNT_USAGE",
+        "owner": "",
+        "comment": "",
+        "options": "",
+        "retention_time": "0",
+        "kind": "APPLICATION",
+        "owner_role_type": "",
+        "object_visibility": null,
+        "data_quality_monitoring_settings": null,
+        "resharing_settings": null
+      },
+      {
+        "created_on": "2026-11-14 14:48:35.762000+00:00",
+        "name": "SNOWFLAKE_LEARNING_DB",
+        "is_default": "N",
+        "is_current": "N",
+        "origin": "",
+        "owner": "ACCOUNTADMIN",
+        "comment": "Created by Snowflake during account provisioning",
+        "options": "",
+        "retention_time": "1",
+        "kind": "STANDARD",
+        "owner_role_type": "ROLE",
+        "object_visibility": null,
+        "data_quality_monitoring_settings": null,
+        "resharing_settings": null
+      },
+      {
+        "created_on": "2026-11-14 14:48:35.830000+00:00",
+        "name": "SNOWFLAKE_SAMPLE_DATA",
+        "is_default": "N",
+        "is_current": "N",
+        "origin": "SFSALESSHARED.SFC_SAMPLES_AWSUSEAST2.SAMPLE_DATA",
+        "owner": "ACCOUNTADMIN",
+        "comment": "Preloaded TPCH Data provided by Snowflake during account provisioning",
+        "options": "",
+        "retention_time": "0",
+        "kind": "IMPORTED DATABASE",
+        "owner_role_type": "ROLE",
+        "object_visibility": null,
+        "data_quality_monitoring_settings": null,
+        "resharing_settings": null
+      }
+    ]
+  },
+  "roles_habilitados": {
+    "query_id": "01c8b20d-020a-227d-0013-16ae000cd0b2",
+    "filas": [
+      {
+        "role_name": "PSET4_DESEMPENO_47A_ROLE"
+      },
+      {
+        "role_name": "PUBLIC"
+      },
+      {
+        "role_name": "SNOWFLAKE_LEARNING_ROLE"
+      }
+    ]
+  },
+  "SHOW GRANTS TO ROLE SNOWFLAKE_LEARNING_ROLE": {
+    "query_id": "01c8b20d-020a-2150-0013-16ae000cc0e6",
+    "filas": [
+      {
+        "created_on": "2026-11-14 14:48:35.790000+00:00",
+        "privilege": "CREATE SCHEMA",
+        "granted_on": "DATABASE",
+        "name": "SNOWFLAKE_LEARNING_DB",
+        "granted_to": "ROLE",
+        "grantee_name": "SNOWFLAKE_LEARNING_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:35.789000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "DATABASE",
+        "name": "SNOWFLAKE_LEARNING_DB",
+        "granted_to": "ROLE",
+        "grantee_name": "SNOWFLAKE_LEARNING_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:35.805000+00:00",
+        "privilege": "MONITOR",
+        "granted_on": "WAREHOUSE",
+        "name": "SNOWFLAKE_LEARNING_WH",
+        "granted_to": "ROLE",
+        "grantee_name": "SNOWFLAKE_LEARNING_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:35.806000+00:00",
+        "privilege": "OPERATE",
+        "granted_on": "WAREHOUSE",
+        "name": "SNOWFLAKE_LEARNING_WH",
+        "granted_to": "ROLE",
+        "grantee_name": "SNOWFLAKE_LEARNING_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      },
+      {
+        "created_on": "2026-11-14 14:48:35.804000+00:00",
+        "privilege": "USAGE",
+        "granted_on": "WAREHOUSE",
+        "name": "SNOWFLAKE_LEARNING_WH",
+        "granted_to": "ROLE",
+        "grantee_name": "SNOWFLAKE_LEARNING_ROLE",
+        "grant_option": "false",
+        "granted_by": "ACCOUNTADMIN"
+      }
+    ]
+  },
+  "SHOW FUTURE GRANTS TO ROLE PUBLIC": {
+    "query_id": "01c8b20d-020a-21c8-0013-16ae000c8266",
+    "filas": []
+  },
+  "SHOW FUTURE GRANTS TO ROLE SNOWFLAKE_LEARNING_ROLE": {
+    "query_id": "01c8b20d-020a-21c8-0013-16ae000c826a",
+    "filas": []
+  },
+  "SHOW FUTURE GRANTS TO ROLE PSET4_DESEMPENO_47A_ROLE": {
+    "query_id": "01c8b20d-020a-2150-0013-16ae000cc0ea",
+    "filas": []
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "lote": "2031-v01",
+  "alerta": null,
+  "alertas": [
+    {
+      "lote": "2031-v01",
+      "codigo": "DERIVA_LOG_AREA_M2",
+      "metrica": "PSI y p de Holm",
+      "valor": {
+        "psi": 0.4090064384807765,
+        "p_holm": 3.1095360707839782e-52
+      },
+      "umbral": {
+        "psi_min": 0.25,
+        "p_holm_menor": 0.05
+      },
+      "ventana": "un lote maduro",
+      "severidad": "aviso",
+      "destinatario": "Responsable de datos académico",
+      "accion": "Investigar distribución y estacionalidad en las próximas ventanas",
+      "reentrenamiento_ejecutado": false,
+      "monitor_sha256": "48aadc332c5ce32e9b75ac84240d83f3b8b4d464822674ec429257f9a914ab88",
+      "monitor_previo_sha256": null
+    },
+    {
+      "lote": "2031-v01",
+      "codigo": "DERIVA_LOG_IMPORTE_EMISION",
+      "metrica": "PSI y p de Holm",
+      "valor": {
+        "psi": 0.26091385731587513,
+        "p_holm": 1.5430151348922941e-28
+      },
+      "umbral": {
+        "psi_min": 0.25,
+        "p_holm_menor": 0.05
+      },
+      "ventana": "un lote maduro",
+      "severidad": "aviso",
+      "destinatario": "Responsable de datos académico",
+      "accion": "Investigar distribución y estacionalidad en las próximas ventanas",
+      "reentrenamiento_ejecutado": false,
+      "monitor_sha256": "48aadc332c5ce32e9b75ac84240d83f3b8b4d464822674ec429257f9a914ab88",
+      "monitor_previo_sha256": null
+    },
+    {
+      "lote": "2031-v01",
+      "codigo": "DERIVA_MES_EMISION_COS",
+      "metrica": "PSI y p de Holm",
+      "valor": {
+        "psi": 5.100313389993158,
+        "p_holm": 0.002
+      },
+      "umbral": {
+        "psi_min": 0.25,
+        "p_holm_menor": 0.05
+      },
+      "ventana": "un lote maduro",
+      "severidad": "aviso",
+      "destinatario": "Responsable de datos académico",
+      "accion": "Investigar distribución y estacionalidad en las próximas ventanas",
+      "reentrenamiento_ejecutado": false,
+      "monitor_sha256": "48aadc332c5ce32e9b75ac84240d83f3b8b4d464822674ec429257f9a914ab88",
+      "monitor_previo_sha256": null
+    },
+    {
+      "lote": "2031-v01",
+      "codigo": "DERIVA_MES_EMISION_SIN",
+      "metrica": "PSI y p de Holm",
+      "valor": {
+        "psi": 6.603944458352759,
+        "p_holm": 0.002
+      },
+      "umbral": {
+        "psi_min": 0.25,
+        "p_holm_menor": 0.05
+      },
+      "ventana": "un lote maduro",
+      "severidad": "aviso",
+      "destinatario": "Responsable de datos académico",
+      "accion": "Investigar distribución y estacionalidad en las próximas ventanas",
+      "reentrenamiento_ejecutado": false,
+      "monitor_sha256": "48aadc332c5ce32e9b75ac84240d83f3b8b4d464822674ec429257f9a914ab88",
+      "monitor_previo_sha256": null
+    },
+    {
+      "lote": "2031-v01",
+      "codigo": "COSTO_SOBRE_REGLA",
+      "metrica": "costo champion menos regla",
+      "valor": 0.07000000000000006,
+      "umbral": 0.05,
+      "ventana": "un lote maduro",
+      "severidad": "aviso",
+      "destinatario": "Responsable de modelo académico",
+      "accion": "Revisar priorización y errores por segmento",
+      "reentrenamiento_ejecutado": false,
+      "monitor_sha256": "48aadc332c5ce32e9b75ac84240d83f3b8b4d464822674ec429257f9a914ab88",
+      "monitor_previo_sha256": null
+    },
+    {
+      "lote": "2031-v01",
+      "codigo": "AUC_BAJO_CV",
+      "metrica": "extremo superior IC95% de AUC",
+      "valor": 0.4716796875,
+      "umbral": 0.5659425421353889,
+      "ventana": "un lote maduro",
+      "severidad": "aviso",
+      "destinatario": "Responsable de modelo académico",
+      "accion": "Revisar etiquetas, cohorte y desempeño",
+      "reentrenamiento_ejecutado": false,
+      "monitor_sha256": "48aadc332c5ce32e9b75ac84240d83f3b8b4d464822674ec429257f9a914ab88",
+      "monitor_previo_sha256": null
+    }
+  ],
+  "monitor": {
+    "lote": "2031-v01",
+    "protocolo": "monitoreo-v1",
+    "linaje": {
+      "protocolo": "c3f67bdeb8a870fe61394fdd42e2ef8472a24fdaf20504b4c6cbb4f8e8e2d519",
+      "model_run": "460a2ac4d2a84f6bae55cce0639177dc",
+      "telemetria_transporte": "no atribuida",
+      "corte": "2031-05-05",
+      "claves": 800,
+      "sello_sha256": "77f2e9976bc8952a57a9f5b983ea03342fed18538ac9a5ce2b743e43f3df51a7",
+      "etiquetas_sha256": "afb735849fc34ebf9ce429dda8b23ed6285d1af978ee8d1493c045512754e249"
+    },
+    "sistema": {
+      "filas": 800,
+      "inferencia_batch": {
+        "n": 1,
+        "p50_ms": 137.60744300088845,
+        "p95_ms": 137.60744300088845
+      },
+      "kestra_http_tarea": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null
+      },
+      "puntuar_http": {
+        "n": 0,
+        "4xx": 0,
+        "5xx": 0,
+        "5xx_controlados": 0,
+        "5xx_no_controlados": 0
+      },
+      "api_predecir": {
+        "solicitudes_atribuidas": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "4xx": null,
+        "5xx": null
+      }
+    },
+    "modelo": {
+      "roc_auc": 0.43080078125,
+      "roc_auc_ic95": [
+        0.3894314778645833,
+        0.4716796875
+      ],
+      "cv_media": 0.5704640008296623,
+      "cv_de": 0.0022607293471367104,
+      "cv_piso": 0.5659425421353889,
+      "diferencia_cv": -0.13966321957966232,
+      "average_precision": 0.35123424916527857,
+      "brier": 0.26487180750375133,
+      "positivas": 320,
+      "prevalencia": 0.4,
+      "score_media": 0.5341580399689485,
+      "score_p10": 0.4807647009423545,
+      "score_p90": 0.5939257041776257,
+      "score_hist": {
+        "bordes": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001,
+          0.7000000000000001,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "conteos": [
+          0,
+          0,
+          0,
+          0,
+          169,
+          568,
+          63,
+          0,
+          0,
+          0
+        ]
+      },
+      "recomendaciones_individuales": 350,
+      "version": "1",
+      "bajo_cv_confirmado": true
+    },
+    "negocio": {
+      "champion": {
+        "contactos": 80,
+        "tp": 27,
+        "fp": 53,
+        "fn": 293,
+        "costo": 1.165
+      },
+      "regla_academica": {
+        "contactos": 80,
+        "tp": 41,
+        "fp": 39,
+        "fn": 279,
+        "costo": 1.095
+      },
+      "sin_recordatorios": {
+        "contactos": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 320,
+        "costo": 1.2
+      }
+    },
+    "datos": {
+      "LOG_IMPORTE_EMISION": {
+        "psi": 0.26091385731587513,
+        "metodo": "KS exacto (p aproximada con empates)",
+        "estadistico": 0.21134989484752892,
+        "p": 2.2043073355604203e-29,
+        "faltantes": 0,
+        "fuera_contrato": 0,
+        "fuera_rango_entrenamiento": 1,
+        "categorias_desconocidas": 0,
+        "n": 800,
+        "n_referencia": 9510,
+        "p_holm": 1.5430151348922941e-28,
+        "senal": true,
+        "banda_psi": "alta"
+      },
+      "LOG_AREA_M2": {
+        "psi": 0.4090064384807765,
+        "metodo": "KS exacto (p aproximada con empates)",
+        "estadistico": 0.2886651871870954,
+        "p": 3.886920088479973e-53,
+        "faltantes": 25,
+        "fuera_contrato": 0,
+        "fuera_rango_entrenamiento": 0,
+        "categorias_desconocidas": 0,
+        "n": 800,
+        "n_referencia": 9510,
+        "p_holm": 3.1095360707839782e-52,
+        "senal": true,
+        "banda_psi": "alta"
+      },
+      "PLAZO_DIAS_SIMULADO": {
+        "psi": 0.005004171671198229,
+        "metodo": "KS permutación condicional (soporte discreto)",
+        "estadistico": 0.026356466876971574,
+        "p": 0.19666666666666666,
+        "faltantes": 0,
+        "fuera_contrato": 0,
+        "fuera_rango_entrenamiento": 0,
+        "categorias_desconocidas": 0,
+        "n": 800,
+        "n_referencia": 9510,
+        "p_holm": 0.59,
+        "senal": false,
+        "banda_psi": "baja"
+      },
+      "MES_EMISION_SIN": {
+        "psi": 6.603944458352759,
+        "metodo": "KS permutación condicional (soporte discreto)",
+        "estadistico": 0.7449001051524711,
+        "p": 0.0003333333333333333,
+        "faltantes": 0,
+        "fuera_contrato": 0,
+        "fuera_rango_entrenamiento": 0,
+        "categorias_desconocidas": 0,
+        "n": 800,
+        "n_referencia": 9510,
+        "p_holm": 0.002,
+        "senal": true,
+        "banda_psi": "alta"
+      },
+      "MES_EMISION_COS": {
+        "psi": 5.100313389993158,
+        "metodo": "KS permutación condicional (soporte discreto)",
+        "estadistico": 0.8511014721345952,
+        "p": 0.0003333333333333333,
+        "faltantes": 0,
+        "fuera_contrato": 0,
+        "fuera_rango_entrenamiento": 0,
+        "categorias_desconocidas": 0,
+        "n": 800,
+        "n_referencia": 9510,
+        "p_holm": 0.002,
+        "senal": true,
+        "banda_psi": "alta"
+      },
+      "ZONA_SIMULADA": {
+        "psi": 6.984383470579719e-05,
+        "metodo": "Chi-cuadrado Pearson",
+        "estadistico": 0.04635914804699211,
+        "p": 0.9770870085729195,
+        "faltantes": 0,
+        "fuera_contrato": 0,
+        "fuera_rango_entrenamiento": 0,
+        "categorias_desconocidas": 0,
+        "n": 800,
+        "n_referencia": 9510,
+        "p_holm": 1.0,
+        "senal": false,
+        "banda_psi": "baja"
+      },
+      "USO_PREDIO": {
+        "psi": 0.0009535436407799253,
+        "metodo": "Chi-cuadrado Pearson",
+        "estadistico": 0.6672008104786301,
+        "p": 0.7163399707428628,
+        "faltantes": 0,
+        "fuera_contrato": 0,
+        "fuera_rango_entrenamiento": 0,
+        "categorias_desconocidas": 0,
+        "n": 800,
+        "n_referencia": 9510,
+        "p_holm": 1.0,
+        "senal": false,
+        "banda_psi": "baja"
+      },
+      "CANAL_NOTIFICACION": {
+        "psi": 0.017887281962602062,
+        "metodo": "Chi-cuadrado Pearson",
+        "estadistico": 12.952140101430638,
+        "p": 0.0047412566648985625,
+        "faltantes": 18,
+        "fuera_contrato": 0,
+        "fuera_rango_entrenamiento": 0,
+        "categorias_desconocidas": 0,
+        "n": 800,
+        "n_referencia": 9510,
+        "p_holm": 0.01896502665959425,
+        "senal": false,
+        "banda_psi": "baja"
+      }
+    },
+    "diagnostico": {
+      "features_senal": [
+        "LOG_AREA_M2",
+        "LOG_IMPORTE_EMISION",
+        "MES_EMISION_COS",
+        "MES_EMISION_SIN"
+      ],
+      "datos": "deriva_con_impacto_observado",
+      "impacto_observado": true,
+      "posible_conceptual": false,
+      "brecha_costo": 0.07000000000000006,
+      "racha_desempeno": 1,
+      "reentrenamiento_elegible": false,
+      "reentrenamiento_ejecutado": false
+    }
+  },
+  "reutilizado": false,
+  "monitor_sha256": "48aadc332c5ce32e9b75ac84240d83f3b8b4d464822674ec429257f9a914ab88",
+  "commit_query_id": "01c8b226-020a-2150-0013-16ae000cc1f2"
+}

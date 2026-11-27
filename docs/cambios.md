@@ -128,3 +128,9 @@ El gráfico del memo y la presentación contiene el ajuste por calendario y el r
 CI ejecuta pytest y construye Bridge y API en secuencia. CD toma el SHA de CI exitoso en un push a `main` de este repositorio. Compose resolvió esa referencia GHCR de prueba para la API y tres workers. La ejecución remota y el paquete publicado se pueden verificar en los enlaces del repositorio. La evidencia de prueba local registra el SHA de código anterior al commit documental y el identificador de la imagen local. [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run) · [Uso de GHCR desde Compose](../README.md#arranque).
 
 [FastAPI final y aliases](evidencia/fase_4_6/api-final-publica.json) · [Repositorio](https://github.com/JordiFarinango/pset4) · [Actions](https://github.com/JordiFarinango/pset4/actions) · [Paquete de la API](https://github.com/JordiFarinango/pset4/pkgs/container/pset4%2Fapi).
+
+## Cierre del ensayo aislado 4.7A
+
+- Dos lotes maduros confirmaron pérdida de desempeño y dispararon un único ajuste. Kestra recuperó el error de entrada y el HTTP 409 de la decisión, con aprobación persistida en Snowflake.
+- MLflow y FastAPI aislados quedaron en champion v2. El costo de hold-out bajó de 1,314 a 1,178 y el Brier subió de 0,279 a 0,319. El original conserva champion v1 y challenger v3 rechazado.
+- Entrega: informe de 4.7A, exportaciones aisladas, capturas de Kestra y API, guion de 6:55. Se conservan las limitaciones de TabPFN y del arranque limpio completo.

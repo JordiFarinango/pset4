@@ -179,12 +179,16 @@ def gate(cur, job, policy, context):
                        policy=policy, cv=context["cv"])
 
 
-def kestra_execution(eid):
-    require(fullmatch(r"[A-Za-z0-9-]{8,60}", eid or "") is not None, "EJECUCION_INVALIDA")
+def kestra_read(route):
     auth = b64encode(f"{environ['KESTRA_ADMIN_EMAIL']}:{environ['KESTRA_ADMIN_PASSWORD']}".encode()).decode()
-    request = Request(f"http://kestra:8080/api/v1/main/executions/{eid}", headers={"Authorization": f"Basic {auth}"})
+    request = Request(f"http://kestra:8080/api/v1/main/{route}", headers={"Authorization": f"Basic {auth}"})
     with urlopen(request, timeout=15) as response:
         return json.load(response)
+
+
+def kestra_execution(eid):
+    require(fullmatch(r"[A-Za-z0-9-]{8,60}", eid or "") is not None, "EJECUCION_INVALIDA")
+    return kestra_read(f"executions/{eid}")
 
 
 def verify_trigger(job):
@@ -303,15 +307,46 @@ def evaluate(job, plan, policy, context, manifest):
 def decide(job):
     state = kestra_execution(job.ejecucion)
     pause = next((task for task in state.get("taskRunList", []) if task["taskId"] == "aprobacion_humana"), {})
-    require(pause.get("state", {}).get("current") == "SUCCESS" and job.aprobada is not None
-            and bool((job.motivo or "").strip()), "DECISION_HUMANA_AUSENTE")
-    # Esta demostración se detiene ante la pausa. Un rechazo se conserva sin modificar aliases.
-    require(not job.aprobada, "PROMOCION_REQUIERE_CONTINUACION_SUPERVISADA")
+    require((state["namespace"], state["flowId"]) == ("pset4.aislado47a", "reentrenamiento")
+            and pause.get("state", {}).get("current") == "SUCCESS", "DECISION_HUMANA_AUSENTE")
+    proof = kestra_read(f"outputs/tasks/{job.ejecucion}/{pause['id']}")
+    human, resumed = proof.get("onResume", {}), proof.get("resumed", {})
+    require(type(human.get("aprobada")) is bool and bool(human.get("motivo", "").strip())
+            and bool(resumed.get("on")) and resumed.get("to") == "SUCCESS", "DECISION_HUMANA_AUSENTE")
+    require((job.aprobada, job.motivo) == (human["aprobada"], human["motivo"]), "DECISION_DIVERGENTE")
     with ledger.connect(job.ejecucion) as cur, ledger.locked(cur):
         comparison = ledger.get(cur, "EVENTOS", "comparacion")
         require(comparison and comparison["ejecucion"] == job.ejecucion, "COMPARACION_AUSENTE")
-        return ledger.put(cur, "EVENTOS", "decision", job.ejecucion, {"aprobada": False, "motivo": job.motivo,
-                          "por": job.por, "comparacion_sha256": comparison["sha256"]})
+        receipt = {"aprobada": human["aprobada"], "motivo": human["motivo"], "por": resumed.get("by"),
+                   "reanudada_en": resumed["on"], "pausa_sha256": fingerprint(proof),
+                   "comparacion_sha256": comparison["sha256"]}
+        if not human["aprobada"]:
+            return ledger.put(cur, "EVENTOS", "decision", job.ejecucion, receipt)
+        report = comparison["datos"]
+        fit_record = ledger.get(cur, "EVENTOS", "ajuste")
+        require(report["elegible"] and len(report["criterios"]) == 4 and all(report["criterios"].values())
+                and fit_record and fit_record["ejecucion"] == job.ejecucion, "PROMOCION_NO_ELEGIBLE")
+        fit_data = fit_record["datos"]
+        c, _ = tracker()
+        version = c.get_model_version_by_alias(REGISTRY, "challenger")
+        require((version.version, version.run_id, version.tags.get("sha256")) ==
+                (report["challenger_version"], report["run_id"], fit_data["sha256"])
+                and version.run_id == fit_data["run_id"] and version.status == "READY"
+                and version.tags.get("promocion.elegible") == "true", "CHALLENGER_DIVERGENTE")
+        old = report["champion_version"]
+        receipt.update(champion_anterior=old, champion_version=version.version, run_id=version.run_id)
+        current = c.get_model_version_by_alias(REGISTRY, "champion").version
+        intent = ledger.get(cur, "EVENTOS", "promocion_autorizada")
+        require(current == old or (current == version.version and intent and intent["datos"] == receipt),
+                "CHAMPION_DIVERGENTE")
+        ledger.put(cur, "EVENTOS", "promocion_autorizada", job.ejecucion, receipt)
+    # El recibo de autorización queda confirmado antes de cambiar el alias en el registro separado.
+    c.set_model_version_tag(REGISTRY, version.version, "promocion.estado", "aprobada")
+    c.set_model_version_tag(REGISTRY, version.version, "promocion.pausa_sha256", receipt["pausa_sha256"])
+    c.set_registered_model_alias(REGISTRY, "champion", version.version)
+    require(c.get_model_version_by_alias(REGISTRY, "champion").run_id == version.run_id, "PROMOCION_NO_CONFIRMADA")
+    with ledger.connect(job.ejecucion) as cur, ledger.locked(cur):
+        return ledger.put(cur, "EVENTOS", "decision", job.ejecucion, receipt)
 
 
 @app.get("/salud")

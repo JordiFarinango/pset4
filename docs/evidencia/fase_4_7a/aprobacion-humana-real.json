@@ -1,0 +1,10 @@
+{
+  "onResume": {
+    "motivo": "Se aprueba la promoción del challenger v2 en el entorno académico aislado porque cumple los cuatro criterios de promoción. Reduce el costo por obligación en un 10,3 % frente al champion y mejora el ROC-AUC de 0,4288 a 0,7014 sobre 650 obligaciones independientes. Se reconoce el deterioro del Brier, por lo que su uso se limita a la priorización académica, sin autorizar operaciones municipales reales.",
+    "aprobada": true
+  },
+  "resumed": {
+    "on": "2026-11-27T18:02:19.098017027",
+    "to": "SUCCESS"
+  }
+}

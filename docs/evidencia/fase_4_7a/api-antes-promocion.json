@@ -1,0 +1,12 @@
+{
+  "nombre": "pset4-predial-urbano-modelo",
+  "alias": "champion",
+  "version": "1",
+  "familia": "logistica",
+  "run_id": "986b1f6efba248269c9f0736c6278baa",
+  "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+  "tipo_score": "probabilidad_logistica_nativa",
+  "umbral": 0.54,
+  "motivo_respaldo": null,
+  "operacion_real_habilitada": false
+}

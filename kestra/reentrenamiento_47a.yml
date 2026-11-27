@@ -4,13 +4,6 @@ description: Ajusta por alerta confirmada y pausa ante la decisión humana.
 concurrency:
   limit: 1
   behavior: QUEUE
-inputs:
-  - id: alerta_id
-    type: STRING
-  - id: alerta_sha256
-    type: STRING
-  - id: origen_ejecucion
-    type: STRING
 tasks:
   - id: ajustar
     type: io.kestra.plugin.core.http.Request
@@ -21,7 +14,7 @@ tasks:
     options:
       timeout: {connectTimeout: PT5S, readIdleTimeout: PT4M}
     body: >-
-      {"ejecucion":{{ execution.id | toJson }},"alerta_id":{{ inputs.alerta_id | toJson }},"alerta_sha256":{{ inputs.alerta_sha256 | toJson }},"origen_ejecucion":{{ inputs.origen_ejecucion | toJson }},"corte":"2031-06-02"}
+      {"ejecucion":{{ execution.id | toJson }},"alerta_id":{{ trigger.outputs.alerta_id | toJson }},"alerta_sha256":{{ trigger.outputs.alerta_sha256 | toJson }},"origen_ejecucion":{{ trigger.executionId | toJson }},"corte":"2031-06-02"}
   - id: comparar
     type: io.kestra.plugin.core.http.Request
     uri: http://worker:8097/comparar
@@ -56,7 +49,3 @@ triggers:
         flowId: monitoreo
         states: [SUCCESS]
         when: "{{ (execution.outputs.reentrenamiento_elegible ?? false) == true }}"
-    inputs:
-      alerta_id: "{{ trigger.outputs.alerta_id }}"
-      alerta_sha256: "{{ trigger.outputs.alerta_sha256 }}"
-      origen_ejecucion: "{{ trigger.executionId }}"
