@@ -92,3 +92,9 @@ La Fase 3.3 conserva las 33 corridas anteriores, registra los SHA efectivos y de
 - Se congelaron ocho lotes semanales de 2027, con 384 claves distintas de entrenamiento y evaluación. El lote 08 incorpora los cambios de área y oportunidades de pago predeclarados. [Manifiesto](evidencia/fase_4_2/manifiesto.json).
 - Kestra completó la ejecución y su repetición. El lote inicial recuperó una pérdida de respuesta posterior al COMMIT. Snowflake conservó claves, huellas y ledger. Se confirmaron 384 targets diferidos y el bloqueo anticipado. [Idempotencia](evidencia/fase_4_2/idempotencia.json) · [Maduración](evidencia/fase_4_2/maduracion.json).
 - Al cupo del 10 %, el champion redujo 2,71 % el costo frente a la regla sobre la población simulada. Se conservaron aliases, exportación, notebook y serie para monitoreo. [Informe](fase_4_2.md) · [Predicciones CSV](predicciones.csv).
+
+## Fase 4.3 · Monitoreo, deriva y tablero
+
+- Se congeló la política de monitoreo antes de ejecutar. Se evaluaron ocho lotes maduros contra 9.510 filas de desarrollo con PSI, KS, chi-cuadrado, Holm e intervalos de ROC-AUC. [Informe](fase_4_3.md).
+- Kestra publicó ocho lotes y 21 alertas en Snowflake. La repetición conservó huellas y ejecución original. La deriva de área del lote 08 quedó visible junto con las señales estacionales y el 503 controlado. Cero lotes habilitaron revisión de reentrenamiento. [Relectura](evidencia/fase_4_3/verificacion-persistencia.json).
+- Se verificaron seis pruebas, el tablero Streamlit con consultas auténticas y los aliases aprobados. [Tablero](evidencia/fase_4_3/tablero-apptest.json) · [Métricas](monitoreo.csv) · [Alertas](alertas.csv).

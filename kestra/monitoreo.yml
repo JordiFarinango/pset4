@@ -1,0 +1,27 @@
+id: monitoreo
+namespace: pset4.sintetico
+description: Monitoreo de los ocho lotes sellados. El trabajador comprueba score y maduración antes de persistir.
+concurrency:
+  limit: 1
+  behavior: QUEUE
+inputs:
+  - id: confirmar
+    type: BOOL
+    defaults: false
+tasks:
+  - id: calcular_y_publicar
+    type: io.kestra.plugin.core.http.Request
+    runIf: "{{ inputs.confirmar }}"
+    uri: http://monitoreo-worker:8092/monitorear
+    method: POST
+    contentType: application/json
+    timeout: PT4M
+    options:
+      followRedirects: false
+      timeout: {connectTimeout: PT5S, readIdleTimeout: PT3M}
+    retry:
+      type: constant
+      maxAttempts: 2
+      interval: PT10S
+    body: >-
+      {"ejecucion":"{{ execution.id }}"}

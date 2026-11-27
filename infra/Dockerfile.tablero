@@ -1,0 +1,5 @@
+FROM pset4-api:local
+USER root
+RUN python -m pip install --no-cache-dir streamlit==1.55.0 && python -m pip check
+USER 185:185
+EXPOSE 8501

@@ -1,0 +1,69 @@
+name: pset4-monitoreo
+
+x-runtime: &runtime
+  init: true
+  read_only: true
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  cpus: 1
+  pids_limit: 80
+  tmpfs: ["/tmp:rw,nosuid,size=96m,mode=1777"]
+  logging:
+    driver: json-file
+    options: {max-size: "5m", max-file: "2"}
+
+services:
+  monitoreo-worker:
+    <<: *runtime
+    image: ${PSET4_API_IMAGE:-pset4-api:local}
+    command: ["uvicorn", "monitoreo.worker:app", "--host", "0.0.0.0", "--port", "8092"]
+    mem_limit: 640m
+    volumes:
+      - ./monitoreo:/app/monitoreo:ro
+      - ./config:/monconfig:ro
+      - ./.runtime/fase_4_3:/referencia:ro
+      - type: bind
+        source: "${PSET4_SNOWFLAKE_DIR:?Configura el directorio autorizado}"
+        target: /run/pset4-snowflake
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [kestra, egress]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8092/salud', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  tablero:
+    <<: *runtime
+    image: pset4-tablero:local
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.tablero
+    profiles: [tablero]
+    command: ["streamlit", "run", "monitoreo/tablero.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false"]
+    ports: ["127.0.0.1:${PSET4_TABLERO_PORT:-8501}:8501"]
+    mem_limit: 560m
+    environment:
+      PYTHONPATH: /app
+    volumes:
+      - ./monitoreo:/app/monitoreo:ro
+      - type: bind
+        source: "${PSET4_SNOWFLAKE_DIR:?Configura el directorio autorizado}"
+        target: /run/pset4-snowflake
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [egress]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+networks:
+  kestra:
+    name: pset4-synthetic_bridge_control
+    external: true
+  egress:
