@@ -124,4 +124,5 @@ docs/evidencia/fase_3_4/tuning-v1/graficos/*
 !docs/evidencia/fase_4_5/reproduccion-candidatos.json
 !docs/evidencia/fase_4_5/dependencias-verificadas.json
 !docs/evidencia/fase_4_5/pdf-verificados.json
-docs/evidencia/fase_4_6/
+docs/evidencia/fase_4_6/*
+!docs/evidencia/fase_4_6/api-final-publica.json

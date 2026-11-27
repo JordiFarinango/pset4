@@ -1,0 +1,36 @@
+{
+  "codigo_probado": "e7c7e89c1ac2acd56ce44b4ca67c283da0fbe393",
+  "imagen_local": {
+    "etiqueta": "pset4-api:fase46",
+    "id": "sha256:6d616a3597a5e100240c7d071dead8c2d1726b6ab79341ed7c3430c92b5717c5",
+    "bytes": 256190703
+  },
+  "salud_http": 200,
+  "modelo_http": 200,
+  "salud": {
+    "estado": "ok",
+    "modelo_cargado": true,
+    "persistencia": "deshabilitada",
+    "operacion_real_habilitada": false
+  },
+  "prediccion_estado": 200,
+  "modelo": {
+    "nombre": "pset4-predial-urbano-modelo",
+    "alias": "champion",
+    "version": "1",
+    "familia": "logistica",
+    "run_id": "460a2ac4d2a84f6bae55cce0639177dc",
+    "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+    "tipo_score": "probabilidad_logistica_nativa",
+    "umbral": 0.54,
+    "motivo_respaldo": null,
+    "operacion_real_habilitada": false
+  },
+  "invalida_estado": 422,
+  "aliases_finales": {
+    "champion": "1",
+    "challenger": "3"
+  },
+  "servicios_saludables": 10,
+  "contenedores_y_montajes_sin_cambios": true
+}
