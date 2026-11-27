@@ -1,0 +1,46 @@
+{
+  "id": "produccion-sintetica-v1",
+  "classification": "SYNTHETIC",
+  "year": 2027,
+  "first_monday": "2027-01-04",
+  "weeks": 8,
+  "rows_per_week": 48,
+  "selection": "menor OBLIGACION_ID en la ventana de emisión, sin puntuar ni consultar etiquetas",
+  "seed_regular": 90527113,
+  "seed_drift": 60594073,
+  "generator_version": "mc-eventos-v1",
+  "generator_per_year": 4000,
+  "observation_end": "2028-12-31",
+  "horizon_days": 90,
+  "label_offset_days": 91,
+  "drift_week": 8,
+  "drift": {
+    "area_log_mean": 5.45,
+    "arrival_scale_days": 90
+  },
+  "unchanged": {
+    "area_log_mean": 5,
+    "arrival_scale_days": 58
+  },
+  "champion": {
+    "version": "1",
+    "run_id": "460a2ac4d2a84f6bae55cce0639177dc"
+  },
+  "challenger": {
+    "version": "2",
+    "run_id": "ba4e7e2442d94860b6a9555effe589c5"
+  },
+  "policy": {
+    "primary": 10,
+    "sensitivity": [
+      5,
+      20
+    ],
+    "fp": 1,
+    "fn": 3
+  },
+  "other_reserved": {
+    "drift_2028": 2028,
+    "retraining": 2029
+  }
+}
