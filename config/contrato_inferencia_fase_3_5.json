@@ -1,0 +1,168 @@
+{
+  "id": "pset4-predial-inferencia-v1",
+  "model": "pset4-predial-urbano-modelo",
+  "runtime": {
+    "loader": "models:/pset4-predial-urbano-modelo@{alias}",
+    "fallback": "regla_academica",
+    "efectos_operativos": false
+  },
+  "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "LOG_IMPORTE_EMISION",
+      "LOG_AREA_M2",
+      "PLAZO_DIAS_SIMULADO",
+      "MES_EMISION_SIN",
+      "MES_EMISION_COS",
+      "ZONA_SIMULADA",
+      "USO_PREDIO",
+      "CANAL_NOTIFICACION"
+    ],
+    "properties": {
+      "LOG_IMPORTE_EMISION": {
+        "type": "number",
+        "minimum": 0
+      },
+      "LOG_AREA_M2": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "PLAZO_DIAS_SIMULADO": {
+        "type": "integer",
+        "enum": [
+          30,
+          45,
+          60
+        ]
+      },
+      "MES_EMISION_SIN": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+      },
+      "MES_EMISION_COS": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+      },
+      "ZONA_SIMULADA": {
+        "type": "string",
+        "enum": [
+          "Z1",
+          "Z2",
+          "Z3"
+        ]
+      },
+      "USO_PREDIO": {
+        "type": "string",
+        "enum": [
+          "RESIDENCIAL",
+          "COMERCIAL",
+          "MIXTO"
+        ]
+      },
+      "CANAL_NOTIFICACION": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "DIGITAL",
+          "PAPEL",
+          "PRESENCIAL",
+          null
+        ]
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "score_clase_1",
+      "tipo_score",
+      "version_modelo",
+      "alias",
+      "run_id",
+      "git_sha",
+      "prediccion_utc",
+      "linaje",
+      "operacion_real_habilitada"
+    ],
+    "properties": {
+      "score_clase_1": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "tipo_score": {
+        "enum": [
+          "probabilidad_logistica_nativa",
+          "probabilidad_svc_sigmoide_temporal",
+          "score_regla_academica"
+        ]
+      },
+      "version_modelo": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "alias": {
+        "enum": [
+          "champion",
+          "challenger",
+          "respaldo"
+        ]
+      },
+      "run_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "git_sha": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40}$"
+      },
+      "prediccion_utc": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "linaje": {
+        "type": "object",
+        "required": [
+          "fuente_entrenamiento",
+          "query_id",
+          "snapshot_sha256",
+          "linaje_elt"
+        ],
+        "properties": {
+          "fuente_entrenamiento": {
+            "type": "string"
+          },
+          "query_id": {
+            "type": "string"
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "linaje_elt": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "operacion_real_habilitada": {
+        "const": false
+      }
+    }
+  }
+}

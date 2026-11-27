@@ -61,7 +61,7 @@ def approve(path):
         for cell in notebook["cells"]:
             for output in cell.get("outputs", []):
                 for mime, value in output.get("data", {}).items():
-                    if mime == "image/png" and relative == "notebooks/01_eda.ipynb":
+                    if mime == "image/png" and relative in {"notebooks/01_eda.ipynb", "notebooks/04_tuning.ipynb", "notebooks/05_seleccion.ipynb"}:
                         with Image.open(BytesIO(b64decode("".join(value), validate=True))) as graph:
                             graph.verify()
                     elif mime not in {"text/plain", "text/html"}:

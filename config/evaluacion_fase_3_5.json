@@ -1,0 +1,69 @@
+{
+  "id": "evaluacion-independiente-v1",
+  "training": {
+    "snapshot_sha256": "c6b64ce3fb2a4306ad4080f8397862a90ea2f7a469aad9e7e9bd203cfc880487",
+    "query_id": "01c8ae12-030a-1f57-0013-16ae000bb336",
+    "rows": 9510,
+    "finalists_manifest": "docs/evidencia/fase_3_4/tuning-v1/finalistas.json",
+    "seed": 20261117
+  },
+  "population": {
+    "seed": 871450329,
+    "years": [
+      2025,
+      2026
+    ],
+    "per_year": 2000,
+    "observation_end": "2027-12-31",
+    "future_reserved": {
+      "produccion": [
+        2027
+      ],
+      "deriva": [
+        2028
+      ],
+      "reentrenamiento": [
+        2029
+      ]
+    }
+  },
+  "calibration": {
+    "warmup_months": 12,
+    "inner_window_months": 3,
+    "threshold_grid_percent": [
+      5,
+      95,
+      1
+    ],
+    "regularization_c": 1
+  },
+  "policy": {
+    "caps": [
+      5,
+      10,
+      20
+    ],
+    "primary": 10,
+    "fp": 1,
+    "fn": 3,
+    "target_reduction": 0.1,
+    "tie": "sha256(lote:obligacion)",
+    "threshold_rule": "balanced_accuracy_oof_then_nearest_0.5_then_lower"
+  },
+  "selection": {
+    "rule": "paired_auc_interval_then_primary_cost_then_cohort_auc_range_then_normalized_latency_then_logistic",
+    "bootstrap": {
+      "weeks_per_block": 4,
+      "replicates": 1000,
+      "seed": 7351289,
+      "confidence": 0.95
+    },
+    "n_subgroup_min": 100,
+    "min_class_subgroup": 10
+  },
+  "permutation": {
+    "fold": 2023,
+    "repeats": 3,
+    "seed": 8341529
+  }
+}

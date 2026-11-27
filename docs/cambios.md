@@ -66,3 +66,11 @@ Nota oficial **8,3/10**. La matriz recoge las seis observaciones según el resum
 | Faltaba prompting de un LLM | SmolLM2 generó 30 respuestas de ensayo y 120 de validación. La comparación común usa las mismas 40 claves por fold. | Cobertura 120/120 y ROC-AUC media de 0,39652 frente a Dummy de 0,50000. El panel tiene su propio ranking. [Prompts y comparaciones](fase_3_3.md#prompting-auténtico--panel-temporal-de-120-claves). |
 
 La Fase 3.3 conserva las 33 corridas anteriores, registra los SHA efectivos y deja separados los dos experimentos. El costo de TabPFN se evaluó bajo el cupo principal del 10 % y se conserva el límite ideal del 9,22 %. El tuning, la evaluación independiente y la promoción quedan para otra fase.
+
+## Fase 3.4 · Tuning y selección preliminar
+
+| Observación del PSet #3 | Corrección | Evidencia y alcance |
+|---|---|---|
+| Justificar grilla acotada frente a búsqueda aleatoria | Se congelaron grillas de logística e HistGradientBoosting y búsqueda aleatoria log-uniforme reproducible para SVC. | 90 configuraciones convencionales y 270 ajustes verificados. El tuning de TabPFN requiere presupuesto aparte para cumplir literalmente el ranking general. [Informe](fase_3_4.md#elegibilidad-y-enunciado-académico). |
+| Comparación de candidatos y resultados de negocio | TabPFN se incorporó al panel por clave a partir de OOF. Se compararon defaults, ajustes, baselines y piso ideal bajo los mismos cupos. | 120 claves en el panel y benchmark completo separado. La meta del 10 % conserva su límite matemático de 9,22 % al cupo principal. [Resultados](fase_3_4.md#resultados-verificados-el-26-de-noviembre-de-2026). |
+| Trazabilidad y selección | Corridas jerárquicas con el mismo SHA, manifiesto, snapshot y folds. Comparación pareada y dos finalistas con identificadores explícitos. | Logística default y SVC `svc-16`. La calibración de SVC y la evaluación independiente siguen pendientes, con aliases del Registry vacíos. [Finalistas](fase_3_4.md#finalistas-preliminares). |
