@@ -16,6 +16,8 @@ Dummy prior y regla de negocio se comparan con logística, RF, HistGradientBoost
 
 El supervisor exige al menos 5 GiB disponibles, 10 GiB de disco y servicios saludables antes de cada ajuste. Ejecuta un worker y dos hilos nativos. Mide el árbol del worker, reserva 2,5 GiB al host y detiene el worker propio si supera 3 GiB de memoria o su tiempo máximo. Revisa salud y presión de Docker mientras corre. Un preflight que no pasa impide disparar un fit. Los intentos, fallos y advertencias se conservan.
 
+El registro de los primeros modelos falló porque `skops` solicitó validar tipos del pipeline, incluido `FeatureGuard`. Se conservan los intentos iniciales por SHA y se corrige el registro para auditar los tipos detectados en el artefacto propio recién ajustado. Se limita la lista al código versionado del proyecto y a las dependencias fijadas y se guarda la lista en MLflow.
+
 El cupo primario es **10 % semanal**, con sensibilidad **5 % y 20 %**. La semana comienza el lunes UTC, se limita por fold y se usa `floor(n × porcentaje / 100)`. Los empates se resuelven por el hash de la clave. El costo es `(FP + 3 × FN) / N`. El piso teórico selecciona a lo sumo `K` positivos de cada semana con conocimiento retrospectivo de la etiqueta, con `FP=0`. La meta del 10 % es alcanzable si ese piso es ≤0,90 del costo de la regla académica al mismo cupo. El cálculo es un diagnóstico de factibilidad, sin inferir efecto causal ni capacidad municipal. El ranking técnico y la comparación OOF serán preliminares hasta completar TabPFN, prompting y una evaluación independiente.
 
 ## Recursos para TabPFN y prompting futuro

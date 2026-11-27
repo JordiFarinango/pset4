@@ -10,12 +10,22 @@ import mlflow
 from mlflow.models import infer_signature
 import numpy as np
 import psutil
+from skops.io import dumps, get_untrusted_types
 from threadpoolctl import threadpool_limits
 
 from infra.tracking_experimental import client
 from src.analitica import TARGET, load_snapshot, validate_temporal_population
 from src.comparacion import MODEL_TYPES, SEED, candidate, metrics, score
 from src.pipeline import emission_features
+
+
+def trusted_artifact_types(owned_pipeline):
+    """Reconoce tipos del pipeline recién ajustado y de dependencias fijadas."""
+    owned_types = {"src.preprocesamiento.FeatureGuard", "src.comparacion.AcademicRule"}
+    kinds = get_untrusted_types(data=dumps(owned_pipeline))
+    if any(kind not in owned_types and not kind.startswith(("numpy.", "sklearn.", "scipy.")) for kind in kinds):
+        raise ValueError(f"El artefacto contiene tipos fuera del contrato: {kinds}")
+    return kinds
 
 
 def run_fold(name, number, run_id, folder):
@@ -66,11 +76,14 @@ def run_fold(name, number, run_id, folder):
         predictions.to_csv(folder / "oof.csv", index=False)
         tracker.log_artifact(run_id, str(folder / "oof.csv"))
 
+        trusted = trusted_artifact_types(pipeline)
+        tracker.log_dict(run_id, {"serializador": "skops", "tipos_validados": trusted}, "serializacion.json")
         with mlflow.start_run(run_id=run_id):
             model = mlflow.sklearn.log_model(pipeline, name="pipeline", signature=signature, input_example=example,
-                                            pyfunc_predict_fn=method, code_paths=["src"],
+                                            pyfunc_predict_fn=method, code_paths=["src"], serialization_format="skops",
+                                            skops_trusted_types=trusted,
                                             pip_requirements=["mlflow==3.18.0", "scikit-learn==1.7.2", "numpy==2.3.5",
-                                                              "pandas==3.0.1", "scipy==1.16.3"])
+                                                              "pandas==3.0.1", "scipy==1.16.3", "skops==0.16.0"])
         for split, split_metrics in quantities.items():
             for metric, value in split_metrics.items():
                 tracker.log_metric(run_id, f"{split}_{metric}", float(value))
