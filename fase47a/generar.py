@@ -13,7 +13,7 @@ from fase47a.protocolo import (
     ROOT, PLAN_SHA, approved, check_emission, digest, encoded, payment_regime, write_once,
 )
 from src.contrato_datos import require
-from src.preprocesamiento import emission_features
+from src.pipeline import emission_features
 from src.sinteticos import TARGET, configuration, generate, validate
 
 RUNTIME = ROOT / ".runtime/fase_4_7a"

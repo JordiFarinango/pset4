@@ -16,6 +16,7 @@ from fastapi import FastAPI, HTTPException
 import mlflow
 import mlflow.sklearn
 from mlflow.models import infer_signature
+import numpy as np
 import pandas as pd
 from pydantic import BaseModel, ConfigDict
 from skops import io as skops
@@ -276,7 +277,7 @@ def evaluate(job, plan, policy, context, manifest):
     rows, scored, proof = join_released(plan, manifest, EVAL, job.corte)
     values = scored["scores"]
     promotion = read(ROOT / "config/reentrenamiento_fase_4_4.json")["promotion"]
-    report, weekly = compare(rows, *([r[name] for r in values] for name in ("champion", "challenger", "regla_academica")),
+    report, weekly = compare(rows, *(np.array([r[name] for r in values]) for name in ("champion", "challenger", "regla_academica")),
                              {"promotion": promotion}, context["cv"])
     versions = [m for m in c.search_model_versions(f"name = '{REGISTRY}'") if m.run_id == cid]
     require(len(versions) <= 1, "VERSION_CANDIDATA_DUPLICADA")
@@ -293,7 +294,7 @@ def evaluate(job, plan, policy, context, manifest):
         for name, value in report[label].items():
             c.log_metric(cid, f"{label}_{name}", value)
     c.log_dict(cid, out, "comparacion.json")
-    c.log_dict(cid, weekly, "utilidad-semanal.json")
+    c.log_dict(cid, {"semanas": weekly}, "utilidad-semanal.json")
     with ledger.connect(job.ejecucion) as cur, ledger.locked(cur):
         ledger.put(cur, "EVENTOS", "comparacion", job.ejecucion, out)
     return out
