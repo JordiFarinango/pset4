@@ -57,3 +57,12 @@ Nota oficial **8,3/10**. La matriz recoge las seis observaciones según el resum
 - `pset_4` cuenta con Git independiente, auditoría de archivos para publicación futura y MLflow aislado. El código de comparación conserva parámetros por defecto y registra la semilla por fold, la procedencia, parámetros, scores OOF, advertencias y métricas. [Informe de fase](fase_3_2.md).
 - Se fija antes de los ajustes un cupo semanal principal del 10 % con sensibilidad al 5 % y 20 %. El piso teórico de costo identifica si la meta académica es compatible con ese cupo y la regla de negocio. Las capturas planificadas de las fases 2.3 y 2.4 ya fueron tomadas y revisadas externamente y quedan para incorporar al paquete final.
 - Se completaron los 21 folds previstos bajo SHA `38dfa2b134732ae84f2cee5096055e5b5a7ae067`. MLflow conserva los 28 runs completos y cinco fallidos del intento inicial. La logística lideró el ranking provisional y redujo el costo OOF un 1,01 % al cupo principal. El límite ideal al mismo cupo fue 9,22 %. [Resultados y evidencias](fase_3_2.md#resultado-verificado-el-26-de-noviembre-de-2026).
+
+## Fase 3.3 · Resolución de la observación sobre candidatos
+
+| Observación del PSet #3 | Corrección | Evidencia y alcance |
+|---|---|---|
+| TabPFN solo en un fold | TabPFN V2 CPU completó los tres folds completos con una configuración y límites uniformes. | 5.510 claves OOF y ROC-AUC media 0,567277. Se conserva un intento previo fallido por tiempo proyectado. [Benchmark](fase_3_3.md#benchmark-completo-de-tabpfn). |
+| Faltaba prompting de un LLM | SmolLM2 generó 30 respuestas de ensayo y 120 de validación. La comparación común usa las mismas 40 claves por fold. | Cobertura 120/120 y ROC-AUC media de 0,39652 frente a Dummy de 0,50000. El panel tiene su propio ranking. [Prompts y comparaciones](fase_3_3.md#prompting-auténtico--panel-temporal-de-120-claves). |
+
+La Fase 3.3 conserva las 33 corridas anteriores, registra los SHA efectivos y deja separados los dos experimentos. El costo de TabPFN se evaluó bajo el cupo principal del 10 % y se conserva el límite ideal del 9,22 %. El tuning, la evaluación independiente y la promoción quedan para otra fase.

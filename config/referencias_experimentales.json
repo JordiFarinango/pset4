@@ -1,0 +1,11 @@
+{
+  "mlflow_uri": "http://127.0.0.1:5004",
+  "experimento_id": "1",
+  "snapshot_sha256": "c6b64ce3fb2a4306ad4080f8397862a90ea2f7a469aad9e7e9bd203cfc880487",
+  "benchmark_convencional": {"lote": "20261127T010417891562Z", "sha": "38dfa2b134732ae84f2cee5096055e5b5a7ae067", "ruta": "docs/evidencia/fase_3_2/cv-20261127T010417891562Z"},
+  "tabpfn_completo": {"run_id": "adcaad58f6604cfbb9c8e385dbee5c17", "sha": "dae331943fac68b024a91103a08b61e437fe6beb", "ruta": "docs/evidencia/fase_3_3/tabpfn-adcaad58f6604cfbb9c8e385dbee5c17"},
+  "tabpfn_ensayo": {"run_id": "85b5296934764f77a9998b88d3c92095", "ruta": "docs/evidencia/fase_3_3/tabpfn-85b5296934764f77a9998b88d3c92095"},
+  "panel_llm": {"run_id": "6c30166e85f445ea84affd77eaab6a18", "panel_sha256": "b1074b741a713683a474bc7086ff1d388388cfea536621e2780e340b7bb089e5", "ruta": "docs/evidencia/fase_3_3/llm-6c30166e85f445ea84affd77eaab6a18"},
+  "consolidacion_panel": {"id": "panel-tabpfn-v1", "ruta": "docs/evidencia/fase_3_4/panel-tabpfn-v1"},
+  "tuning": {"id": "tuning-v1", "ruta": "docs/evidencia/fase_3_4/tuning-v1"}
+}

@@ -1,0 +1,803 @@
+{
+  "id": "tuning-v1",
+  "sklearn": "1.7.2",
+  "semilla_busqueda_svc": 20261134,
+  "semillas_folds": {
+    "2021": 20261117,
+    "2022": 20261118,
+    "2023": 20261119
+  },
+  "cupo_principal_pct": 10,
+  "caps_pct": [
+    5,
+    10,
+    20
+  ],
+  "metricas_seleccion_config": [
+    "roc_auc_media_desc",
+    "average_precision_media_desc",
+    "id_asc"
+  ],
+  "configuraciones": [
+    {
+      "familia": "logistica",
+      "id": "logistica-01",
+      "parametros": {
+        "C": 0.0001,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-02",
+      "parametros": {
+        "C": 0.0001,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-03",
+      "parametros": {
+        "C": 0.00026826957952797245,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-04",
+      "parametros": {
+        "C": 0.00026826957952797245,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-05",
+      "parametros": {
+        "C": 0.0007196856730011522,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-06",
+      "parametros": {
+        "C": 0.0007196856730011522,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-07",
+      "parametros": {
+        "C": 0.0019306977288832496,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-08",
+      "parametros": {
+        "C": 0.0019306977288832496,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-09",
+      "parametros": {
+        "C": 0.005179474679231213,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-10",
+      "parametros": {
+        "C": 0.005179474679231213,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-11",
+      "parametros": {
+        "C": 0.013894954943731374,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-12",
+      "parametros": {
+        "C": 0.013894954943731374,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-13",
+      "parametros": {
+        "C": 0.03727593720314938,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-14",
+      "parametros": {
+        "C": 0.03727593720314938,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-15",
+      "parametros": {
+        "C": 0.1,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-16",
+      "parametros": {
+        "C": 0.1,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-17",
+      "parametros": {
+        "C": 0.2682695795279725,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-18",
+      "parametros": {
+        "C": 0.2682695795279725,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-19",
+      "parametros": {
+        "C": 0.7196856730011514,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-20",
+      "parametros": {
+        "C": 0.7196856730011514,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-21",
+      "parametros": {
+        "C": 1.9306977288832496,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-22",
+      "parametros": {
+        "C": 1.9306977288832496,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-23",
+      "parametros": {
+        "C": 5.1794746792312125,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-24",
+      "parametros": {
+        "C": 5.1794746792312125,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-25",
+      "parametros": {
+        "C": 13.89495494373136,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-26",
+      "parametros": {
+        "C": 13.89495494373136,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-27",
+      "parametros": {
+        "C": 37.27593720314938,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-28",
+      "parametros": {
+        "C": 37.27593720314938,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-29",
+      "parametros": {
+        "C": 100.0,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "logistica",
+      "id": "logistica-30",
+      "parametros": {
+        "C": 100.0,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-01",
+      "parametros": {
+        "C": 0.014221173268412456,
+        "gamma": 0.1729919409697657,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-02",
+      "parametros": {
+        "C": 0.019291791765784008,
+        "gamma": 0.000590650760725162,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-03",
+      "parametros": {
+        "C": 9.628604838025623,
+        "gamma": 0.2503825366238209,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-04",
+      "parametros": {
+        "C": 0.06222841647124018,
+        "gamma": 0.00024613101116931235,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-05",
+      "parametros": {
+        "C": 0.6739183372464157,
+        "gamma": 0.0298210460239585,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-06",
+      "parametros": {
+        "C": 0.13775025136614164,
+        "gamma": 0.0004058677341404966,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-07",
+      "parametros": {
+        "C": 0.13750436413401124,
+        "gamma": 0.0010326488960576794,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-08",
+      "parametros": {
+        "C": 0.10134981734725454,
+        "gamma": 0.0002819648335977258,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-09",
+      "parametros": {
+        "C": 0.22530461414322173,
+        "gamma": 0.005306475977034698,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-10",
+      "parametros": {
+        "C": 0.9568058307910561,
+        "gamma": 0.016056066353948285,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-11",
+      "parametros": {
+        "C": 85.28931403670532,
+        "gamma": 0.03014517681913485,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-12",
+      "parametros": {
+        "C": 83.7748488234502,
+        "gamma": 0.494203293813234,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-13",
+      "parametros": {
+        "C": 0.04595446365400258,
+        "gamma": 0.0020835828979738906,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-14",
+      "parametros": {
+        "C": 4.193137790620095,
+        "gamma": 0.004856340599869017,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-15",
+      "parametros": {
+        "C": 0.0021597350030513884,
+        "gamma": 0.000541353021135298,
+        "class_weight": null
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-16",
+      "parametros": {
+        "C": 13.90125343626988,
+        "gamma": 0.002599494583445617,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-17",
+      "parametros": {
+        "C": 1.18643495634948,
+        "gamma": 0.0007801477643136636,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-18",
+      "parametros": {
+        "C": 7.923725350052713,
+        "gamma": 0.0007257670300429119,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-19",
+      "parametros": {
+        "C": 1.2807328644379836,
+        "gamma": 0.0001402065397451675,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-20",
+      "parametros": {
+        "C": 0.0015844289269069918,
+        "gamma": 0.03474025153142161,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-21",
+      "parametros": {
+        "C": 1.2465061956930654,
+        "gamma": 0.06559812029309127,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-22",
+      "parametros": {
+        "C": 27.072219914567835,
+        "gamma": 0.15262756188766638,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-23",
+      "parametros": {
+        "C": 3.2845273565163993,
+        "gamma": 0.0012092553776700593,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-24",
+      "parametros": {
+        "C": 79.77975892755293,
+        "gamma": 0.004152825284691822,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-25",
+      "parametros": {
+        "C": 0.01809146546733687,
+        "gamma": 0.0002964259497056956,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-26",
+      "parametros": {
+        "C": 26.367426557518485,
+        "gamma": 0.4767190633824212,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-27",
+      "parametros": {
+        "C": 8.138677501035332,
+        "gamma": 0.2702667960741644,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-28",
+      "parametros": {
+        "C": 0.02958783068670468,
+        "gamma": 0.05011574239127072,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-29",
+      "parametros": {
+        "C": 0.002313412474699548,
+        "gamma": 0.00019440721932914657,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "svc",
+      "id": "svc-30",
+      "parametros": {
+        "C": 0.02222077101190381,
+        "gamma": 0.008998103804151461,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-01",
+      "parametros": {
+        "learning_rate": 0.01,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-02",
+      "parametros": {
+        "learning_rate": 0.01,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-03",
+      "parametros": {
+        "learning_rate": 0.01,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-04",
+      "parametros": {
+        "learning_rate": 0.01,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-05",
+      "parametros": {
+        "learning_rate": 0.01,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-06",
+      "parametros": {
+        "learning_rate": 0.01,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-07",
+      "parametros": {
+        "learning_rate": 0.021147425268811283,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-08",
+      "parametros": {
+        "learning_rate": 0.021147425268811283,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-09",
+      "parametros": {
+        "learning_rate": 0.021147425268811283,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-10",
+      "parametros": {
+        "learning_rate": 0.021147425268811283,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-11",
+      "parametros": {
+        "learning_rate": 0.021147425268811283,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-12",
+      "parametros": {
+        "learning_rate": 0.021147425268811283,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-13",
+      "parametros": {
+        "learning_rate": 0.044721359549995794,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-14",
+      "parametros": {
+        "learning_rate": 0.044721359549995794,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-15",
+      "parametros": {
+        "learning_rate": 0.044721359549995794,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-16",
+      "parametros": {
+        "learning_rate": 0.044721359549995794,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-17",
+      "parametros": {
+        "learning_rate": 0.044721359549995794,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-18",
+      "parametros": {
+        "learning_rate": 0.044721359549995794,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-19",
+      "parametros": {
+        "learning_rate": 0.09457416090031759,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-20",
+      "parametros": {
+        "learning_rate": 0.09457416090031759,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-21",
+      "parametros": {
+        "learning_rate": 0.09457416090031759,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-22",
+      "parametros": {
+        "learning_rate": 0.09457416090031759,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-23",
+      "parametros": {
+        "learning_rate": 0.09457416090031759,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-24",
+      "parametros": {
+        "learning_rate": 0.09457416090031759,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-25",
+      "parametros": {
+        "learning_rate": 0.2,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-26",
+      "parametros": {
+        "learning_rate": 0.2,
+        "max_leaf_nodes": 7,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-27",
+      "parametros": {
+        "learning_rate": 0.2,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-28",
+      "parametros": {
+        "learning_rate": 0.2,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-29",
+      "parametros": {
+        "learning_rate": 0.2,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 0.0
+      }
+    },
+    {
+      "familia": "hist_boosting",
+      "id": "hist_boosting-30",
+      "parametros": {
+        "learning_rate": 0.2,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0
+      }
+    }
+  ]
+}
