@@ -44,14 +44,16 @@ def main():
     write("csv-verificados", exports)
 
     tracker = client()
-    experiments = sorted({row["experiment_id"] for row in groups["corridas"]})
+    runs_original = [row for row in groups["corridas"] if row.get("entorno", "original") == "original"]
+    retrains_original = [row for row in groups["reentrenamientos"] if row.get("entorno", "original") == "original"]
+    experiments = sorted({row["experiment_id"] for row in runs_original})
     remote = mlflow.search_runs(experiment_ids=experiments, output_format="list")
     assert {run.info.run_id: run.info.status for run in remote} == {
-        row["run_id"]: row["status"] for row in groups["corridas"]
+        row["run_id"]: row["status"] for row in runs_original
     }
     retrained = mlflow.search_runs(experiment_ids=experiments, filter_string="tags.fase = 'reentrenamiento'",
                                    output_format="list")
-    assert {run.info.run_id for run in retrained} == {row["run_id"] for row in groups["reentrenamientos"]}
+    assert {run.info.run_id for run in retrained} == {row["run_id"] for row in retrains_original}
     versions = {alias: tracker.get_model_version_by_alias(REGISTRY, alias)
                 for alias in ("champion", "challenger")}
     assert {alias: value.version for alias, value in versions.items()} == {"champion": "1", "challenger": "3"}
@@ -86,7 +88,7 @@ def main():
     assert decision["run_id"] == candidate.info.run_id and decision["estado"] == "RECHAZADO"
     assert candidate.data.tags["fase"] == "reentrenamiento"
     assert next(row for row in groups["corridas"] if row["run_id"] == candidate.info.run_id)["status"] == "FINISHED"
-    assert groups["reentrenamientos"][0]["run_id"] == candidate.info.run_id
+    assert {row["run_id"] for row in retrains_original} == {candidate.info.run_id}
     write("trazabilidad", {
         "obt": {"tabla": obt["tabla"], "query_id": obt["query_id"], "sha256": obt["sha256_parquet"],
                 "cohortes": [row["cohorte"] for row in obt["linaje"]], "gold": lineage["gold"]},

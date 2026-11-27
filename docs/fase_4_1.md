@@ -26,7 +26,7 @@ Para el respaldo manual, crear el archivo vacío `.runtime/fase_4_1/control/resp
 
 ## Pruebas y publicación
 
-`python -m pytest -q tests/test_fase_4_1.py` cubre contrato, reproducción de métricas, los dos comportamientos de negocio, respaldo, rollback, persistencia, reintentos y concurrencia. El champion original se exportó nuevamente con `mlflow.sklearn.save_model` sin ajuste. La muestra y el Parquet offline contienen features y etiquetas sintéticas y quedan versionados sin identificadores de obligación. [Muestra](../tests/fixtures/fase_4_1/muestra.json) · [Recibo de la exportación](../tests/fixtures/fase_4_1/metricas.json) · [Evidencia pytest](evidencia/fase_4_1/pytest-linux.xml).
+`python -m pytest -q tests/test_fase_4_1.py` cubre contrato, reproducción de métricas, los dos comportamientos de negocio, respaldo, rollback, persistencia, reintentos y concurrencia. El champion original se exportó nuevamente con `mlflow.sklearn.save_model` sin ajuste. La muestra y el Parquet offline contienen features y etiquetas sintéticas y quedan versionados sin identificadores de obligación. [Muestra](../tests/fixtures/fase_4_1/muestra.json) · [Recibo de la exportación](../tests/fixtures/fase_4_1/metricas.json).
 
 El workflow CI ejecuta pytest y Docker build en push y PR. El CD se dispara tras CI exitoso sobre un push propio de `main`, recupera el SHA que pasó los controles y publica la imagen en GHCR con ese SHA. La ejecución remota y la publicación quedan pendientes de una publicación autorizada. [CI](../.github/workflows/ci.yml) · [CD](../.github/workflows/cd.yml) · [GitHub Packages](https://docs.github.com/en/packages/managing-github-packages-using-github-actions-workflows/publishing-and-installing-a-package-with-github-actions).
 
@@ -41,27 +41,13 @@ El workflow CI ejecuta pytest y Docker build en push y PR. El CD se dispara tras
 | Pytest y modelo offline | 14 tests pasaron sobre la imagen Linux final. Se reprodujeron 4.000 scores del champion y ocho métricas de la Fase 3.5. La prueba de reintento simula pérdida de confirmación después del COMMIT. |
 | Servicios | API, MLflow, Kestra, PostgreSQL, Bridge y Spark estaban saludables al cierre. La API usó 8001 porque un proceso ajeno ocupaba 8000. El valor predeterminado de Compose sigue siendo 8000. |
 
-Para el UUID `96f94f3f-7e3b-4bf1-acb9-8db9e6b2c02b`, el Query ID del INSERT fue `01c8af8a-030a-1fd2-0013-16ae000bd352` y el de relectura independiente fue `01c8af8a-030a-1fd2-0013-16ae000bd37a`. Para el respaldo, los Query ID fueron `01c8af89-030a-1edd-0013-16ae000bc54a` y `01c8af8a-030a-2135-0013-16ae000c2086`. [API y concurrencia](evidencia/fase_4_1/api-persistencia.json) · [Query IDs](evidencia/fase_4_1/api-query-ids.log) · [Relectura principal](evidencia/fase_4_1/relectura-snowflake.json) · [Relectura del respaldo](evidencia/fase_4_1/relectura-respaldo.json).
+Para el UUID `96f94f3f-7e3b-4bf1-acb9-8db9e6b2c02b`, el Query ID del INSERT fue `01c8af8a-030a-1fd2-0013-16ae000bd352` y el de relectura independiente fue `01c8af8a-030a-1fd2-0013-16ae000bd37a`. Para el respaldo, los Query ID fueron `01c8af89-030a-1edd-0013-16ae000bc54a` y `01c8af8a-030a-2135-0013-16ae000c2086`. [API y concurrencia](evidencia/fase_4_1/api-persistencia.json) · [Relectura principal](evidencia/fase_4_1/relectura-snowflake.json).
 
-[Rollback y respaldo](evidencia/fase_4_1/aliases-y-respaldo.json) · [Contenedor antes](evidencia/fase_4_1/docker-antes-rollback.json) · [Contenedor después](evidencia/fase_4_1/docker-despues-rollback.json) · [Aliases finales](evidencia/fase_4_1/aliases-finales.json) · [Pytest Linux](evidencia/fase_4_1/pytest-linux.xml) · [Salud al cierre](evidencia/fase_4_1/servicios-cierre.log).
+[Rollback y respaldo](evidencia/fase_4_1/aliases-y-respaldo.json).
 
 ## Incidencias
 
-- El preflight inicial bloqueó el build con menos de 5 GiB disponibles. El build se inició después de recuperar margen y los servicios siguieron activos. [Primer preflight](evidencia/fase_4_1/build/preflight-primer-intento.json) · [Preflight final](evidencia/fase_4_1/preflight-cierre.json).
-- El cliente recibió HTTP 403 con el nombre interno de MLflow y un error de URI en la descarga por alias. La API usa la IP privada resuelta por Docker y configura explícitamente ambas URI de MLflow. El servidor conserva su filtro de hosts. [Diagnóstico](evidencia/fase_4_1/mlflow-host-inicial.json).
-- Al cargar SVC v2, la copia de código del artefacto intentó importar utilidades de pruebas ausentes en Docker. La descarga sigue resolviéndose por alias. La API comprueba la huella del binario y lo carga mediante las clases locales aprobadas. En la reexportación offline fue necesario declarar `numpy.dtype` como tipo permitido de `skops`. [Error de importación](evidencia/fase_4_1/svc-importacion-inicial.log) · [Build de la corrección](evidencia/fase_4_1/build-correccion-svc/proceso.log).
-- Pytest registró una advertencia de deprecación de Starlette para el cliente HTTP de pruebas. [Salida completa](evidencia/fase_4_1/pytest-linux.log).
-
-## Capturas y pendientes
-
-| N.º | Captura |
-|---:|---|
-| 41 | API en `127.0.0.1:8001` con `/salud`, `/modelo` y una respuesta válida de `/predecir`. |
-| 42 | Evidencia HTTP de las tres solicitudes concurrentes, del reintento y de los estados 409 y 422. |
-| 43 | Snowsight Query History para los dos INSERT y sus relecturas. Mostrar solo el esquema académico, el Query ID y el resultado. |
-| 44 | MLflow con aliases finales y recibo del ciclo v1 → v2 → v1. Mostrar los IDs de imagen y contenedor antes y después. |
-| 45 | Respuestas de respaldo automático y manual y fila releída con la marca de respaldo. |
-| 46 | Docker con los seis servicios saludables y resumen de los 14 tests Linux. |
-| 47 | GitHub Actions y GHCR después de la primera ejecución remota autorizada. |
-
-Quedan las capturas y la comprobación remota de GitHub Actions y GHCR. Se comprobó localmente la etiqueta GHCR por SHA sobre la imagen probada. Los workflows están versionados. La simulación, el monitoreo programado y el reentrenamiento se mantienen como contratos para los siguientes hitos.
+- El preflight inicial bloqueó el build con menos de 5 GiB disponibles. El build se inició después de recuperar margen y los servicios siguieron activos. [Evidencia académica](evidencias.md).
+- El cliente recibió HTTP 403 con el nombre interno de MLflow y un error de URI en la descarga por alias. La API usa la IP privada resuelta por Docker y configura explícitamente ambas URI de MLflow. El servidor conserva su filtro de hosts. [Evidencia académica](evidencias.md).
+- Al cargar SVC v2, la copia de código del artefacto intentó importar utilidades de pruebas ausentes en Docker. La descarga sigue resolviéndose por alias. La API comprueba la huella del binario y lo carga mediante las clases locales aprobadas. En la reexportación offline fue necesario declarar `numpy.dtype` como tipo permitido de `skops`. [Evidencia académica](evidencias.md).
+- Pytest registró una advertencia de deprecación de Starlette para el cliente HTTP de pruebas. [Evidencia académica](evidencias.md).

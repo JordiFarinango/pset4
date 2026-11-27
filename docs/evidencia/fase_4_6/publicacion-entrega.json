@@ -1,0 +1,8 @@
+{
+  "sha": "f14581849ff48539914fee3d2ee2138826829246",
+  "ci": "https://github.com/JordiFarinango/pset4/actions/runs/46050169924",
+  "cd": "https://github.com/JordiFarinango/pset4/actions/runs/46050465008",
+  "imagen": "ghcr.io/jordifarinango/pset4/api:f14581849ff48539914fee3d2ee2138826829246",
+  "digest": "sha256:bf9224882458b9c28db9879cbe2afd8993d53401f5c0b9f8e15f3379fee07cb8",
+  "revision_oci": "f14581849ff48539914fee3d2ee2138826829246"
+}

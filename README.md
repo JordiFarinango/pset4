@@ -48,7 +48,7 @@ El entorno original ajustó por calendario. En el hold-out de 400 obligaciones, 
 
 El ensayo 4.7A aisló Kestra, MLflow, el ledger Snowflake y la API. Dos lotes maduros activaron un único ajuste por desempeño. En 650 casos independientes, el costo pasó de 1,314 a 1,178 por obligación (−10,3 % frente a v1) y el ROC-AUC de 0,429 a 0,701. El Brier empeoró de 0,279 a 0,319. Se recuperaron el fallo inicial al pasar la alerta y el HTTP 409 del registro de la aprobación. La aprobación quedó persistida, la API aislada cargó v2 con el mismo contenedor e imagen y el entorno original conservó sus aliases. [Informe 4.7A](docs/fase_4_7a.md) · [CSV del ensayo aislado](docs/exportaciones/fase_4_7a/).
 
-El host de grabación usa Kestra aislado en 18087, MLflow aislado en 15047 y la API aislada en 18047. El [guion de 6:55](docs/demo_7_minutos.md) incluye las rutas y comandos de lectura. TabPFN se evaluó en tres folds del benchmark y el tuning del panel acotado quedó incompleto. Este ensayo sintético tampoco acredita la meta de 10 % frente a la regla ni desempeño municipal.
+El perfil aislado expone Kestra en 18087, MLflow en 15047 y la API en 18047 en loopback. TabPFN se evaluó en tres folds del benchmark y el tuning del panel acotado quedó incompleto. Este ensayo sintético tampoco acredita la meta de 10 % frente a la regla ni desempeño municipal.
 
 ```sh
 python -m pytest -q
@@ -57,6 +57,8 @@ python -B -m tests.acceptance
 ```
 
 - [Arquitectura](docs/arquitectura.png) · [Modelo dimensional](docs/modelo_dimensional.png) · [Contrato](docs/contrato_datos.md).
-- [Cambios de PSets #1–#3](docs/cambios.md) · [Historial](docs/historial/) · [Demo hasta siete minutos](docs/demo_7_minutos.md).
+- [Cambios de PSets #1–#3](docs/cambios.md) · [Historial](docs/historial/) · [Evidencia académica](docs/evidencias.md).
 - [Documento técnico](docs/PSet4_memo_Farinango_Andrango.pdf) · [Presentación](docs/PSet4_presentacion_Farinango_Andrango.pdf).
-- [Corridas](docs/corridas.csv) · [Predicciones](docs/predicciones.csv) · [Monitoreo](docs/monitoreo.csv) · [Alertas](docs/alertas.csv) · [Reentrenamientos](docs/reentrenamientos.csv).
+- [413 corridas](docs/corridas.csv) y [dos reentrenamientos](docs/reentrenamientos.csv), con la columna `entorno` para separar el Registry original y el aislado.
+- [Predicciones](docs/predicciones.csv) · [Monitoreo](docs/monitoreo.csv) · [Alertas](docs/alertas.csv) · [Exportaciones aisladas](docs/exportaciones/fase_4_7a/).
+- [Reserva sintética de emisiones](docs/evidencia/fase_3_5/emision-reservada.parquet) y [manifiesto de huellas](docs/evidencia/fase_3_5/manifiesto-reserva.json). El Parquet contiene las claves y características disponibles al emitir, sin etiquetas ni movimientos, para verificar la independencia de las poblaciones posteriores.

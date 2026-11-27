@@ -1,0 +1,165 @@
+{
+  "champion": {
+    "roc_auc": 0.5283045853714351,
+    "average_precision": 0.7123446616091678,
+    "brier": 0.2377005785989467,
+    "costo": 1.885,
+    "contactos": 33,
+    "tp": 23,
+    "fp": 10,
+    "fn": 248
+  },
+  "challenger": {
+    "roc_auc": 0.49077490774907745,
+    "average_precision": 0.6876196598760091,
+    "brier": 0.22295002468782116,
+    "costo": 1.905,
+    "contactos": 33,
+    "tp": 21,
+    "fp": 12,
+    "fn": 250
+  },
+  "regla": {
+    "costo": 1.905
+  },
+  "n": 400,
+  "positivas": 271,
+  "semanas": 13,
+  "delta_costo": 0.020000000000000018,
+  "ic_delta_costo": [
+    -0.061068702290076354,
+    0.09901604304351021
+  ],
+  "ic_delta_auc": [
+    -0.08175292127638521,
+    0.0031391654554709736
+  ],
+  "margen_auc": 0.02,
+  "criterios": {
+    "minimo_semanas": true,
+    "mejora_costo": false,
+    "costo_ic_superior_negativo": false,
+    "auc_no_inferior": false
+  },
+  "elegible": false,
+  "lote": "2029-t2",
+  "corte": "2029-10-02",
+  "champion_version": "1",
+  "challenger_version": "3",
+  "run_id": "de3aa0da2346495e8c6f39d942dab12d",
+  "git_sha": "5c7e07aaa0abdaa3c8c48ba45470eebe6953b1f3",
+  "huella_scores": "d698d4844100d7a6dc24642223cb9d4dc6b87afc6349acdf3d4f91346e530f78",
+  "estado": "PENDIENTE_APROBACION",
+  "motivo": "calendario",
+  "linaje": {
+    "ajuste_sha256": "b2f5825c5c5cd6e92844f636d3bdaff5d1f49e4189171b62d502c5617c6a51a6",
+    "manifiesto_sha256": "c69d54a5c2240ea5d5e39991b8cf7795b3ada4ee8ac6203be15e92f74a61a204"
+  },
+  "auditoria": [
+    {
+      "operacion": "USE",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1fd2-0013-16ae000bd7d6"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-2150-0013-16ae000c43e2"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1f70-0013-16ae000c1506"
+    },
+    {
+      "operacion": "DESCRIBE",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-2135-0013-16ae000c259a"
+    },
+    {
+      "operacion": "DESCRIBE",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1fd2-0013-16ae000bd7da"
+    },
+    {
+      "operacion": "DESCRIBE",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1f70-0013-16ae000c150a"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1f70-0013-16ae000c150e"
+    },
+    {
+      "operacion": "BEGIN",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1f70-0013-16ae000c1512"
+    },
+    {
+      "operacion": "UPDATE",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-2150-0013-16ae000c43e6"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1edd-0013-16ae000bca66"
+    },
+    {
+      "operacion": "INSERT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-2135-0013-16ae000c259e"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-2135-0013-16ae000c25a2"
+    },
+    {
+      "operacion": "COMMIT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1fd2-0013-16ae000bd7de"
+    },
+    {
+      "operacion": "BEGIN",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1f70-0013-16ae000c1516"
+    },
+    {
+      "operacion": "UPDATE",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-2150-0013-16ae000c43ea"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1edd-0013-16ae000bca6a"
+    },
+    {
+      "operacion": "INSERT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1f70-0013-16ae000c151a"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1edd-0013-16ae000bca6e"
+    },
+    {
+      "operacion": "INSERT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1fd2-0013-16ae000bd7e2"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1edd-0013-16ae000bca72"
+    },
+    {
+      "operacion": "COMMIT",
+      "estado": "ok",
+      "query_id": "01c8afb7-030a-1fd2-0013-16ae000bd7e6"
+    }
+  ]
+}

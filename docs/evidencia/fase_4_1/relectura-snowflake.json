@@ -1,36 +1,21 @@
 {
-  "modelo": {
-    "nombre": "pset4-predial-urbano-modelo",
+  "tabla": "PSET4_SINTETICO.PREDICCION_ACADEMICA.PREDICCIONES",
+  "identidad": [
+    "PSET4_ETL_USER",
+    "PSET4_ETL_ROLE",
+    "PSET4_SINTETICO"
+  ],
+  "prediccion_id": "96f94f3f-7e3b-4bf1-acb9-8db9e6b2c02b",
+  "claves": 1,
+  "huella": "c99509e6c0d5c04803b8eab25af698ff4d033bd69c8161cc11e770abb8a258bc",
+  "resultado": {
     "alias": "champion",
-    "version": "1",
-    "familia": "logistica",
-    "run_id": "460a2ac4d2a84f6bae55cce0639177dc",
-    "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
-    "tipo_score": "probabilidad_logistica_nativa",
-    "umbral": 0.54,
-    "motivo_respaldo": null,
-    "operacion_real_habilitada": false
-  },
-  "entrada_invalida_estado": 422,
-  "prediccion": {
-    "prediccion_id": "b8d12a09-e6be-4668-97d7-c874db3f0116",
-    "probabilidad": 0.637009184847362,
-    "score": 0.637009184847362,
-    "decision": "revisar",
-    "politica": "umbral_individual",
     "cupo_semanal_aplicado": false,
-    "respaldo": false,
-    "prediccion_utc": "2026-11-27T07:04:53.77447-05:00",
-    "operacion_real_habilitada": false,
-    "latencia_ms": 82.05770399945322,
+    "decision": "revisar",
+    "familia": "logistica",
+    "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+    "latencia_ms": 21.689933997549815,
     "linaje": {
-      "obt": "PSET4_SINTETICO.OBT.OBT_PREDIAL",
-      "query_id": "01c8ae12-030a-1f57-0013-16ae000bb336",
-      "snapshot_sha256": "c6b64ce3fb2a4306ad4080f8397862a90ea2f7a469aad9e7e9bd203cfc880487",
-      "gold": [
-        "PSET4_SINTETICO.GOLD.FCT_OBLIGACIONES",
-        "PSET4_SINTETICO.GOLD.FCT_MOVIMIENTOS"
-      ],
       "ejecuciones_elt": [
         {
           "cohorte": 2019,
@@ -104,22 +89,68 @@
           "particion": "b26f2cd17081245b9da77acb62530b39f9e6c15ecab89e246a59871bef3d293d",
           "raw_at_utc": "2026-11-26 12:33:13.274 Z"
         }
-      ]
+      ],
+      "gold": [
+        "PSET4_SINTETICO.GOLD.FCT_OBLIGACIONES",
+        "PSET4_SINTETICO.GOLD.FCT_MOVIMIENTOS"
+      ],
+      "obt": "PSET4_SINTETICO.OBT.OBT_PREDIAL",
+      "query_id": "01c8ae12-030a-1f57-0013-16ae000bb336",
+      "snapshot_sha256": "c6b64ce3fb2a4306ad4080f8397862a90ea2f7a469aad9e7e9bd203cfc880487"
     },
-    "alias": "champion",
-    "version": "1",
-    "familia": "logistica",
+    "motivo_respaldo": null,
+    "operacion_real_habilitada": false,
+    "politica": "umbral_individual",
+    "prediccion_id": "96f94f3f-7e3b-4bf1-acb9-8db9e6b2c02b",
+    "prediccion_utc": "2026-11-27T06:34:09.489336+00:00",
+    "probabilidad": 0.637009184847362,
+    "respaldo": false,
     "run_id": "460a2ac4d2a84f6bae55cce0639177dc",
-    "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+    "score": 0.637009184847362,
     "tipo_score": "probabilidad_logistica_nativa",
     "umbral": 0.54,
-    "motivo_respaldo": null
+    "version": "1"
   },
-  "prediccion_estado": 200,
-  "salud": {
-    "estado": "ok",
-    "modelo_cargado": true,
-    "persistencia": "deshabilitada",
-    "operacion_real_habilitada": false
-  }
+  "auditoria": [
+    {
+      "operacion": "USE",
+      "estado": "ok",
+      "query_id": "01c8af8a-030a-1fd2-0013-16ae000bd372"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8af8a-030a-1edd-0013-16ae000bc582"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8af8a-030a-2135-0013-16ae000c2076"
+    },
+    {
+      "operacion": "DESCRIBE",
+      "estado": "ok",
+      "query_id": "01c8af8a-030a-20c2-0013-16ae000c01ae"
+    },
+    {
+      "operacion": "DESCRIBE",
+      "estado": "ok",
+      "query_id": "01c8af8a-030a-2135-0013-16ae000c207a"
+    },
+    {
+      "operacion": "DESCRIBE",
+      "estado": "ok",
+      "query_id": "01c8af8a-030a-1edd-0013-16ae000bc586"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8af8a-030a-1fd2-0013-16ae000bd376"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8af8a-030a-1fd2-0013-16ae000bd37a"
+    }
+  ]
 }

@@ -12,7 +12,7 @@
 
 Las calificaciones y el alcance de cada observación proceden de la matriz de la auditoría aprobada «Auditar PSet #2 para PSet #4».
 
-[Evidencias auténticas y alcance de la Fase 2.2](fase_2_2.md).
+[Evidencias auténticas y alcance de la Fase 2.2](fase_2_4.md).
 
 ## Cierre de la Fase 2.3
 
@@ -20,11 +20,11 @@ Tras el alta administrativa se autenticó el usuario de servicio en la cuenta co
 
 ## Cierre de la Fase 2.4
 
-Kestra verificó el retry `705LCQz6Gyh5XtDwexzbGk`, la carga programada `1YnebOsIoQCk61Rb53TJXO` y el backfill `4w46aObHGmlZx010yRfoOQ`. La relectura independiente confirmó seis filas de ledger y las huellas canónicas originales de RAW y OBT. Permanecieron intactos el linaje y el contenido de 2019. [Informe y matriz](fase_2_4.md) · [Relectura final](evidencia/fase_2_4/poblacion-final/resultado.json) · [Huellas canónicas](evidencia/fase_2_4/consultas-captura.json).
+Kestra verificó el retry `705LCQz6Gyh5XtDwexzbGk`, la carga programada `1YnebOsIoQCk61Rb53TJXO` y el backfill `4w46aObHGmlZx010yRfoOQ`. La relectura independiente confirmó seis filas de ledger y las huellas canónicas originales de RAW y OBT. Permanecieron intactos el linaje y el contenido de 2019. [Informe y matriz](fase_2_4.md) · [Relectura final](evidencia/fase_2_4/poblacion-final/resultado.json).
 
 ## Cierre de la Fase 2.5
 
-La recuperación de verificaciones pendientes conserva el ledger de Snowflake. El paquete contiene 25 respuestas HTTP históricas y 15 Parquet originales recobrados, además de las evidencias preexistentes y las comprobaciones posteriores. El ZIP aplica sanitización a las copias y permite validación sin servicios. [Informe](fase_2_5.md) · [Diagnóstico](calidad_fase_2_5.md) · [Manifiesto](evidencia/fase_2_5/manifiesto.json).
+La recuperación de verificaciones pendientes conserva el ledger de Snowflake. El paquete contiene 25 respuestas HTTP históricas y 15 Parquet originales recobrados, además de las evidencias preexistentes y las comprobaciones posteriores. El ZIP aplica sanitización a las copias y permite validación sin servicios. [Informe](fase_2_5.md) · [Diagnóstico](calidad_fase_2_5.md).
 
 ## Decisiones para PSet #4
 
@@ -39,7 +39,7 @@ Nota oficial **8,3/10**. La matriz recoge las seis observaciones según el resum
 | Observación | Corrección y archivos | Estado en la Fase 3.1 |
 |---|---|---|
 | **EDA y features · 7/10.** El análisis parte del simulador y sus patrones no prueban el comportamiento municipal. | Lector de servicio en `ingesta/leer_obt.py`, fuente autenticada y notebooks `01_eda.ipynb` y `02_features.ipynb`. Se distinguen el perfil de población, el diagnóstico de desarrollo y el contexto municipal agregado. | Verificado sobre la OBT integrada de Snowflake. La población sigue siendo sintética. [Recibo](evidencia/fase_3_1/lectura-snowflake.json) · [EDA](evidencia/fase_3_1/diagnostico-eda.json). |
-| **Líneas base y candidatos · 7,5/10.** TabPFN se evaluó en un fold y faltó el LLM mediante prompting. | El protocolo exige el fundacional en tres folds completos y un LLM generativo con prompt congelado, ejemplos solo de train y validación de salida. | Diseño y preflight verificados. Pendiente ejecutar ambos y completar la comparación homogénea. [Protocolo](protocolo_experimental_pset4.md) · [Recursos](evidencia/fase_3_1/recursos.json). |
+| **Líneas base y candidatos · 7,5/10.** TabPFN se evaluó en un fold y faltó el LLM mediante prompting. | El protocolo exige el fundacional en tres folds completos y un LLM generativo con prompt congelado, ejemplos solo de train y validación de salida. | Diseño y preflight verificados. Pendiente ejecutar ambos y completar la comparación homogénea. [Protocolo](protocolo_experimental_pset4.md). |
 | **Hiperparámetros · 8,5/10.** Faltó justificar la grilla acotada frente a una búsqueda aleatoria. | El protocolo explica cuándo conviene enumerar un espacio pequeño y cuándo muestrear parámetros continuos en escala logarítmica. Define ≥30 configuraciones únicas por cada uno de tres elegibles y el log de los tres folds. | Justificación documentada. Tuning nuevo pendiente. [Protocolo](protocolo_experimental_pset4.md#tuning-y-selección). |
 | **MLflow · 9/10.** Git aparece como `UNAVAILABLE`. | Propuesta de repositorio propio, preflight de `HEAD` y árbol limpio, tracking aislado y SHA real con linaje por run. Se preservan los tags históricos originales. | Ausencia de Git local comprobada. Inicialización, commit revisado y tracking de corridas nuevas pendientes. [Auditoría](evidencia/fase_3_1/auditoria-academica.json) · [Git y tracking](protocolo_experimental_pset4.md#git-tracking-y-artefactos-propuestos). |
 | **Selección y negocio · 8/10.** Se marca el 100 % sin mejorar la estrategia de marcarlas todas. | Comparación pareada bajo el mismo cupo semanal, costos y meta académicos del PSet #1 corregido, regla académica, política por monto y opción sin recordatorios. | Protocolo documentado. Evaluación de utilidad y mejora sobre el baseline pendientes. [Utilidad](protocolo_experimental_pset4.md#evaluación-independiente-y-utilidad). |
@@ -79,13 +79,13 @@ La Fase 3.3 conserva las 33 corridas anteriores, registra los SHA efectivos y de
 
 - Se calibró SVC con subventanas temporales y etiquetas maduras y se evaluaron las probabilidades nativas de logística. Los dos ajustes definitivos usaron 9.510 filas de la OBT autenticada de Snowflake bajo el SHA `e16a664a8d737ee056d7598cbacfc6f078da5276`. Se preservaron las 403 corridas previas y los tres fallos técnicos nuevos. El CSV final contiene 411 corridas. [Calibración y trazabilidad](fase_3_5.md#calibración-temporal-en-desarrollo) · [Exportación MLflow](corridas.csv).
 - Se evaluaron una sola vez 4.000 obligaciones sintéticas de 2025–2026, con predicciones selladas antes de abrir las etiquetas. Los dos finalistas redujeron el costo 1,56 % al cupo principal del 10 %, cuyo límite ideal era 9,36 %. Logística se eligió por su menor variación de ROC-AUC entre cohortes después del empate de costo. [Manifiesto](evidencia/fase_3_5/manifiesto-reserva.json) · [Evaluación y decisión](fase_3_5.md#evaluación-independiente-y-selección).
-- MLflow reprodujo 4.000 scores por alias con diferencia máxima 0,0 y cero reajustes. `champion` es logística v1 y `challenger` es SVC v2. Se validó el contrato preliminar y se probó el respaldo de regla académica mediante un fallo simulado. Los efectos operativos reales siguen deshabilitados. Quedan las capturas indicadas y el tuning literal de TabPFN sigue diferido. [Notebook ejecutado](../notebooks/05_seleccion.ipynb) · [Registry](evidencia/fase_3_5/registro-y-reproduccion.json) · [Capturas](fase_3_5.md#capturas-auténticas-requeridas).
+- MLflow reprodujo 4.000 scores por alias con diferencia máxima 0,0 y cero reajustes. La fase registró logística como v1 y SVC como v2. Se validó el contrato preliminar y se probó el respaldo de regla académica mediante un fallo simulado. Las operaciones municipales siguen deshabilitadas. El tuning completo de TabPFN queda pendiente. [Notebook ejecutado](../notebooks/05_seleccion.ipynb) · [Registry](evidencia/fase_3_5/registro-y-reproduccion.json).
 
 ## Fase 4.1 · API, Snowflake y entrega local
 
 - FastAPI valida las ocho features y carga el champion auténtico desde MLflow. La recomendación individual y la priorización semanal se probaron como comportamientos distintos. [Informe](fase_4_1.md).
 - El esquema académico guarda predicciones por UUID con escritura serializada. Tres solicitudes concurrentes y el reintento conservaron una sola fila en Snowflake. También se releyó una predicción de respaldo. [Concurrencia y relectura](evidencia/fase_4_1/api-persistencia.json).
-- Se verificaron el ciclo v1 → v2 → v1 sin reconstrucción durante la prueba, el respaldo automático y manual, los aliases originales y los seis servicios saludables. Pasaron 14 pruebas Linux. CI y CD quedan pendientes de ejecución remota. [Rollback](evidencia/fase_4_1/aliases-y-respaldo.json) · [Pytest](evidencia/fase_4_1/pytest-linux.xml).
+- Se verificaron el ciclo v1 → v2 → v1 sin reconstrucción durante la prueba, el respaldo automático y manual, los aliases originales y los seis servicios saludables. Pasaron 14 pruebas Linux. CI y CD quedan pendientes de ejecución remota. [Rollback](evidencia/fase_4_1/aliases-y-respaldo.json).
 
 ## Fase 4.2 · Simulación académica de producción
 
@@ -97,7 +97,7 @@ La Fase 3.3 conserva las 33 corridas anteriores, registra los SHA efectivos y de
 
 - Se congeló la política de monitoreo antes de ejecutar. Se evaluaron ocho lotes maduros contra 9.510 filas de desarrollo con PSI, KS, chi-cuadrado, Holm e intervalos de ROC-AUC. [Informe](fase_4_3.md).
 - Kestra publicó ocho lotes y 21 alertas en Snowflake. La repetición conservó huellas y ejecución original. La deriva de área del lote 08 quedó visible junto con las señales estacionales y el 503 controlado. Cero lotes habilitaron revisión de reentrenamiento. [Relectura](evidencia/fase_4_3/verificacion-persistencia.json).
-- Se verificaron seis pruebas, el tablero Streamlit con consultas auténticas y los aliases aprobados. [Tablero](evidencia/fase_4_3/tablero-apptest.json) · [Métricas](monitoreo.csv) · [Alertas](alertas.csv).
+- Se verificaron seis pruebas, el tablero Streamlit con consultas auténticas y los aliases aprobados. [Métricas](monitoreo.csv) · [Alertas](alertas.csv).
 
 ## Fase 4.4 · Reentrenamiento y pausa humana
 
@@ -115,9 +115,9 @@ La Fase 3.3 conserva las 33 corridas anteriores, registra los SHA efectivos y de
 | PSet #2 · Kestra, calidad, dbt, estrella, Spark, infraestructura y documento | La carga programada, el backfill y el retry se verificaron en la Fase 2.4. La reconciliación de seis cohortes, las pruebas corregidas de dbt y Spark se reprodujeron en un proyecto aislado. El Compose canónico preservó los diez servicios productivos del ejercicio. [Memo](historial/PSet2_memo_Farinango_Andrango.pdf) · [Cierre de integración](fase_4_5.md). | El ensayo aislado publicó solo vistas de dbt en la base nueva y conservó los objetos originales. El arranque completo con volúmenes vacíos en otro host queda por demostrar. |
 | PSet #3 · Seis observaciones | La EDA y el ajuste usaron la OBT leída desde Snowflake. TabPFN cubrió tres folds y el LLM produjo 120 scores en el panel común. La búsqueda acotada y la aleatoria están justificadas. MLflow verificó SHA y linaje, y el 10 % de cupo permitió comparar políticas sin marcar todas las obligaciones. El memo final y los notebooks quedaron listos. [Memo](historial/PSet3_memo_Farinango_Andrango.pdf) · [Selección](fase_3_5.md) · [Trazabilidad](evidencia/fase_4_5/trazabilidad.json). | TabPFN conserva una sola configuración y queda pendiente el tuning literal. Las seis observaciones se registraron según el resumen confirmado, con nota 8,3/10. Los beneficios se refieren a la simulación. |
 
-La Fase 4.5 validó la estructura exigida, cinco exportaciones, siete notebooks y pruebas automáticas. El reajuste por calendario queda registrado como rechazo y champion v1. El rollback técnico de la Fase 4.1 se conserva como prueba separada. [Matriz final](matriz_cumplimiento.md) · [Procedimiento de demostración](demo_7_minutos.md).
+La Fase 4.5 validó la estructura exigida, cinco exportaciones, siete notebooks y pruebas automáticas. El reajuste por calendario queda registrado como rechazo y champion v1. El rollback técnico de la Fase 4.1 se conserva como prueba separada. [Matriz final](matriz_cumplimiento.md).
 
-Los parches de dependencias se verificaron mediante pruebas, relectura autenticada y un dbt build contra la base aislada. Por decisión del usuario, la construcción y validación de las dos imágenes finales queda como pendiente de publicación. [Auditoría](fase_4_5.md#cierre-académico-y-publicación).
+Los parches de dependencias se verificaron mediante pruebas, relectura autenticada y un dbt build contra la base aislada. La validación de las imágenes finales se verificó en el cierre de la publicación. [Integración](fase_4_5.md#reproducibilidad-y-límites).
 
 ## Fase 4.6 · Preparación de la publicación
 
@@ -133,4 +133,4 @@ CI ejecuta pytest y construye Bridge y API en secuencia. CD toma el SHA de CI ex
 
 - Dos lotes maduros confirmaron pérdida de desempeño y dispararon un único ajuste. Kestra recuperó el error de entrada y el HTTP 409 de la decisión, con aprobación persistida en Snowflake.
 - MLflow y FastAPI aislados quedaron en champion v2. El costo de hold-out bajó de 1,314 a 1,178 y el Brier subió de 0,279 a 0,319. El original conserva champion v1 y challenger v3 rechazado.
-- Entrega: informe de 4.7A, exportaciones aisladas, capturas de Kestra y API, guion de 6:55. Se conservan las limitaciones de TabPFN y del arranque limpio completo.
+- Entrega: informe de 4.7A, exportaciones aisladas, capturas de Kestra y API. Se conservan las limitaciones de TabPFN y del arranque limpio completo.

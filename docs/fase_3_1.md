@@ -11,7 +11,7 @@
 | Retroalimentación de PSet #3 | Nota 8,3/10 y seis observaciones verificadas contra el resumen de la retroalimentación comunicado por el estudiante. El documento primario de calificación no estuvo disponible. [Matriz de observaciones y estados](cambios.md#observaciones-del-profesor-en-el-pset-3). |
 | `pset_3/docs/PSet3_memo_Farinango_Andrango.pdf`, 6 páginas | Se revisó la memoria histórica conservada, incluidos el origen Parquet de los ajustes, TabPFN parcial, selección por CV y costos del hold-out. |
 | Correcciones históricas | Revisadas `docs/entrega/INFORME_CIERRE.md`, `TABPFN_Y_LLM.md`, `docs/cierre/informe_final.md`, `TabPFN_atribucion.md`, `llm_justificacion.md`, `docs/v2/AUDITORIA_RUBRICA.md`, los recibos y la documentación del estudio publicado de defaults en Snowflake. Se conserva su orden cronológico, incluido que la relectura posterior nunca altera el origen de la primera entrega. |
-| `PSet1_memo_Farinango_Andrango_corregido.pdf`, 5 páginas | Revisado íntegramente desde Descargas con la ruta confirmada por el usuario. Se verificaron sus diferencias frente al resumen de continuidad, en especial la regla académica, la política separada por monto y los umbrales históricos. |
+| `PSet1_memo_Farinango_Andrango_corregido.pdf`, 5 páginas | Fuente de la formulación corregida del PSet #1, la regla académica, la política por monto y los umbrales históricos. |
 
 Los hashes de los cuatro PDF revisados y el inventario de notebooks y corridas se guardan en el [recibo de auditoría](evidencia/fase_3_1/auditoria-academica.json).
 
@@ -107,8 +107,8 @@ En Linux los comandos equivalentes invocan `.venv/bin/python`. La extracción nu
 
 ## Incidencias y pendientes
 
-- La primera comprobación auxiliar de Docker por consola restringida recibió `permission denied`. Con la autorización del entorno se completaron el acceso al Bridge y el preflight. Los cuatro contenedores estaban `healthy` y Kestra marcó 81,42 % antes de la lectura y 81,49 % en el preflight posterior. El host disponía de 4,10 GiB, por debajo de los 6 GiB propuestos para probar TabPFN. [Medición conservada](evidencia/fase_3_1/recursos.json).
+- La primera comprobación auxiliar de Docker por consola restringida recibió `permission denied`. Con la autorización del entorno se completaron el acceso al Bridge y el preflight. Los cuatro contenedores estaban `healthy` y Kestra marcó 81,42 % antes de la lectura y 81,49 % en el preflight posterior. El host disponía de 4,10 GiB, por debajo de los 6 GiB propuestos para probar TabPFN. [Evidencia académica](evidencias.md).
 - Los notebooks originales de esta fase terminaron correctamente. El ejecutor inicial emitió un aviso de procesos de kernel al finalizar. Se ajustó el cierre explícito de cada kernel y se repitieron las ejecuciones locales.
-- El PDF corregido del PSet #1 no aparecía en la primera búsqueda. Tras recibir la ruta exacta, se encontró y revisó completo. Las seis observaciones se documentan con el resumen del usuario como fuente.
+- La versión corregida del PSet #1 y las seis observaciones de los ejercicios previos se documentan en [cambios.md](cambios.md).
 - Siguen pendientes de la Fase 2.5 el despliegue de `reconciliar` en el entorno activo, el `dbt build` definitivo, la reproducción integral en limpio y las evidencias gráficas de interfaz. Las visualizaciones EDA de esta fase son una evidencia distinta.
 - Quedan pendientes entrenamiento, TabPFN y prompting LLM, tuning, evaluación independiente, utilidad bajo cupo, registro nuevo, memo y despliegue del proyecto final. Aquí se cerró la preparación. Se trabajó en `pset_4`, con la lectura autenticada y preprocesamiento como únicas operaciones analíticas nuevas. Los históricos, Snowflake publicado y sus cohortes, servicios y volúmenes se conservaron. No hubo acceso a SQL Server municipal, commit ni push.

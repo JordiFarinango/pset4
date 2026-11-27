@@ -1,0 +1,38 @@
+{
+  "original": "743L6YAKnh9egIlAvjf43l",
+  "original_estado": "FAILED",
+  "recuperacion": "6CHVqnepPCn0Coy5zzNDWm",
+  "recuperacion_estado": "SUCCESS",
+  "tareas_previas_sin_cambios": 4,
+  "snowflake_sha256": "f3794f7261aff3de0876d3f1e14df626c04cfa0f6fb14c8945a39eb984c923a3",
+  "snowflake_decision": {
+    "aprobada": false,
+    "challenger_version": "3",
+    "champion_version": "1",
+    "ejecucion_original": "743L6YAKnh9egIlAvjf43l",
+    "estado": "RECHAZADO",
+    "motivo": "El challenger v3 incrementa el costo de negocio de 1,885 a 1,905 por obligación y no cumple el margen de no inferioridad de ROC-AUC. Se rechaza su promoción y se conserva el champion v1.",
+    "por": null,
+    "promocion_efectiva": false,
+    "reanudada_en": "2026-11-27T07:28:01.027559886",
+    "run_id": "de3aa0da2346495e8c6f39d942dab12d"
+  },
+  "versiones": {
+    "3": "de3aa0da2346495e8c6f39d942dab12d",
+    "2": "ba4e7e2442d94860b6a9555effe589c5",
+    "1": "460a2ac4d2a84f6bae55cce0639177dc"
+  },
+  "api": {
+    "alias": "champion",
+    "version": "1",
+    "familia": "logistica",
+    "run_id": "460a2ac4d2a84f6bae55cce0639177dc",
+    "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+    "tipo_score": "probabilidad_logistica_nativa",
+    "umbral": 0.54,
+    "motivo_respaldo": null,
+    "operacion_real_habilitada": false
+  },
+  "corridas_ciclo": 1,
+  "csv_sha256": "29274bb54a9103d259e570a3dc82e7580b86cb6f70cc66afe6ddc9d5949f1029"
+}

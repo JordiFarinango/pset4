@@ -1,6 +1,6 @@
 # Exportaciones del ensayo aislado 4.7A
 
-Los cinco CSV de `docs/` conservan la simulación y el ajuste por calendario originales. Cada CSV de esta carpeta identifica el escenario como `aislado_4_7a_desempeno`.
+Los CSV principales de [corridas](../../corridas.csv) y [reentrenamientos](../../reentrenamientos.csv) incluyen ambos registros e identifican el entorno. [Predicciones](../../predicciones.csv), [monitoreo](../../monitoreo.csv) y [alertas](../../alertas.csv) describen el escenario original. Cada CSV de esta carpeta conserva el detalle del ensayo aislado e identifica el escenario como `aislado_4_7a_desempeno`.
 
 | Archivo | Filas | Procedencia |
 |---|---:|---|

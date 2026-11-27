@@ -1,0 +1,139 @@
+{
+  "ejecucion": "1RQ0GOrx3QQNzJJ6uymf2F",
+  "conteos": {
+    "filas_obligaciones": 2000,
+    "filas_movimientos": 3229
+  },
+  "resumen_loop": {
+    "runningIterations": 0,
+    "iterationCount": 1,
+    "terminatedIterations": {
+      "SUCCESS": 1
+    }
+  },
+  "iteraciones": [
+    {
+      "ejecucion_iteracion": "Qe0iwEHVotlPJ9SwIcjl1",
+      "estado": {
+        "current": "SUCCESS",
+        "histories": [
+          {
+            "state": "CREATED",
+            "date": "2026-11-26T02:48:06.641693Z"
+          },
+          {
+            "state": "RUNNING",
+            "date": "2026-11-26T02:48:07.016956Z"
+          },
+          {
+            "state": "SUCCESS",
+            "date": "2026-11-26T02:48:09.836645Z"
+          }
+        ],
+        "duration": "PT3.194952S",
+        "startDate": "2026-11-26T02:48:06.641693Z",
+        "endDate": "2026-11-26T02:48:09.836645Z"
+      },
+      "tareas": [
+        {
+          "id": "wqtW4hp5OiXgWyP7OZeNT",
+          "taskId": "raw",
+          "state": {
+            "current": "SUCCESS",
+            "histories": [
+              {
+                "state": "CREATED",
+                "date": "2026-11-26T02:48:07.015749Z"
+              },
+              {
+                "state": "SUBMITTED",
+                "date": "2026-11-26T02:48:07.016995Z"
+              },
+              {
+                "state": "RUNNING",
+                "date": "2026-11-26T02:48:07.556572Z"
+              },
+              {
+                "state": "SUCCESS",
+                "date": "2026-11-26T02:48:09.728399Z"
+              }
+            ],
+            "duration": "PT2.71265S",
+            "startDate": "2026-11-26T02:48:07.015749Z",
+            "endDate": "2026-11-26T02:48:09.728399Z"
+          }
+        },
+        {
+          "id": "5kIyVla0GyqQNn46lVMhhB",
+          "taskId": "dbt_gold",
+          "state": {
+            "current": "SKIPPED",
+            "histories": [
+              {
+                "state": "CREATED",
+                "date": "2026-11-26T02:48:09.810295Z"
+              },
+              {
+                "state": "SKIPPED",
+                "date": "2026-11-26T02:48:09.812353Z"
+              }
+            ],
+            "duration": "PT0.002058S",
+            "startDate": "2026-11-26T02:48:09.810295Z",
+            "endDate": "2026-11-26T02:48:09.812353Z"
+          }
+        },
+        {
+          "id": "hvnUoHvpto96zBs18hJ3o",
+          "taskId": "spark",
+          "state": {
+            "current": "SKIPPED",
+            "histories": [
+              {
+                "state": "CREATED",
+                "date": "2026-11-26T02:48:09.819084Z"
+              },
+              {
+                "state": "SKIPPED",
+                "date": "2026-11-26T02:48:09.820675Z"
+              }
+            ],
+            "duration": "PT0.001591S",
+            "startDate": "2026-11-26T02:48:09.819084Z",
+            "endDate": "2026-11-26T02:48:09.820675Z"
+          }
+        },
+        {
+          "id": "2Uly0Ybz2AMddAaVTZ6BWM",
+          "taskId": "publicar",
+          "state": {
+            "current": "SKIPPED",
+            "histories": [
+              {
+                "state": "CREATED",
+                "date": "2026-11-26T02:48:09.826996Z"
+              },
+              {
+                "state": "SKIPPED",
+                "date": "2026-11-26T02:48:09.828367Z"
+              }
+            ],
+            "duration": "PT0.001371S",
+            "startDate": "2026-11-26T02:48:09.826996Z",
+            "endDate": "2026-11-26T02:48:09.828367Z"
+          }
+        }
+      ],
+      "recibo_raw": {
+        "ejecucion": "1RQ0GOrx3QQNzJJ6uymf2F",
+        "cohorte": 2019,
+        "particion": "5313f67fac9e1345e34fbf419b3a33aa66a944673ec460e347720cc9d9bedf3f",
+        "huella_obligaciones": "4929fc28c4b0012f5ef995c4b3eac8d7251ef65262668044200236da0ff46be8",
+        "huella_movimientos": "55ef9fabd03392e65007e257a95847b309d88153ccd241b5ae163430d37ffa4e",
+        "filas_obligaciones": 2000,
+        "filas_movimientos": 3229,
+        "estado": "FUENTE_VERIFICADA"
+      }
+    }
+  ]
+}

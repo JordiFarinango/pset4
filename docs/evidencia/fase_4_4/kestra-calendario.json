@@ -1,0 +1,261 @@
+{
+  "tenantId": "main",
+  "id": "743L6YAKnh9egIlAvjf43l",
+  "namespace": "pset4.sintetico",
+  "flowId": "reentrenamiento",
+  "flowRevision": 2,
+  "taskRunList": [
+    {
+      "id": "5FkDGmI9FUEMJHx3Y41SVc",
+      "taskId": "disparador",
+      "attempts": [
+        {
+          "state": {
+            "current": "SUCCESS",
+            "histories": [
+              {
+                "state": "CREATED",
+                "date": "2026-11-27T07:19:10.989447Z"
+              },
+              {
+                "state": "RUNNING",
+                "date": "2026-11-27T07:19:10.989449Z"
+              },
+              {
+                "state": "SUCCESS",
+                "date": "2026-11-27T07:19:16.342702Z"
+              }
+            ],
+            "duration": "PT5.353255S",
+            "startDate": "2026-11-27T07:19:10.989447Z",
+            "endDate": "2026-11-27T07:19:16.342702Z"
+          },
+          "workerId": "4LEXQoi4DNVESRjfzJxXRh"
+        }
+      ],
+      "state": {
+        "current": "SUCCESS",
+        "histories": [
+          {
+            "state": "CREATED",
+            "date": "2026-11-27T07:19:10.456217Z"
+          },
+          {
+            "state": "SUBMITTED",
+            "date": "2026-11-27T07:19:10.457319Z"
+          },
+          {
+            "state": "RUNNING",
+            "date": "2026-11-27T07:19:10.989082Z"
+          },
+          {
+            "state": "SUCCESS",
+            "date": "2026-11-27T07:19:16.342888Z"
+          }
+        ],
+        "duration": "PT5.886671S",
+        "startDate": "2026-11-27T07:19:10.456217Z",
+        "endDate": "2026-11-27T07:19:16.342888Z"
+      }
+    },
+    {
+      "id": "7P5Y3oetpKm5hwBx543RlG",
+      "taskId": "ajustar",
+      "attempts": [
+        {
+          "state": {
+            "current": "SUCCESS",
+            "histories": [
+              {
+                "state": "CREATED",
+                "date": "2026-11-27T07:19:16.428702Z"
+              },
+              {
+                "state": "RUNNING",
+                "date": "2026-11-27T07:19:16.428704Z"
+              },
+              {
+                "state": "SUCCESS",
+                "date": "2026-11-27T07:19:23.016247Z"
+              }
+            ],
+            "duration": "PT6.587545S",
+            "startDate": "2026-11-27T07:19:16.428702Z",
+            "endDate": "2026-11-27T07:19:23.016247Z"
+          },
+          "workerId": "4LEXQoi4DNVESRjfzJxXRh"
+        }
+      ],
+      "state": {
+        "current": "SUCCESS",
+        "histories": [
+          {
+            "state": "CREATED",
+            "date": "2026-11-27T07:19:16.385330Z"
+          },
+          {
+            "state": "SUBMITTED",
+            "date": "2026-11-27T07:19:16.390911Z"
+          },
+          {
+            "state": "RUNNING",
+            "date": "2026-11-27T07:19:16.428231Z"
+          },
+          {
+            "state": "SUCCESS",
+            "date": "2026-11-27T07:19:23.016461Z"
+          }
+        ],
+        "duration": "PT6.631131S",
+        "startDate": "2026-11-27T07:19:16.385330Z",
+        "endDate": "2026-11-27T07:19:23.016461Z"
+      }
+    },
+    {
+      "id": "1UzeAwVz2qHNnstWUXwCMH",
+      "taskId": "comparar",
+      "attempts": [
+        {
+          "state": {
+            "current": "SUCCESS",
+            "histories": [
+              {
+                "state": "CREATED",
+                "date": "2026-11-27T07:19:23.076914Z"
+              },
+              {
+                "state": "RUNNING",
+                "date": "2026-11-27T07:19:23.076915Z"
+              },
+              {
+                "state": "SUCCESS",
+                "date": "2026-11-27T07:19:37.531218Z"
+              }
+            ],
+            "duration": "PT14.454304S",
+            "startDate": "2026-11-27T07:19:23.076914Z",
+            "endDate": "2026-11-27T07:19:37.531218Z"
+          },
+          "workerId": "4LEXQoi4DNVESRjfzJxXRh"
+        }
+      ],
+      "state": {
+        "current": "SUCCESS",
+        "histories": [
+          {
+            "state": "CREATED",
+            "date": "2026-11-27T07:19:23.051118Z"
+          },
+          {
+            "state": "SUBMITTED",
+            "date": "2026-11-27T07:19:23.054219Z"
+          },
+          {
+            "state": "RUNNING",
+            "date": "2026-11-27T07:19:23.076556Z"
+          },
+          {
+            "state": "SUCCESS",
+            "date": "2026-11-27T07:19:37.531412Z"
+          }
+        ],
+        "duration": "PT14.480294S",
+        "startDate": "2026-11-27T07:19:23.051118Z",
+        "endDate": "2026-11-27T07:19:37.531412Z"
+      }
+    },
+    {
+      "id": "7N6skNYQGgqD0VkJViK8mY",
+      "taskId": "aprobacion_humana",
+      "attempts": [
+        {
+          "state": {
+            "current": "RUNNING",
+            "histories": [
+              {
+                "state": "CREATED",
+                "date": "2026-11-27T07:19:37.600560Z"
+              },
+              {
+                "state": "RUNNING",
+                "date": "2026-11-27T07:19:37.600562Z"
+              }
+            ],
+            "startDate": "2026-11-27T07:19:37.600560Z"
+          }
+        }
+      ],
+      "state": {
+        "current": "PAUSED",
+        "histories": [
+          {
+            "state": "CREATED",
+            "date": "2026-11-27T07:19:37.591966Z"
+          },
+          {
+            "state": "RUNNING",
+            "date": "2026-11-27T07:19:37.600567Z"
+          },
+          {
+            "state": "PAUSED",
+            "date": "2026-11-27T07:19:37.613646Z"
+          }
+        ],
+        "duration": "PT0.02168S",
+        "startDate": "2026-11-27T07:19:37.591966Z",
+        "endDate": "2026-11-27T07:19:37.613646Z"
+      }
+    }
+  ],
+  "inputs": {
+    "origen": "calendario",
+    "corte_ajuste": "2029-04-02",
+    "corte_evaluacion": "2029-10-02"
+  },
+  "labels": [
+    {
+      "key": "system.from",
+      "value": "trigger"
+    },
+    {
+      "key": "system.correlationId",
+      "value": "743L6YAKnh9egIlAvjf43l"
+    }
+  ],
+  "state": {
+    "current": "PAUSED",
+    "histories": [
+      {
+        "state": "CREATED",
+        "date": "2026-11-27T07:19:10.453158Z"
+      },
+      {
+        "state": "RUNNING",
+        "date": "2026-11-27T07:19:10.457283Z"
+      },
+      {
+        "state": "PAUSED",
+        "date": "2026-11-27T07:19:37.616936Z"
+      }
+    ],
+    "duration": "PT27.163778S",
+    "startDate": "2026-11-27T07:19:10.453158Z",
+    "endDate": "2026-11-27T07:19:37.616936Z"
+  },
+  "originalId": "743L6YAKnh9egIlAvjf43l",
+  "trigger": {
+    "id": "demostracion_acotada",
+    "type": "io.kestra.plugin.core.trigger.Schedule",
+    "variables": {
+      "date": "2026-11-27T07:19:00.000000Z"
+    }
+  },
+  "metadata": {
+    "attemptNumber": 1,
+    "originalCreatedDate": "2026-11-27T07:19:10.453161Z",
+    "concurrencyScopes": [
+      "main|pset4.sintetico|reentrenamiento"
+    ]
+  },
+  "scheduleDate": "2026-11-27T07:19:00.497454Z"
+}

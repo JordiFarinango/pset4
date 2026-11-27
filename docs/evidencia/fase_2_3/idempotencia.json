@@ -1,0 +1,221 @@
+{
+  "verificado_en_ecuador": "2026-11-26T06:40:08-05:00",
+  "cohorte": 2019,
+  "ejecuciones": {
+    "primera": {
+      "id": "3CNwWBBbl7qeKB0TrEVklg",
+      "iteracion": "7COwS0INnG7E2tbp8idzmz",
+      "reutilizado_raw": false,
+      "reutilizado_obt": false,
+      "dbt": {
+        "modelos_correctos": 8,
+        "pruebas_aprobadas": 9,
+        "segundos": 11.706835746765137
+      },
+      "spark": {
+        "aplicacion": "local-1795664861708",
+        "claves_distintas": 2000,
+        "columnas": 20,
+        "duracion_segundos": 10.751,
+        "filas": 2000,
+        "parquet_bytes": 259995,
+        "saldos_invalidos": 0,
+        "spark": "3.5.8"
+      },
+      "query_ids_commit": {
+        "raw": [
+          "01c8a943-020a-1e3c-0013-16ae000b3166"
+        ],
+        "publicar": [
+          "01c8a944-020a-1e3c-0013-16ae000b31a2"
+        ]
+      },
+      "query_ids_relectura": [
+        "01c8a944-020a-1e3c-0013-16ae000b31a6",
+        "01c8a944-020a-1d0d-0013-16ae000b01ae",
+        "01c8a944-020a-1c71-0013-16ae000aa232",
+        "01c8a944-020a-1cc5-0013-16ae000b21a2",
+        "01c8a944-020a-1cc5-0013-16ae000b21a6",
+        "01c8a944-020a-1e3c-0013-16ae000b31aa",
+        "01c8a944-020a-1c71-0013-16ae000aa236",
+        "01c8a944-020a-1e3c-0013-16ae000b31ae",
+        "01c8a944-020a-1cc5-0013-16ae000b21aa",
+        "01c8a944-020a-1d0d-0013-16ae000b01b2",
+        "01c8a944-020a-1e3c-0013-16ae000b31b2",
+        "01c8a944-020a-1c71-0013-16ae000aa23a",
+        "01c8a944-020a-1e3c-0013-16ae000b31b6",
+        "01c8a944-020a-1cc5-0013-16ae000b21ae",
+        "01c8a944-020a-1cc5-0013-16ae000b21b2",
+        "01c8a944-020a-1c71-0013-16ae000aa23e",
+        "01c8a944-020a-1e3c-0013-16ae000b31ba",
+        "01c8a944-020a-1c71-0013-16ae000aa242",
+        "01c8a945-020a-1d0d-0013-16ae000b01b6",
+        "01c8a945-020a-1c71-0013-16ae000aa246"
+      ],
+      "huellas_parquet_gold": {
+        "obligaciones": "179c88246e384c9b061e095de55624e5c0caab26d31d2cc68e034f46e305afc1",
+        "movimientos": "0754f941317812819d005bc9de204c91631ea49b7b20a7f437ee569b9e6fa4d9"
+      }
+    },
+    "repeticion": {
+      "id": "67HmMdvaYQ7ZnTUs9Pzodh",
+      "iteracion": "f7yi9MQVxQvurLu8EYMc5",
+      "reutilizado_raw": true,
+      "reutilizado_obt": true,
+      "dbt": {
+        "modelos_correctos": 8,
+        "pruebas_aprobadas": 9,
+        "segundos": 10.545433759689331
+      },
+      "spark": {
+        "aplicacion": "local-1795665017463",
+        "claves_distintas": 2000,
+        "columnas": 20,
+        "duracion_segundos": 11.367,
+        "filas": 2000,
+        "parquet_bytes": 259995,
+        "saldos_invalidos": 0,
+        "spark": "3.5.8"
+      },
+      "query_ids_commit": {
+        "raw": [
+          "01c8a945-020a-1d0d-0013-16ae000b01ca"
+        ],
+        "publicar": [
+          "01c8a946-020a-1c71-0013-16ae000aa29a"
+        ]
+      },
+      "query_ids_relectura": [
+        "01c8a947-020a-1c71-0013-16ae000aa29e",
+        "01c8a947-020a-1e3c-0013-16ae000b320e",
+        "01c8a947-020a-1cc5-0013-16ae000b21da",
+        "01c8a947-020a-1d0d-0013-16ae000b0216",
+        "01c8a947-020a-1c71-0013-16ae000aa2a2",
+        "01c8a947-020a-1e3c-0013-16ae000b3212",
+        "01c8a947-020a-1d0d-0013-16ae000b021a",
+        "01c8a947-020a-1cc5-0013-16ae000b21de",
+        "01c8a947-020a-1cc5-0013-16ae000b21e2",
+        "01c8a947-020a-1e3c-0013-16ae000b3216",
+        "01c8a947-020a-1c71-0013-16ae000aa2a6",
+        "01c8a947-020a-1cc5-0013-16ae000b21e6",
+        "01c8a947-020a-1d0d-0013-16ae000b021e",
+        "01c8a947-020a-1e3c-0013-16ae000b321a",
+        "01c8a947-020a-1e3c-0013-16ae000b321e",
+        "01c8a947-020a-1cc5-0013-16ae000b21ea",
+        "01c8a947-020a-1d0d-0013-16ae000b0222",
+        "01c8a947-020a-1e3c-0013-16ae000b3222",
+        "01c8a947-020a-1cc5-0013-16ae000b21ee",
+        "01c8a947-020a-1e3c-0013-16ae000b3226"
+      ],
+      "huellas_parquet_gold": {
+        "obligaciones": "179c88246e384c9b061e095de55624e5c0caab26d31d2cc68e034f46e305afc1",
+        "movimientos": "0754f941317812819d005bc9de204c91631ea49b7b20a7f437ee569b9e6fa4d9"
+      }
+    }
+  },
+  "capas_antes_y_despues": {
+    "BRONZE": {
+      "movimientos": {
+        "filas": 3229,
+        "huella": "55ef9fabd03392e65007e257a95847b309d88153ccd241b5ae163430d37ffa4e"
+      },
+      "obligaciones": {
+        "filas": 2000,
+        "huella": "4929fc28c4b0012f5ef995c4b3eac8d7251ef65262668044200236da0ff46be8"
+      }
+    },
+    "GOLD": {
+      "movimientos": {
+        "filas": 3229,
+        "huella": "55ef9fabd03392e65007e257a95847b309d88153ccd241b5ae163430d37ffa4e"
+      },
+      "obligaciones": {
+        "filas": 2000,
+        "huella": "4929fc28c4b0012f5ef995c4b3eac8d7251ef65262668044200236da0ff46be8"
+      }
+    },
+    "RAW": {
+      "movimientos": {
+        "filas": 3229,
+        "huella": "55ef9fabd03392e65007e257a95847b309d88153ccd241b5ae163430d37ffa4e"
+      },
+      "obligaciones": {
+        "filas": 2000,
+        "huella": "4929fc28c4b0012f5ef995c4b3eac8d7251ef65262668044200236da0ff46be8"
+      }
+    },
+    "SILVER": {
+      "movimientos": {
+        "filas": 3229,
+        "huella": "55ef9fabd03392e65007e257a95847b309d88153ccd241b5ae163430d37ffa4e"
+      },
+      "obligaciones": {
+        "filas": 2000,
+        "huella": "4929fc28c4b0012f5ef995c4b3eac8d7251ef65262668044200236da0ff46be8"
+      }
+    }
+  },
+  "gold_relaciones": {
+    "DIM_CONTEXTO_SINTETICO": 35,
+    "DIM_FECHA": 615,
+    "FCT_MOVIMIENTOS": 3229,
+    "FCT_OBLIGACIONES": 2000
+  },
+  "ledger_antes_y_despues": {
+    "filas": 1,
+    "obt_at": "2026-11-26 03:48:12.004 Z",
+    "obt_ejecucion": "3CNwWBBbl7qeKB0TrEVklg",
+    "particion": "5313f67fac9e1345e34fbf419b3a33aa66a944673ec460e347720cc9d9bedf3f",
+    "raw_at": "2026-11-26 03:46:59.378 Z",
+    "raw_ejecucion": "3CNwWBBbl7qeKB0TrEVklg"
+  },
+  "obt_antes_y_despues": {
+    "claves_distintas": 2000,
+    "columnas": 20,
+    "filas": 2000,
+    "huella": "965802b22588c454924c2c7db26af2e74fd1548882c8e1f605d40b6e24b57493",
+    "huella_historica": "af3ffcd069df1b3da79d8a3a7d04ceb0df0d6886607027e28fd8a04b0b636ad6",
+    "nulos": {
+      "ANIO_FISCAL": 0,
+      "AREA_M2": 73,
+      "AVALUO_SIMULADO": 0,
+      "CANAL_NOTIFICACION": 44,
+      "DATA_CLASSIFICATION": 0,
+      "FECHA_EMISION_DECLARADA": 0,
+      "GENERATOR_VERSION": 0,
+      "IMPORTE_PRINCIPAL": 0,
+      "LABEL_AVAILABLE_AT": 0,
+      "LOTE_ID": 0,
+      "N_MOVIMIENTOS": 0,
+      "OBLIGACION_ID": 0,
+      "PAGADO_90_CENT": 0,
+      "PLAZO_DIAS_SIMULADO": 0,
+      "SALDO_90_CENT": 0,
+      "TARGET_NO_PAGADA_90D": 0,
+      "TOTAL_CENT": 0,
+      "TOTAL_OBLIGACION_DECLARADO": 0,
+      "USO_PREDIO": 0,
+      "ZONA_SIMULADA": 0
+    }
+  },
+  "clases_target": {
+    "0": 843,
+    "1": 1157
+  },
+  "claves_distintas_por_capa": {
+    "obligaciones": 2000,
+    "movimientos": 3229,
+    "metodo": "Unicidad de la fuente tipada y cotejo de su huella con las dos relecturas en cada capa"
+  },
+  "frontera_90_91": {
+    "metodo": "Recálculo local a partir de la fuente tipada conciliada por huella con RAW y cotejo por clave contra ambos Parquet de Snowflake",
+    "dia_90": {"eventos": 17, "eventos_con_importe_distinto_de_cero": 17, "obligaciones_distintas": 17},
+    "dia_91": {"eventos": 14, "eventos_con_importe_distinto_de_cero": 14, "obligaciones_distintas": 14},
+    "primera": {"claves_comparadas": 2000, "diferencias": 0},
+    "repeticion": {"claves_comparadas": 2000, "diferencias": 0}
+  },
+  "claves_duplicadas_obt": 0,
+  "columnas_diferentes_por_clave": 0,
+  "paridad_historica_ambas_relecturas": true,
+  "inserciones_en_raw_y_obt_en_repeticion": 0
+}
