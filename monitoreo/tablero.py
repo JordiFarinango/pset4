@@ -78,3 +78,37 @@ with events:
     st.checkbox("Marcar lote para seguimiento en esta sesión",key=f"mark_{lot}")
     st.text_input("Nota de seguimiento en esta sesión",key=f"note_{lot}")
 st.caption(f"Consultas Snowflake · {' · '.join(qids)}")
+
+@st.cache_data(ttl=60,show_spinner="Consultando el historial de reentrenamiento…")
+def read_retraining():
+    import json
+    audit=[]
+    with connect("fase44-tablero",audit) as cur:
+        cur.execute(
+            "SELECT ETAPA,DATOS FROM PSET4_SINTETICO.REENTRENO_ACADEMICO.EVENTOS "
+            "WHERE CICLO='reentreno-v1-2028-2029' ORDER BY CREADO_UTC")
+        events={stage:json.loads(data) for stage,data in cur.fetchall()}
+    return events,audit[-1]["query_id"]
+
+
+with st.expander("Historial real de reentrenamientos",expanded=True):
+    try:
+        history,retrain_query=read_retraining()
+    except Exception:
+        st.warning("El historial académico de reentrenamiento no está disponible.")
+    else:
+        if not history:
+            st.info("Aún no hay eventos registrados.")
+        if "escenario" in history:
+            watch=pd.DataFrame(history["escenario"]["lotes"])
+            st.dataframe(watch[["lote","n","auc","costo_champion","costo_regla","brecha","activado"]].round(5))
+        if "comparacion" in history:
+            comp=history["comparacion"]
+            decision=history.get("decision",{})
+            st.metric("Estado",decision.get("estado",comp["estado"]))
+            st.caption(f"Lote {comp['lote']} · v{comp['champion_version']} frente a v{comp['challenger_version']} · {comp['run_id']}")
+            st.dataframe(pd.DataFrame({name:comp[name] for name in ("champion","challenger","regla")}).T.round(5))
+            st.write("Criterios de promoción",comp["criterios"])
+            if decision:
+                st.write("Motivo registrado",decision["motivo"])
+        st.caption(f"Consulta de reentrenamiento en Snowflake · {retrain_query}")

@@ -98,3 +98,9 @@ La Fase 3.3 conserva las 33 corridas anteriores, registra los SHA efectivos y de
 - Se congeló la política de monitoreo antes de ejecutar. Se evaluaron ocho lotes maduros contra 9.510 filas de desarrollo con PSI, KS, chi-cuadrado, Holm e intervalos de ROC-AUC. [Informe](fase_4_3.md).
 - Kestra publicó ocho lotes y 21 alertas en Snowflake. La repetición conservó huellas y ejecución original. La deriva de área del lote 08 quedó visible junto con las señales estacionales y el 503 controlado. Cero lotes habilitaron revisión de reentrenamiento. [Relectura](evidencia/fase_4_3/verificacion-persistencia.json).
 - Se verificaron seis pruebas, el tablero Streamlit con consultas auténticas y los aliases aprobados. [Tablero](evidencia/fase_4_3/tablero-apptest.json) · [Métricas](monitoreo.csv) · [Alertas](alertas.csv).
+
+## Fase 4.4 · Reentrenamiento y pausa humana
+
+- Se congeló la población de 2028–2029 y el criterio de promoción antes de generar. El disparador por desempeño cerró sin ajuste pese a deriva persistente. [Protocolo y ejecución](fase_4_4.md).
+- Kestra ejecutó el calendario real, reajustó la logística con 1.600 etiquetas maduras y comparó v1 y v3 en las mismas 400 obligaciones reservadas. La diferencia de costo fue +0,020 para v3 y el candidato incumplió el criterio de promoción. [Comparación](evidencia/fase_4_4/calendario-comparar.json).
+- MLflow conserva v1 como champion y v3 como challenger. El flujo queda en `PAUSED` para decisión humana. Se actualizaron el tablero y los CSV con trazabilidad y preservación del inventario previo. [Reentrenamientos](reentrenamientos.csv) · [Pausa](evidencia/fase_4_4/kestra-calendario.json).
