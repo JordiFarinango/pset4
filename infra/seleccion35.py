@@ -138,7 +138,7 @@ def train():
                 frame["logistica"] = logistic.predict_proba(X.loc[valid])[:, 1]
                 pieces.append(frame)
                 if year == PLAN["permutation"]["fold"]:
-                    importance = permutation_importance(svc, X.loc[valid], target.loc[valid], scoring="roc_auc",
+                    importance = permutation_importance(estimator, X.loc[valid], target.loc[valid], scoring="roc_auc",
                                                         n_repeats=PLAN["permutation"]["repeats"], n_jobs=1,
                                                         random_state=PLAN["permutation"]["seed"])
                     pd.DataFrame({"feature": X.columns, "perdida_auc_media": importance.importances_mean,
