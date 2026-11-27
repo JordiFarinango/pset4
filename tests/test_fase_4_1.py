@@ -12,16 +12,10 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 import mlflow
 from mlflow.exceptions import MlflowException
-import numpy as np
-import pandas as pd
 import pytest
-from skops import io as skops
 
 from ingesta.predicciones41 import CONTROL, TABLA, SnowflakePredicciones
 from src.api41 import Modelos, PersistenciaNoDisponible, create_app
-from src.calibracion35 import measure
-from src.cupo41 import priorizar
-from src.pipeline import FEATURES
 
 FIXTURE = Path(__file__).parent / "fixtures/fase_4_1"
 CONFIG = json.loads((FIXTURE / "serving.json").read_text(encoding="utf8"))
@@ -110,54 +104,6 @@ def sql_store(tmp_path, monkeypatch):
 
 def post(client, payload=PAYLOAD, key=None):
     return client.post("/predecir", headers={"Idempotency-Key": str(key or uuid4())}, json=payload)
-
-
-def test_reproduce_metricas(package):
-    fixture = pd.read_parquet(FIXTURE / "evaluacion.parquet")
-    contract = json.loads((FIXTURE / "metricas.json").read_text(encoding="utf8"))
-    assert len(fixture) == contract["filas"] == 4000
-    observed = package.predict(fixture[list(FEATURES.features)])[:, 1]
-    np.testing.assert_allclose(observed, fixture.score, rtol=0, atol=1e-12)
-    assert measure(fixture.target, observed, .54) == pytest.approx(contract["metricas_fase_3_5"], abs=1e-12)
-
-
-@pytest.mark.parametrize("bad", [
-    {**PAYLOAD, "TARGET_NO_PAGADA_90D": 1}, {**PAYLOAD, "LOG_AREA_M2": -1},
-    {**PAYLOAD, "PLAZO_DIAS_SIMULADO": 30.0}, {**PAYLOAD, "CANAL_NOTIFICACION": "INVALIDO"},
-    {k: v for k, v in PAYLOAD.items() if k != "LOG_AREA_M2"},
-    {**PAYLOAD, "LOG_IMPORTE_EMISION": "3.2"},
-])
-def test_contrato_422(service, bad):
-    with TestClient(create_app(service[0])) as client:
-        assert post(client, bad).status_code == 422
-        assert client.post("/predecir", json=PAYLOAD).status_code == 422
-
-
-def test_recomendacion_individual(service):
-    svc, _ = service
-    # El paquete offline proviene del mismo modelo, reserializado por save_model.
-    svc.cache = (("1", CONFIG["modelos"]["logistica"]["run_id"]),
-                 skops.load(FIXTURE / "modelo/model.skops", trusted=["src.preprocesamiento.FeatureGuard", "numpy.dtype"]))
-    with TestClient(create_app(svc)) as client:
-        assert client.get("/salud").json()["estado"] == "ok"
-        assert client.get("/modelo").json()["version"] == "1"
-        for payload in (PAYLOAD, {**PAYLOAD, "LOG_AREA_M2": None, "CANAL_NOTIFICACION": None}):
-            response = post(client, payload)
-            assert response.status_code == 200
-            body = response.json()
-            assert body["decision"] == ("revisar" if body["probabilidad"] >= .54 else "sin_recomendacion")
-            assert body["cupo_semanal_aplicado"] is False
-            assert body["git_sha"] == CONFIG["git_sha"] and body["latencia_ms"] >= 0
-            assert body["operacion_real_habilitada"] is False
-
-
-def test_cupo_semanal_y_empates():
-    data = pd.DataFrame({"lote": "A", "obligacion": [str(i) for i in range(24)],
-                         "emision_utc": ["2027-01-04"] * 9 + ["2027-01-11"] * 15, "score": .7})
-    out = priorizar(data)
-    assert len(out) == 1
-    assert (out.emision_utc == "2027-01-11").all()
-    assert out.equals(priorizar(data.sample(frac=1, random_state=22)))
 
 
 def test_respaldo_manual_y_automatico(service):

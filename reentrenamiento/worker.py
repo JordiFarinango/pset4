@@ -9,6 +9,7 @@ import re
 from socket import gethostbyname
 from tempfile import TemporaryDirectory
 from threading import Lock
+from urllib.request import urlopen
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from fastapi import FastAPI,HTTPException
@@ -277,15 +278,44 @@ def decision(cur,req,plan):
     report=events["comparacion"]["datos"]
     trk=tracker()
     champion=trk.get_model_version_by_alias(REGISTRY,"champion")
-    require(champion.version=="1","CHAMPION_CAMBIO_ANTES_DECISION")
-    resolution="RECHAZADO" if not req.aprobada else "APROBADO_SIN_PROMOCION_POR_CRITERIO"
-    require(not (req.aprobada and report["elegible"]),"GATE_FASTAPI_REQUIERE_HABILITACION_PREVIA")
-    result={"estado":resolution,"aprobada":req.aprobada,"motivo":req.motivo.strip(),"por":req.por,
-            "reanudada_en":req.reanudada_en,"ejecucion_original":original,
-            "champion_version":champion.version,"challenger_version":report["challenger_version"],
-            "run_id":report["run_id"],"promocion_efectiva":False}
+    candidate=report["challenger_version"]
+    eligible=req.aprobada and report["elegible"]
+    prior=events.get("decision")
+    if prior:
+        existing=prior["datos"]
+        require((req.aprobada,req.motivo.strip(),req.reanudada_en)==(
+            existing["aprobada"],existing["motivo"],existing["reanudada_en"]),"DECISION_DIVERGENTE")
+        trk.set_tag(report["run_id"],"decision.humana",existing["estado"])
+        trk.log_dict(report["run_id"],existing,"decision-humana.json")
+        return existing
+    if eligible:
+        require(champion.version in ("1",candidate),"CHAMPION_CAMBIO_ANTES_DECISION")
+        model=trk.get_model_version(REGISTRY,candidate)
+        require(model.run_id==report["run_id"] and model.tags.get("promocion.elegible")=="true"
+                and model.tags.get("sha256")==events["ajuste"]["datos"]["sha256"],"CANDIDATO_DIVERGENTE")
+        trk.set_model_version_tag(REGISTRY,candidate,"train.sha256",events["ajuste"]["datos"]["train_sha256"])
+        trk.set_model_version_tag(REGISTRY,candidate,"ciclo",cycle)
+        trk.set_model_version_tag(REGISTRY,candidate,"promocion.estado","aprobada")
+        try:
+            trk.set_registered_model_alias(REGISTRY,"champion",candidate)
+            with urlopen("http://api:8000/modelo",timeout=15) as response:
+                served=json.load(response)
+            require((served.get("alias"),served.get("version"),served.get("run_id"))==
+                    ("champion",candidate,model.run_id),"SERVING_NO_CONCILIADO")
+        except Exception:
+            trk.set_registered_model_alias(REGISTRY,"champion","1")
+            trk.set_model_version_tag(REGISTRY,candidate,"promocion.estado","revertida")
+            raise
+        result={"estado":"PROMOVIDO","champion_version":candidate,"promocion_efectiva":True}
+    else:
+        require(champion.version=="1","CHAMPION_CAMBIO_ANTES_DECISION")
+        result={"estado":"RECHAZADO" if not req.aprobada else "APROBADO_SIN_PROMOCION_POR_CRITERIO",
+                "champion_version":"1","promocion_efectiva":False}
+    result.update(aprobada=req.aprobada,motivo=req.motivo.strip(),por=req.por,
+                  reanudada_en=req.reanudada_en,ejecucion_original=original,
+                  challenger_version=candidate,run_id=report["run_id"])
     save(cur,cycle,"decision",req.ejecucion,result)
-    trk.set_tag(report["run_id"],"decision.humana",resolution)
+    trk.set_tag(report["run_id"],"decision.humana",result["estado"])
     trk.log_dict(report["run_id"],result,"decision-humana.json")
     return result
 

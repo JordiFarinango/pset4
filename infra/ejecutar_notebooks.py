@@ -1,4 +1,5 @@
-"""Ejecuta y conserva los dos notebooks analíticos en kernels locales separados."""
+"""Ejecuta y conserva los notebooks en kernels locales separados."""
+import argparse
 from datetime import datetime, timezone
 import importlib.metadata
 import json
@@ -54,4 +55,11 @@ def run_notebooks(names, evidence):
 
 
 if __name__ == "__main__":
-    run_notebooks(("01_eda.ipynb", "02_features.ipynb"), EVIDENCE)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--todos", action="store_true", help="Ejecutar los siete notebooks secuencialmente")
+    args = parser.parse_args()
+    if args.todos:
+        names = tuple(path.name for path in sorted((ROOT / "notebooks").glob("*.ipynb")))
+        run_notebooks(names, ROOT / "docs/evidencia/fase_4_5")
+    else:
+        run_notebooks(("01_eda.ipynb", "02_features.ipynb"), EVIDENCE)

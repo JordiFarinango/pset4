@@ -71,6 +71,15 @@ tasks:
       {"ejecucion":"{{ execution.id }}","aprobada":{{ outputs.aprobacion_humana.onResume.aprobada | toJson }},"motivo":{{ outputs.aprobacion_humana.onResume.motivo | toJson }},"por":{{ (outputs.aprobacion_humana.resumed.by ?? null) | toJson }},"reanudada_en":{{ outputs.aprobacion_humana.resumed.on | toJson }}}
       {% endif %}
 triggers:
+  - id: perdida_confirmada
+    type: io.kestra.plugin.core.trigger.Flow
+    dependsOn:
+      - namespace: pset4.sintetico
+        flowId: monitoreo
+        states: [SUCCESS]
+        when: "{{ (execution.outputs.reentrenamiento_elegible ?? false) == true }}"
+    inputs:
+      origen: desempeno
   - id: revision_mensual
     type: io.kestra.plugin.core.trigger.Schedule
     cron: "15 3 1 * *"

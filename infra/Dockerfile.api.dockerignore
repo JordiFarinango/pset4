@@ -1,6 +1,8 @@
 **
-!requirements.txt
+!requirements-core.txt
 !requirements-api.txt
+!api/
+!api/*.py
 !src/
 !src/*.py
 !infra/

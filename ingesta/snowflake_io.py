@@ -105,11 +105,17 @@ def query_evidence(path):
 @contextmanager
 def connection(destination, execution, *, audit=None):
     import snowflake.connector
+    from cryptography.hazmat.primitives import serialization
 
+    # Docker Desktop can expose Windows read-only mounts with broad POSIX modes.
+    # Keep the decrypted key in memory instead of giving the driver a file path.
+    key = serialization.load_pem_private_key(
+        (SECRETS / "private_key.p8").read_bytes(), password=key_password().encode("utf-8"))
+    private_key = key.private_bytes(serialization.Encoding.DER, serialization.PrivateFormat.PKCS8,
+                                    serialization.NoEncryption())
     with snowflake.connector.connect(
         account=destination.account, user=USER, role=ROLE, warehouse=WAREHOUSE, database=DB, schema="RAW",
-        authenticator="SNOWFLAKE_JWT", private_key_file=str(SECRETS / "private_key.p8"),
-        private_key_file_pwd=key_password(), login_timeout=30, network_timeout=60, socket_timeout=30,
+        authenticator="SNOWFLAKE_JWT", private_key=private_key, login_timeout=30, network_timeout=60, socket_timeout=30,
         paramstyle="qmark", session_parameters={"TIMEZONE": "UTC", "QUERY_TAG": f"pset4:{execution}",
                                                 "STATEMENT_TIMEOUT_IN_SECONDS": 90,
                                                 "LOCK_TIMEOUT": 20},

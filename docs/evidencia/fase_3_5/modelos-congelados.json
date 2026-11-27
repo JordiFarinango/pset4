@@ -1,0 +1,84 @@
+{
+  "utc": "2026-11-27T03:27:25.838086+00:00",
+  "tags": {
+    "git.sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+    "mlflow.source.git.commit": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+    "git.tree": "19cd46381a09aebf1b8af9d8eab8fa1b2848a5ef",
+    "codigo_sha256": "10ff1e0ae94a847f8e2dbae59820c43976b35a3476e6f8a910fae5a4d3fc56ba",
+    "fuente": "PSET4_SINTETICO.OBT.OBT_PREDIAL",
+    "snowflake.query_id": "01c8ae12-030a-1f57-0013-16ae000bb336",
+    "snowflake.query_id_ledger": "01c8ae12-030a-1fd2-0013-16ae000bd086",
+    "snapshot.sha256": "c6b64ce3fb2a4306ad4080f8397862a90ea2f7a469aad9e7e9bd203cfc880487",
+    "dataset.sha256": "2b7d72b7735e63c83e8763ca131468bf0687c1ec24b100cd969de95064e69c55",
+    "snapshot.extraido_en_utc": "2026-11-27T00:18:13.349825+00:00",
+    "corte_desarrollo_utc": "2024-01-01T00:00:00Z",
+    "fase": "fase_3_5",
+    "evaluacion.id": "evaluacion-independiente-v1",
+    "evaluacion.plan_sha256": "6ff6451b3b23d76ee4fc66f77bd73db3b68f06db6170e79b8446e2e47a85b9c3",
+    "elt.ejecuciones": "[{\"cohorte\":2019,\"ejecucion_obt\":\"3CNwWBBbl7qeKB0TrEVklg\",\"ejecucion_raw\":\"3CNwWBBbl7qeKB0TrEVklg\",\"filas\":2000,\"huella_canonica_v1\":\"af3ffcd069df1b3da79d8a3a7d04ceb0df0d6886607027e28fd8a04b0b636ad6\",\"huella_tipificada\":\"965802b22588c454924c2c7db26af2e74fd1548882c8e1f605d40b6e24b57493\",\"lote\":\"e614c2aa-fa87-553b-940f-9fdd6a5278a4\",\"obt_at_utc\":\"2026-11-26 03:48:12.004 Z\",\"particion\":\"5313f67fac9e1345e34fbf419b3a33aa66a944673ec460e347720cc9d9bedf3f\",\"raw_at_utc\":\"2026-11-26 03:46:59.378 Z\"},{\"cohorte\":2020,\"ejecucion_obt\":\"1YnebOsIoQCk61Rb53TJXO\",\"ejecucion_raw\":\"1YnebOsIoQCk61Rb53TJXO\",\"filas\":2000,\"huella_canonica_v1\":\"4747c137db8bcb6260c800b3bd4fcdb943b0a7c32492823bf4ee70b5c174de4e\",\"huella_tipificada\":\"0bf22b946ce0b3ce20bf00bd87b86391ed8af508d1a6caf6841a1c8497f81874\",\"lote\":\"e614c2aa-fa87-553b-940f-9fdd6a5278a4\",\"obt_at_utc\":\"2026-11-26 12:24:56.618 Z\",\"particion\":\"474b597ee63993304e9cd748200635fea2f92757a59560a5f92fae3d3fc1e83b\",\"raw_at_utc\":\"2026-11-26 12:23:42.480 Z\"},{\"cohorte\":2021,\"ejecucion_obt\":\"4w46aObHGmlZx010yRfoOQ\",\"ejecucion_raw\":\"4w46aObHGmlZx010yRfoOQ\",\"filas\":2000,\"huella_canonica_v1\":\"8c5b59d38731c4873708b0e4026eabb423f2e5109abfe1e64660ce0ae0b758ed\",\"huella_tipificada\":\"86b197bca7854b7db416e3892faf858071fff7bd9565a41d33dee6e53d7925ea\",\"lote\":\"e614c2aa-fa87-553b-940f-9fdd6a5278a4\",\"obt_at_utc\":\"2026-11-26 12:28:35.120 Z\",\"particion\":\"2e0bcfad87a9219c71cf9bd3fbf5f00810e90498e089b40ccf90ce7e6b78ab0f\",\"raw_at_utc\":\"2026-11-26 12:27:22.701 Z\"},{\"cohorte\":2022,\"ejecucion_obt\":\"4w46aObHGmlZx010yRfoOQ\",\"ejecucion_raw\":\"4w46aObHGmlZx010yRfoOQ\",\"filas\":2000,\"huella_canonica_v1\":\"9a20fc347eeecc3f3817a8b9b70f79a087a1066838af9df4f9b7d2a1cbde3cc3\",\"huella_tipificada\":\"39cf3e344f3b209c72571d11762f2f37c0657d07755ea46864d807c055df6840\",\"lote\":\"e614c2aa-fa87-553b-940f-9fdd6a5278a4\",\"obt_at_utc\":\"2026-11-26 12:30:33.410 Z\",\"particion\":\"6661cd544232619412bce4171b3c1dd28afce455951b2421a868e7518dbe6be3\",\"raw_at_utc\":\"2026-11-26 12:29:23.690 Z\"},{\"cohorte\":2023,\"ejecucion_obt\":\"4w46aObHGmlZx010yRfoOQ\",\"ejecucion_raw\":\"4w46aObHGmlZx010yRfoOQ\",\"filas\":2000,\"huella_canonica_v1\":\"a2764b5293fdb32f32108cbef533aff0c7c40e40339b99ff5974eb33e7dd7a08\",\"huella_tipificada\":\"976d42bbbb9753907e21884969d1e2e3cbc2fd3f40ffb0cd20ef86cf8f28014e\",\"lote\":\"e614c2aa-fa87-553b-940f-9fdd6a5278a4\",\"obt_at_utc\":\"2026-11-26 12:32:27.508 Z\",\"particion\":\"bdbda26ee07c647ba8a2674a5fa96f04eec2a3c0d21e4cb6c04f8584e21fd44b\",\"raw_at_utc\":\"2026-11-26 12:31:20.263 Z\"},{\"cohorte\":2024,\"ejecucion_obt\":\"4w46aObHGmlZx010yRfoOQ\",\"ejecucion_raw\":\"4w46aObHGmlZx010yRfoOQ\",\"filas\":2000,\"huella_canonica_v1\":\"5b3ac1eb4d552fa5f335c0a15d647edd8c069592b71299f77cd658e27407c4ba\",\"huella_tipificada\":\"bb6c95a1c85d2a243edded5285b32f7c1b04c4284bf0cbf69a414ef81f5b1df2\",\"lote\":\"e614c2aa-fa87-553b-940f-9fdd6a5278a4\",\"obt_at_utc\":\"2026-11-26 12:34:22.899 Z\",\"particion\":\"b26f2cd17081245b9da77acb62530b39f9e6c15ecab89e246a59871bef3d293d\",\"raw_at_utc\":\"2026-11-26 12:33:13.274 Z\"}]",
+    "finalistas.sha256": "a154d3f9738a150dd98219617a96a51163c6591384e7771ac92f128235e47504"
+  },
+  "calibracion_run": "9dd332ee8af747ec9bff138842da34f0",
+  "umbrales": {
+    "logistica": 0.54,
+    "svc": 0.54
+  },
+  "finalistas": {
+    "logistica": {
+      "run_id": "460a2ac4d2a84f6bae55cce0639177dc",
+      "archivos": {
+        "code/src/analitica.py": "cb40b1df5589629296f83b88443f69d222afc239bbdedf00a598c2943ada279c",
+        "code/src/calibracion35.py": "2261aff7403e5814d3648337d8829a8dbeb30104466d4713e2bfc9e9f32853a5",
+        "code/src/comparacion.py": "ecedd20e27c9a7d7cb111496112262bf9f9fa6bacc4fc22146b3f26b1190e93d",
+        "code/src/contrato_datos.py": "40529ec298cf9eaf953295eb32f659bd153efac5a880018e38f1f408b6e2e09e",
+        "code/src/contratos.py": "d26d54ef28ef37976ec0d089bedf06de5278eb9eee8963f1fd30e8c70d30073b",
+        "code/src/datos.py": "c3e2c517b47dae8d0c4c7086e55ebfc697178652f5772aa730ad4638d5841362",
+        "code/src/pipeline.py": "d4f85561ce28c76fa63ab680f2650c2d929001fcfe33d640bbb76750b1e0a84c",
+        "code/src/preprocesamiento.py": "c68accd7d8611a968c15034e393e1ed59001a3b4ba24f209f0fc7835ecf7f054",
+        "code/src/sinteticos.py": "b4596f57c102b31cf1b5de9f1f1109270a37ef8fa27a961c5207ad8294b72c58",
+        "code/src/tuning34.py": "e9f46af0cbda48135ccd811f565f784ee54a8847a2be61d44325914e72a71d44",
+        "conda.yaml": "b45fc2c1b2adb436af2abe10aaaf87546ecaa68fa5198a4c78122993524dad6d",
+        "input_example.json": "833d076a0d7be0287a3d5000c98f9e93e17f72036a5ea48ed24bf672343ae15c",
+        "MLmodel": "6418328dbcb0cfb1fa278345c7b30668ca1dbbd77f87a2d21b533f73cccef722",
+        "model.skops": "d7ea2059b12b776a5120a82a7e26a0e7393624a990bbe497de34cb2a591bc714",
+        "python_env.yaml": "4041de5b98876171631980aad5d666b11af35d6b4956ecd334503dcd534fe95c",
+        "requirements.txt": "09301bcfaa0d1dc3a7c39b00a63f2f50049f768369b27b517f2c26c00ac05c31",
+        "serving_input_example.json": "96c1a61de606dc78cb167bf736d156ddd2a141c557743201c93df6ee0f29a1fe"
+      },
+      "fit_seconds": 0.07159719988703728
+    },
+    "svc": {
+      "run_id": "ba4e7e2442d94860b6a9555effe589c5",
+      "archivos": {
+        "code/src/analitica.py": "cb40b1df5589629296f83b88443f69d222afc239bbdedf00a598c2943ada279c",
+        "code/src/calibracion35.py": "2261aff7403e5814d3648337d8829a8dbeb30104466d4713e2bfc9e9f32853a5",
+        "code/src/comparacion.py": "ecedd20e27c9a7d7cb111496112262bf9f9fa6bacc4fc22146b3f26b1190e93d",
+        "code/src/contrato_datos.py": "40529ec298cf9eaf953295eb32f659bd153efac5a880018e38f1f408b6e2e09e",
+        "code/src/contratos.py": "d26d54ef28ef37976ec0d089bedf06de5278eb9eee8963f1fd30e8c70d30073b",
+        "code/src/datos.py": "c3e2c517b47dae8d0c4c7086e55ebfc697178652f5772aa730ad4638d5841362",
+        "code/src/pipeline.py": "d4f85561ce28c76fa63ab680f2650c2d929001fcfe33d640bbb76750b1e0a84c",
+        "code/src/preprocesamiento.py": "c68accd7d8611a968c15034e393e1ed59001a3b4ba24f209f0fc7835ecf7f054",
+        "code/src/sinteticos.py": "b4596f57c102b31cf1b5de9f1f1109270a37ef8fa27a961c5207ad8294b72c58",
+        "code/src/tuning34.py": "e9f46af0cbda48135ccd811f565f784ee54a8847a2be61d44325914e72a71d44",
+        "conda.yaml": "b45fc2c1b2adb436af2abe10aaaf87546ecaa68fa5198a4c78122993524dad6d",
+        "input_example.json": "833d076a0d7be0287a3d5000c98f9e93e17f72036a5ea48ed24bf672343ae15c",
+        "MLmodel": "e11ebf4900771e908f8e0dc6578b312348ab0ef524a240fcd38da26fa342d116",
+        "model.skops": "f74d1aa2591d73dc1495b582b289ae001fe4412cdb73eebfb6bb542844b8da1b",
+        "python_env.yaml": "4041de5b98876171631980aad5d666b11af35d6b4956ecd334503dcd534fe95c",
+        "requirements.txt": "09301bcfaa0d1dc3a7c39b00a63f2f50049f768369b27b517f2c26c00ac05c31",
+        "serving_input_example.json": "96c1a61de606dc78cb167bf736d156ddd2a141c557743201c93df6ee0f29a1fe"
+      },
+      "fit_seconds": 4.6751897998619825
+    },
+    "dummy": {
+      "sha256": "dbb70a6b5677b9cfb2128de2f8815f4325d4cd0f4893e9c5ebf89b8e52224376",
+      "fit_seconds": 0.10163649986498058
+    },
+    "regla_academica": {
+      "sha256": "28bc81ad2dcfb3275aafbc72d78e444e39f0e72dec698088572bdef6f4f8a719",
+      "fit_seconds": 0.06583649991080165
+    }
+  },
+  "revelado": false,
+  "operacion_real_habilitada": false
+}

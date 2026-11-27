@@ -1,0 +1,74 @@
+{
+  "utc": "2026-11-27T03:28:54.001836+00:00",
+  "run_id": "677de8395fed4e85a53a7b9bc26a06d1",
+  "filas": 4000,
+  "positivas": 2290,
+  "decision": {
+    "champion": "logistica",
+    "challenger": "svc"
+  },
+  "criterio": "Intervalo pareado incluye cero. Orden de desempate por costo, rango por cohorte, latencia y explicabilidad",
+  "meta_alcanzada": {
+    "logistica": false,
+    "svc": false
+  },
+  "meta_posible_al_cupo_principal": false,
+  "metricas": {
+    "logistica": {
+      "roc_auc": 0.5780870298015781,
+      "average_precision": 0.6308824965819507,
+      "precision": 0.615686274509804,
+      "recall": 0.6855895196506551,
+      "f1": 0.6487603305785123,
+      "balanced_accuracy": 0.5562450522229884,
+      "brier": 0.24030152593115064,
+      "log_loss": 0.6735269257837783
+    },
+    "svc": {
+      "roc_auc": 0.5760507163104267,
+      "average_precision": 0.6328619176651498,
+      "precision": 0.6169858451290591,
+      "recall": 0.6471615720524018,
+      "f1": 0.6317135549872123,
+      "balanced_accuracy": 0.5545749380729845,
+      "brier": 0.24097946680075336,
+      "log_loss": 0.6748886060085261
+    },
+    "dummy": {
+      "roc_auc": 0.5,
+      "average_precision": 0.5725,
+      "precision": 0.5725,
+      "recall": 1.0,
+      "f1": 0.7281399046104928,
+      "balanced_accuracy": 0.5,
+      "brier": 0.24481535789986972,
+      "log_loss": 0.6827433553638654
+    },
+    "regla_academica": {
+      "roc_auc": 0.5285963635435021,
+      "average_precision": 0.5911059117045726,
+      "precision": 0.5910863509749303,
+      "recall": 0.4633187772925764,
+      "f1": 0.5194614443084455,
+      "balanced_accuracy": 0.5170395056053525,
+      "brier": 0.27540339001366626,
+      "log_loss": 0.7555120886447213
+    },
+    "importe": {
+      "roc_auc": 0.5107587017033122,
+      "average_precision": 0.5771505801765788
+    },
+    "sin_recordatorios": {
+      "roc_auc": 0.5,
+      "average_precision": 0.5725,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "balanced_accuracy": 0.5
+    }
+  },
+  "respaldo": "regla_academica",
+  "operacion_real_habilitada": false,
+  "predicciones_sha256": "5fbbcb681914fee694ee18c346f5d580147492016c812f88ee50442165104ca3",
+  "linaje_evaluacion": "89ab52fb-137b-5df3-9c80-d2b6594e7afa"
+}

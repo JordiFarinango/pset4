@@ -1,0 +1,80 @@
+{
+  "servicios": {
+    "pset4-reentreno-reentreno-1": {
+      "id": "c17feeedf664ca50f4d715b7a852db6fc8d4a94c131eab4e913c4aa8ef33af93",
+      "created": "2026-11-27T07:15:32.36623633Z",
+      "volumenes": [],
+      "salud": "healthy"
+    },
+    "pset4-monitoreo-tablero-1": {
+      "id": "5d798aaac982227857b073802c48ef05d74b55467bf0102597401c78f15b0439",
+      "created": "2026-11-27T07:04:17.601625908Z",
+      "volumenes": [],
+      "salud": "healthy"
+    },
+    "pset4-monitoreo-monitoreo-worker-1": {
+      "id": "67dc595307493c64dfadf2060a6210d199711b3c40d926aa0a6645d8e842205e",
+      "created": "2026-11-27T07:01:17.911905159Z",
+      "volumenes": [],
+      "salud": "healthy"
+    },
+    "pset4-simulacion-produccion-lotes-1": {
+      "id": "3e666eea683f28ca06d64217835764a64d84d3ce13626164b2d080eb55b3b78d",
+      "created": "2026-11-27T06:44:23.938603312Z",
+      "volumenes": [],
+      "salud": "healthy"
+    },
+    "pset4-tracking-api-1": {
+      "id": "3ab7690ebe49ba2b97112f33af107d1b3caf19bce8efed46ef9b222bd3abf7e9",
+      "created": "2026-11-27T06:33:35.881085855Z",
+      "volumenes": [],
+      "salud": "healthy"
+    },
+    "pset4-tracking-mlflow-1": {
+      "id": "9728d98b4c4e3614308f0f5ef8ceac2459f0f149c01ccc82afb443df2e54da6c",
+      "created": "2026-11-27T00:51:48.163729265Z",
+      "volumenes": [
+        "pset4-tracking_mlflow_backend",
+        "pset4-tracking_mlflow_artifacts"
+      ],
+      "salud": "healthy"
+    },
+    "pset4-synthetic-bridge-1": {
+      "id": "ba4c16047565ed9c754500e3e9a6b77e79dd726bd49e2acb809c496c3e84e727",
+      "created": "2026-11-26T12:34:47.554219275Z",
+      "volumenes": [
+        "pset4-synthetic_gold_exchange",
+        "pset4-synthetic_spark_exchange"
+      ],
+      "salud": "healthy"
+    },
+    "pset4-synthetic-kestra-1": {
+      "id": "a613656601fadfb7032248779d7724f5c7504c4c750c1ce7e2e5b0efc8477d62",
+      "created": "2026-11-26T03:44:49.001924481Z",
+      "volumenes": [
+        "pset4-synthetic_kestra_data"
+      ],
+      "salud": "healthy"
+    },
+    "pset4-synthetic-spark-1": {
+      "id": "a5ed0940264bd4d3921ac1df9b4be250bed4f5f9fc6637bb0bf539fa14bca4b2",
+      "created": "2026-11-26T03:15:42.362209349Z",
+      "volumenes": [
+        "pset4-synthetic_gold_exchange",
+        "pset4-synthetic_spark_exchange"
+      ],
+      "salud": "healthy"
+    },
+    "pset4-synthetic-postgres-1": {
+      "id": "db8608d12bacd82151480986a75e636da642401fe4b0ab56eb3fb105cb0f17c2",
+      "created": "2026-11-26T02:35:10.648272886Z",
+      "volumenes": [
+        "pset4-synthetic_postgres_data"
+      ],
+      "salud": "healthy"
+    }
+  },
+  "identidad_conservada": true,
+  "ram_libre_bytes": 5743169536,
+  "config_perfil_plataforma": true
+}

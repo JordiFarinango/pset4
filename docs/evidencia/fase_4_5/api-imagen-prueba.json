@@ -1,0 +1,125 @@
+{
+  "modelo": {
+    "nombre": "pset4-predial-urbano-modelo",
+    "alias": "champion",
+    "version": "1",
+    "familia": "logistica",
+    "run_id": "460a2ac4d2a84f6bae55cce0639177dc",
+    "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+    "tipo_score": "probabilidad_logistica_nativa",
+    "umbral": 0.54,
+    "motivo_respaldo": null,
+    "operacion_real_habilitada": false
+  },
+  "entrada_invalida_estado": 422,
+  "prediccion": {
+    "prediccion_id": "b8d12a09-e6be-4668-97d7-c874db3f0116",
+    "probabilidad": 0.637009184847362,
+    "score": 0.637009184847362,
+    "decision": "revisar",
+    "politica": "umbral_individual",
+    "cupo_semanal_aplicado": false,
+    "respaldo": false,
+    "prediccion_utc": "2026-11-27T07:04:53.77447-05:00",
+    "operacion_real_habilitada": false,
+    "latencia_ms": 82.05770399945322,
+    "linaje": {
+      "obt": "PSET4_SINTETICO.OBT.OBT_PREDIAL",
+      "query_id": "01c8ae12-030a-1f57-0013-16ae000bb336",
+      "snapshot_sha256": "c6b64ce3fb2a4306ad4080f8397862a90ea2f7a469aad9e7e9bd203cfc880487",
+      "gold": [
+        "PSET4_SINTETICO.GOLD.FCT_OBLIGACIONES",
+        "PSET4_SINTETICO.GOLD.FCT_MOVIMIENTOS"
+      ],
+      "ejecuciones_elt": [
+        {
+          "cohorte": 2019,
+          "ejecucion_obt": "3CNwWBBbl7qeKB0TrEVklg",
+          "ejecucion_raw": "3CNwWBBbl7qeKB0TrEVklg",
+          "filas": 2000,
+          "huella_canonica_v1": "af3ffcd069df1b3da79d8a3a7d04ceb0df0d6886607027e28fd8a04b0b636ad6",
+          "huella_tipificada": "965802b22588c454924c2c7db26af2e74fd1548882c8e1f605d40b6e24b57493",
+          "lote": "e614c2aa-fa87-553b-940f-9fdd6a5278a4",
+          "obt_at_utc": "2026-11-26 03:48:12.004 Z",
+          "particion": "5313f67fac9e1345e34fbf419b3a33aa66a944673ec460e347720cc9d9bedf3f",
+          "raw_at_utc": "2026-11-26 03:46:59.378 Z"
+        },
+        {
+          "cohorte": 2020,
+          "ejecucion_obt": "1YnebOsIoQCk61Rb53TJXO",
+          "ejecucion_raw": "1YnebOsIoQCk61Rb53TJXO",
+          "filas": 2000,
+          "huella_canonica_v1": "4747c137db8bcb6260c800b3bd4fcdb943b0a7c32492823bf4ee70b5c174de4e",
+          "huella_tipificada": "0bf22b946ce0b3ce20bf00bd87b86391ed8af508d1a6caf6841a1c8497f81874",
+          "lote": "e614c2aa-fa87-553b-940f-9fdd6a5278a4",
+          "obt_at_utc": "2026-11-26 12:24:56.618 Z",
+          "particion": "474b597ee63993304e9cd748200635fea2f92757a59560a5f92fae3d3fc1e83b",
+          "raw_at_utc": "2026-11-26 12:23:42.480 Z"
+        },
+        {
+          "cohorte": 2021,
+          "ejecucion_obt": "4w46aObHGmlZx010yRfoOQ",
+          "ejecucion_raw": "4w46aObHGmlZx010yRfoOQ",
+          "filas": 2000,
+          "huella_canonica_v1": "8c5b59d38731c4873708b0e4026eabb423f2e5109abfe1e64660ce0ae0b758ed",
+          "huella_tipificada": "86b197bca7854b7db416e3892faf858071fff7bd9565a41d33dee6e53d7925ea",
+          "lote": "e614c2aa-fa87-553b-940f-9fdd6a5278a4",
+          "obt_at_utc": "2026-11-26 12:28:35.120 Z",
+          "particion": "2e0bcfad87a9219c71cf9bd3fbf5f00810e90498e089b40ccf90ce7e6b78ab0f",
+          "raw_at_utc": "2026-11-26 12:27:22.701 Z"
+        },
+        {
+          "cohorte": 2022,
+          "ejecucion_obt": "4w46aObHGmlZx010yRfoOQ",
+          "ejecucion_raw": "4w46aObHGmlZx010yRfoOQ",
+          "filas": 2000,
+          "huella_canonica_v1": "9a20fc347eeecc3f3817a8b9b70f79a087a1066838af9df4f9b7d2a1cbde3cc3",
+          "huella_tipificada": "39cf3e344f3b209c72571d11762f2f37c0657d07755ea46864d807c055df6840",
+          "lote": "e614c2aa-fa87-553b-940f-9fdd6a5278a4",
+          "obt_at_utc": "2026-11-26 12:30:33.410 Z",
+          "particion": "6661cd544232619412bce4171b3c1dd28afce455951b2421a868e7518dbe6be3",
+          "raw_at_utc": "2026-11-26 12:29:23.690 Z"
+        },
+        {
+          "cohorte": 2023,
+          "ejecucion_obt": "4w46aObHGmlZx010yRfoOQ",
+          "ejecucion_raw": "4w46aObHGmlZx010yRfoOQ",
+          "filas": 2000,
+          "huella_canonica_v1": "a2764b5293fdb32f32108cbef533aff0c7c40e40339b99ff5974eb33e7dd7a08",
+          "huella_tipificada": "976d42bbbb9753907e21884969d1e2e3cbc2fd3f40ffb0cd20ef86cf8f28014e",
+          "lote": "e614c2aa-fa87-553b-940f-9fdd6a5278a4",
+          "obt_at_utc": "2026-11-26 12:32:27.508 Z",
+          "particion": "bdbda26ee07c647ba8a2674a5fa96f04eec2a3c0d21e4cb6c04f8584e21fd44b",
+          "raw_at_utc": "2026-11-26 12:31:20.263 Z"
+        },
+        {
+          "cohorte": 2024,
+          "ejecucion_obt": "4w46aObHGmlZx010yRfoOQ",
+          "ejecucion_raw": "4w46aObHGmlZx010yRfoOQ",
+          "filas": 2000,
+          "huella_canonica_v1": "5b3ac1eb4d552fa5f335c0a15d647edd8c069592b71299f77cd658e27407c4ba",
+          "huella_tipificada": "bb6c95a1c85d2a243edded5285b32f7c1b04c4284bf0cbf69a414ef81f5b1df2",
+          "lote": "e614c2aa-fa87-553b-940f-9fdd6a5278a4",
+          "obt_at_utc": "2026-11-26 12:34:22.899 Z",
+          "particion": "b26f2cd17081245b9da77acb62530b39f9e6c15ecab89e246a59871bef3d293d",
+          "raw_at_utc": "2026-11-26 12:33:13.274 Z"
+        }
+      ]
+    },
+    "alias": "champion",
+    "version": "1",
+    "familia": "logistica",
+    "run_id": "460a2ac4d2a84f6bae55cce0639177dc",
+    "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+    "tipo_score": "probabilidad_logistica_nativa",
+    "umbral": 0.54,
+    "motivo_respaldo": null
+  },
+  "prediccion_estado": 200,
+  "salud": {
+    "estado": "ok",
+    "modelo_cargado": true,
+    "persistencia": "deshabilitada",
+    "operacion_real_habilitada": false
+  }
+}

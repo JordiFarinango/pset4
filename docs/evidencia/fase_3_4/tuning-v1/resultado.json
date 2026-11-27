@@ -1,0 +1,26 @@
+{
+  "identidad": "31ded2dfc119d91cba0d6a9ff0c44a890e413668cd7c3e4e7d9a8e76a13a67b4",
+  "plan": "tuning-v1",
+  "configuraciones_completas": 90,
+  "ajustes_reales": 270,
+  "folds": [
+    2021,
+    2022,
+    2023
+  ],
+  "predicciones_oof_verificadas": 495900,
+  "mejores": [
+    {
+      "familia": "logistica",
+      "configuracion": "logistica-27"
+    },
+    {
+      "familia": "svc",
+      "configuracion": "svc-16"
+    },
+    {
+      "familia": "hist_boosting",
+      "configuracion": "hist_boosting-01"
+    }
+  ]
+}

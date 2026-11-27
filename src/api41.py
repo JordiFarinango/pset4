@@ -6,44 +6,25 @@ from ipaddress import IPv4Address
 import json
 import logging
 from pathlib import Path
+import re
 import os
 from socket import gethostbyname
 from tempfile import TemporaryDirectory
 from threading import Lock
 from time import perf_counter
-from typing import Annotated, Literal
+from typing import Annotated
 from uuid import UUID
 
 from fastapi import FastAPI, Header, HTTPException
 import mlflow
 from mlflow.exceptions import MlflowException
 import pandas as pd
-from pydantic import BaseModel, ConfigDict, Field, field_validator
 from skops import io as skops
 
+from api.esquemas import Emision
 from infra.tracking_experimental import REGISTRY, URI
 from src.calibracion35 import TemporalSVC
 from src.pipeline import FEATURES
-
-
-class Emision(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
-
-    LOG_IMPORTE_EMISION: Annotated[float, Field(ge=0)]
-    LOG_AREA_M2: Annotated[float, Field(ge=0)] | None
-    PLAZO_DIAS_SIMULADO: Literal[30, 45, 60]
-    MES_EMISION_SIN: Annotated[float, Field(ge=-1, le=1)]
-    MES_EMISION_COS: Annotated[float, Field(ge=-1, le=1)]
-    ZONA_SIMULADA: Literal["Z1", "Z2", "Z3"]
-    USO_PREDIO: Literal["RESIDENCIAL", "COMERCIAL", "MIXTO"]
-    CANAL_NOTIFICACION: Literal["DIGITAL", "PAPEL", "PRESENCIAL"] | None
-
-    @field_validator("PLAZO_DIAS_SIMULADO", mode="before")
-    @classmethod
-    def entero_para_plazo(cls, value):
-        if type(value) is not int:
-            raise ValueError("El plazo debe ser entero")
-        return value
 
 
 class Conflicto(Exception):
@@ -82,6 +63,26 @@ class Modelos:
             "tipo_score": "score_regla_academica", "umbral": .5, "motivo_respaldo": motivo,
         }
 
+    def autorizado(self, version):
+        tags = version.tags
+        family = tags.get("familia")
+        allowed = self.config["modelos"].get(family)
+        if allowed and (version.run_id, version.version, tags.get("git.sha")) == (
+                allowed["run_id"], allowed["version"], self.config["git_sha"]):
+            return allowed
+        if (family == "logistica" and tags.get("fase") == "reentrenamiento"
+                and tags.get("promocion.estado") == "aprobada"
+                and tags.get("promocion.elegible") == "true"
+                and re.fullmatch(r"[a-f0-9]{64}", tags.get("sha256", ""))
+                and re.fullmatch(r"[a-f0-9]{40}", tags.get("git.sha", ""))
+                and re.fullmatch(r"[a-f0-9]{64}", tags.get("train.sha256", ""))
+                and re.fullmatch(r"[a-z0-9-]{8,45}", tags.get("ciclo", ""))):
+            return {"sha256": tags["sha256"], "tipo_score": "probabilidad_logistica_nativa", "umbral": .54,
+                    "linaje_version": {"tabla": "PSET4_SINTETICO.REENTRENO_ACADEMICO.LOTES",
+                                       "ciclo": tags["ciclo"], "train_sha256": tags["train.sha256"],
+                                       "pipeline_base": self.config["linaje"]}}
+        return None
+
     def resolver(self):
         if os.getenv("PSET4_MODO_RESPALDO") == "1" or self.control.is_file():
             return self.respaldo("manual")
@@ -98,9 +99,8 @@ class Modelos:
                         self.tracker = mlflow.MlflowClient(tracking_uri=uri, registry_uri=uri)
                 version = self.tracker.get_model_version_by_alias(REGISTRY, "champion")
                 family = version.tags.get("familia")
-                allowed = self.config["modelos"].get(family)
-                if (not allowed or allowed["run_id"] != version.run_id or version.version != allowed["version"]
-                        or version.status != "READY" or version.tags.get("git.sha") != self.config["git_sha"]):
+                allowed = self.autorizado(version)
+                if not allowed or version.status != "READY":
                     return self.respaldo("version_fuera_del_contrato")
                 identity = (version.version, version.run_id)
                 if self.cache is None or self.cache[0] != identity:
@@ -126,6 +126,7 @@ class Modelos:
                     "alias": "champion", "version": version.version, "familia": family, "run_id": version.run_id,
                     "git_sha": version.tags["git.sha"], "tipo_score": allowed["tipo_score"],
                     "umbral": allowed["umbral"], "motivo_respaldo": None,
+                    **({"linaje_version": allowed["linaje_version"]} if "linaje_version" in allowed else {}),
                 }
         except (MlflowException, OSError, ImportError, ValueError) as exc:
             logging.getLogger("uvicorn.error").warning("MLflow fallback tipo=%s", type(exc).__name__)
@@ -152,13 +153,14 @@ def create_app(modelos=None, persistencia=None):
 
     @app.get("/salud")
     def salud():
-        return {"estado": "ok", "persistencia": "snowflake" if app.state.persistencia else "deshabilitada",
+        _, info = app.state.modelos.resolver()
+        return {"estado": "ok", "modelo_cargado": info["alias"] == "champion", "persistencia": "snowflake" if app.state.persistencia else "deshabilitada",
                 "operacion_real_habilitada": False}
 
     @app.get("/modelo")
     def modelo():
         _, info = app.state.modelos.resolver()
-        return {**info, "operacion_real_habilitada": False}
+        return {"nombre": REGISTRY, **info, "operacion_real_habilitada": False}
 
     @app.post("/predecir")
     def predecir(emision: Emision, idempotency_key: Annotated[UUID, Header()]):
@@ -186,7 +188,7 @@ def create_app(modelos=None, persistencia=None):
                 "decision": "revisar" if value >= model["umbral"] else "sin_recomendacion",
                 "politica": "umbral_individual", "cupo_semanal_aplicado": False, "respaldo": respaldo,
                 "prediccion_utc": datetime.now(timezone.utc).isoformat(), "operacion_real_habilitada": False,
-                "latencia_ms": (perf_counter() - start) * 1000, "linaje": service.config["linaje"], **model,
+                "latencia_ms": (perf_counter() - start) * 1000, "linaje": model.get("linaje_version", service.config["linaje"]), **model,
             }
             return store.put(pred_id, fingerprint, entrada, result) if store else result
         except Conflicto as exc:

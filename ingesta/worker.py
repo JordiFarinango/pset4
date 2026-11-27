@@ -97,9 +97,10 @@ def dbt_build(destination, execution, evidence):
         return {result["unique_id"]: result["status"] for result in results}
 
 
-def export_gold(cursor, year):
+def export_gold(cursor, year, *, database=sf.DB):
+    require(database in {sf.DB, 'PSET4_VALIDACION_AISLADA'}, 'GOLD_DESTINO_NO_AUTORIZADO')
     fields = ", ".join(f"{'c' if n in CONTEXT else 'o'}.{n}" for n in schema("obligaciones").names)
-    prefix = f"{sf.DB}.GOLD"
+    prefix = f"{database}.GOLD"
     obligations = sf.select_table(cursor, "obligaciones", f"""
         SELECT {fields}
         FROM {prefix}.FCT_OBLIGACIONES o

@@ -1,0 +1,228 @@
+{
+  "estado": "COMPLETO",
+  "modo": "panel",
+  "run_id": "6c30166e85f445ea84affd77eaab6a18",
+  "git_sha": "45101b103279e903589a0662de7a40402e62f9c5",
+  "validos": 120,
+  "solicitados": 120,
+  "latencia_ensayo_p50_s": 1.391954299993813,
+  "latencia_ensayo_p95_s": 4.929156639962456,
+  "metricas": [
+    {
+      "candidato": "dummy",
+      "fold": 2021,
+      "n": 40,
+      "positivas": 19,
+      "scores_distintos": 1,
+      "roc_auc": 0.5,
+      "average_precision": 0.475
+    },
+    {
+      "candidato": "dummy",
+      "fold": 2022,
+      "n": 40,
+      "positivas": 21,
+      "scores_distintos": 1,
+      "roc_auc": 0.5,
+      "average_precision": 0.525
+    },
+    {
+      "candidato": "dummy",
+      "fold": 2023,
+      "n": 40,
+      "positivas": 22,
+      "scores_distintos": 1,
+      "roc_auc": 0.5,
+      "average_precision": 0.55
+    },
+    {
+      "candidato": "hist_boosting",
+      "fold": 2021,
+      "n": 40,
+      "positivas": 19,
+      "scores_distintos": 40,
+      "roc_auc": 0.6365914786967419,
+      "average_precision": 0.6516781263226559
+    },
+    {
+      "candidato": "hist_boosting",
+      "fold": 2022,
+      "n": 40,
+      "positivas": 21,
+      "scores_distintos": 40,
+      "roc_auc": 0.6691729323308271,
+      "average_precision": 0.7333183652110925
+    },
+    {
+      "candidato": "hist_boosting",
+      "fold": 2023,
+      "n": 40,
+      "positivas": 22,
+      "scores_distintos": 40,
+      "roc_auc": 0.6439393939393939,
+      "average_precision": 0.7315380546905146
+    },
+    {
+      "candidato": "logistica",
+      "fold": 2021,
+      "n": 40,
+      "positivas": 19,
+      "scores_distintos": 40,
+      "roc_auc": 0.5413533834586466,
+      "average_precision": 0.5175317640420615
+    },
+    {
+      "candidato": "logistica",
+      "fold": 2022,
+      "n": 40,
+      "positivas": 21,
+      "scores_distintos": 40,
+      "roc_auc": 0.6040100250626567,
+      "average_precision": 0.698612938469926
+    },
+    {
+      "candidato": "logistica",
+      "fold": 2023,
+      "n": 40,
+      "positivas": 22,
+      "scores_distintos": 40,
+      "roc_auc": 0.6363636363636364,
+      "average_precision": 0.7278931796360529
+    },
+    {
+      "candidato": "mlp",
+      "fold": 2021,
+      "n": 40,
+      "positivas": 19,
+      "scores_distintos": 40,
+      "roc_auc": 0.48120300751879697,
+      "average_precision": 0.5540528400398399
+    },
+    {
+      "candidato": "mlp",
+      "fold": 2022,
+      "n": 40,
+      "positivas": 21,
+      "scores_distintos": 40,
+      "roc_auc": 0.5338345864661654,
+      "average_precision": 0.6927289765067619
+    },
+    {
+      "candidato": "mlp",
+      "fold": 2023,
+      "n": 40,
+      "positivas": 22,
+      "scores_distintos": 40,
+      "roc_auc": 0.5,
+      "average_precision": 0.6085577152998973
+    },
+    {
+      "candidato": "random_forest",
+      "fold": 2021,
+      "n": 40,
+      "positivas": 19,
+      "scores_distintos": 25,
+      "roc_auc": 0.6015037593984963,
+      "average_precision": 0.6533578076341234
+    },
+    {
+      "candidato": "random_forest",
+      "fold": 2022,
+      "n": 40,
+      "positivas": 21,
+      "scores_distintos": 29,
+      "roc_auc": 0.5037593984962405,
+      "average_precision": 0.5250923034724211
+    },
+    {
+      "candidato": "random_forest",
+      "fold": 2023,
+      "n": 40,
+      "positivas": 22,
+      "scores_distintos": 29,
+      "roc_auc": 0.5732323232323232,
+      "average_precision": 0.641911513045608
+    },
+    {
+      "candidato": "regla_academica",
+      "fold": 2021,
+      "n": 40,
+      "positivas": 19,
+      "scores_distintos": 40,
+      "roc_auc": 0.4862155388471178,
+      "average_precision": 0.5339819110599143
+    },
+    {
+      "candidato": "regla_academica",
+      "fold": 2022,
+      "n": 40,
+      "positivas": 21,
+      "scores_distintos": 40,
+      "roc_auc": 0.5538847117794485,
+      "average_precision": 0.6051112105145833
+    },
+    {
+      "candidato": "regla_academica",
+      "fold": 2023,
+      "n": 40,
+      "positivas": 22,
+      "scores_distintos": 40,
+      "roc_auc": 0.5631313131313131,
+      "average_precision": 0.6934457940004707
+    },
+    {
+      "candidato": "smollm2_360m",
+      "fold": 2021,
+      "n": 40,
+      "positivas": 19,
+      "scores_distintos": 4,
+      "roc_auc": 0.4398496240601504,
+      "average_precision": 0.5055263157894736
+    },
+    {
+      "candidato": "smollm2_360m",
+      "fold": 2022,
+      "n": 40,
+      "positivas": 21,
+      "scores_distintos": 3,
+      "roc_auc": 0.37218045112781956,
+      "average_precision": 0.471031746031746
+    },
+    {
+      "candidato": "smollm2_360m",
+      "fold": 2023,
+      "n": 40,
+      "positivas": 22,
+      "scores_distintos": 5,
+      "roc_auc": 0.37752525252525254,
+      "average_precision": 0.5364111035163667
+    },
+    {
+      "candidato": "svc",
+      "fold": 2021,
+      "n": 40,
+      "positivas": 19,
+      "scores_distintos": 40,
+      "roc_auc": 0.5288220551378446,
+      "average_precision": 0.5844812981783318
+    },
+    {
+      "candidato": "svc",
+      "fold": 2022,
+      "n": 40,
+      "positivas": 21,
+      "scores_distintos": 40,
+      "roc_auc": 0.5614035087719298,
+      "average_precision": 0.5890768505778647
+    },
+    {
+      "candidato": "svc",
+      "fold": 2023,
+      "n": 40,
+      "positivas": 22,
+      "scores_distintos": 40,
+      "roc_auc": 0.6035353535353536,
+      "average_precision": 0.7141421470877394
+    }
+  ]
+}

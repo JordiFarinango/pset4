@@ -1,0 +1,79 @@
+{
+  "registro": "pset4-predial-urbano-modelo",
+  "aliases": {
+    "champion": {
+      "familia": "logistica",
+      "version": "1",
+      "run_id": "460a2ac4d2a84f6bae55cce0639177dc",
+      "uri": "models:/pset4-predial-urbano-modelo@champion",
+      "firma": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"LOG_IMPORTE_EMISION\", \"required\": true}, {\"type\": \"double\", \"name\": \"LOG_AREA_M2\", \"required\": true}, {\"type\": \"long\", \"name\": \"PLAZO_DIAS_SIMULADO\", \"required\": true}, {\"type\": \"double\", \"name\": \"MES_EMISION_SIN\", \"required\": true}, {\"type\": \"double\", \"name\": \"MES_EMISION_COS\", \"required\": true}, {\"type\": \"string\", \"name\": \"ZONA_SIMULADA\", \"required\": true}, {\"type\": \"string\", \"name\": \"USO_PREDIO\", \"required\": true}, {\"type\": \"string\", \"name\": \"CANAL_NOTIFICACION\", \"required\": true}]",
+        "outputs": "[{\"type\": \"tensor\", \"tensor-spec\": {\"dtype\": \"float64\", \"shape\": [-1, 2]}}]",
+        "params": null
+      },
+      "ejemplo": {
+        "artifact_path": "input_example.json",
+        "pandas_orient": "split",
+        "serving_input_path": "serving_input_example.json",
+        "type": "dataframe"
+      },
+      "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+      "fuente": "PSET4_SINTETICO.OBT.OBT_PREDIAL",
+      "score_delta_max": 0.0,
+      "filas": 4000,
+      "metricas_reproducidas": {
+        "roc_auc": 0.5780870298015781,
+        "average_precision": 0.6308824965819507,
+        "precision": 0.615686274509804,
+        "recall": 0.6855895196506551,
+        "f1": 0.6487603305785123,
+        "balanced_accuracy": 0.5562450522229884,
+        "brier": 0.24030152593115064,
+        "log_loss": 0.6735269257837783
+      },
+      "run_artifacts": [
+        "ajuste-logistica.json",
+        "modelo"
+      ]
+    },
+    "challenger": {
+      "familia": "svc",
+      "version": "2",
+      "run_id": "ba4e7e2442d94860b6a9555effe589c5",
+      "uri": "models:/pset4-predial-urbano-modelo@challenger",
+      "firma": {
+        "inputs": "[{\"type\": \"double\", \"name\": \"LOG_IMPORTE_EMISION\", \"required\": true}, {\"type\": \"double\", \"name\": \"LOG_AREA_M2\", \"required\": true}, {\"type\": \"long\", \"name\": \"PLAZO_DIAS_SIMULADO\", \"required\": true}, {\"type\": \"double\", \"name\": \"MES_EMISION_SIN\", \"required\": true}, {\"type\": \"double\", \"name\": \"MES_EMISION_COS\", \"required\": true}, {\"type\": \"string\", \"name\": \"ZONA_SIMULADA\", \"required\": true}, {\"type\": \"string\", \"name\": \"USO_PREDIO\", \"required\": true}, {\"type\": \"string\", \"name\": \"CANAL_NOTIFICACION\", \"required\": true}]",
+        "outputs": "[{\"type\": \"tensor\", \"tensor-spec\": {\"dtype\": \"float64\", \"shape\": [-1, 2]}}]",
+        "params": null
+      },
+      "ejemplo": {
+        "artifact_path": "input_example.json",
+        "pandas_orient": "split",
+        "serving_input_path": "serving_input_example.json",
+        "type": "dataframe"
+      },
+      "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+      "fuente": "PSET4_SINTETICO.OBT.OBT_PREDIAL",
+      "score_delta_max": 0.0,
+      "filas": 4000,
+      "metricas_reproducidas": {
+        "roc_auc": 0.5760507163104267,
+        "average_precision": 0.6328619176651498,
+        "precision": 0.6169858451290591,
+        "recall": 0.6471615720524018,
+        "f1": 0.6317135549872123,
+        "balanced_accuracy": 0.5545749380729845,
+        "brier": 0.24097946680075336,
+        "log_loss": 0.6748886060085261
+      },
+      "run_artifacts": [
+        "ajuste-svc.json",
+        "modelo"
+      ]
+    }
+  },
+  "operacion_real_habilitada": false,
+  "ajustes_repetidos": 0,
+  "respaldo": "regla_academica",
+  "evaluacion_run_id": "677de8395fed4e85a53a7b9bc26a06d1"
+}

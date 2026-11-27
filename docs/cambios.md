@@ -106,3 +106,23 @@ La Fase 3.3 conserva las 33 corridas anteriores, registra los SHA efectivos y de
 - MLflow conserva v1 como champion y v3 como challenger. El flujo queda en `PAUSED` para decisión humana. Se actualizaron el tablero y los CSV con trazabilidad y preservación del inventario previo. [Reentrenamientos](reentrenamientos.csv) · [Pausa](evidencia/fase_4_4/kestra-calendario.json).
 
 - El rechazo humano se recuperó en Kestra ejecutando únicamente el registro pendiente. Snowflake y MLflow confirman el rechazo original, con identidad ausente en la salida de la pausa. FastAPI conserva champion v1 y v3 sigue como challenger. [Cierre](evidencia/fase_4_4/cierre-rechazo.json).
+
+## Fase 4.5 · Verificación de observaciones y entrega
+
+| Antecedente | Cierre comprobado | Límite conservado |
+|---|---|---|
+| PSet #1 corregido | Horizonte de 90 días, día 91, batch diario, revisión humana semanal, costos académicos y comparación con regla y monto. Umbral individual 0,54 y cupo semanal 10 % se evaluaron por separado. [Memo corregido](historial/PSet1_memo_Farinango_Andrango.pdf) · [Pitch](historial/PSet1_pitch_Farinango_Andrango.pdf). | La reducción de costo fue 2,71 % en producción simulada. La meta del 10 % sigue abierta. La anulación legal y la operación municipal requieren otra fuente y validación. |
+| PSet #2 · Kestra, calidad, dbt, estrella, Spark, infraestructura y documento | La carga programada, el backfill y el retry se verificaron en la Fase 2.4. La reconciliación de seis cohortes, las pruebas corregidas de dbt y Spark se reprodujeron en un proyecto aislado. El Compose canónico preservó los diez servicios productivos del ejercicio. [Memo](historial/PSet2_memo_Farinango_Andrango.pdf) · [Cierre de integración](fase_4_5.md). | El ensayo aislado publicó solo vistas de dbt en la base nueva y conservó los objetos originales. El arranque completo con volúmenes vacíos en otro host queda por demostrar. |
+| PSet #3 · Seis observaciones | La EDA y el ajuste usaron la OBT leída desde Snowflake. TabPFN cubrió tres folds y el LLM produjo 120 scores en el panel común. La búsqueda acotada y la aleatoria están justificadas. MLflow verificó SHA y linaje, y el 10 % de cupo permitió comparar políticas sin marcar todas las obligaciones. El memo final y los notebooks quedaron listos. [Memo](historial/PSet3_memo_Farinango_Andrango.pdf) · [Selección](fase_3_5.md) · [Trazabilidad](evidencia/fase_4_5/trazabilidad.json). | TabPFN conserva una sola configuración y queda pendiente el tuning literal. Las seis observaciones se registraron según el resumen confirmado, con nota 8,3/10. Los beneficios se refieren a la simulación. |
+
+La Fase 4.5 validó la estructura exigida, cinco exportaciones, siete notebooks y pruebas automáticas. El reajuste por calendario queda registrado como rechazo y champion v1. El rollback técnico de la Fase 4.1 se conserva como prueba separada. [Matriz final](matriz_cumplimiento.md) · [Procedimiento de demostración](demo_7_minutos.md).
+
+Los parches de dependencias se verificaron mediante pruebas, relectura autenticada y un dbt build contra la base aislada. Por decisión del usuario, la construcción y validación de las dos imágenes finales queda como pendiente de publicación. [Auditoría](fase_4_5.md#cierre-académico-y-publicación).
+
+## Fase 4.6 · Preparación de la publicación
+
+Bridge se reconstruyó desde `infra/Dockerfile.bridge`. La imagen pasó la sonda HTTP, validó 2.000 obligaciones y 3.229 movimientos de 2019 y releyó el ledger académico con el rol de servicio. El host tenía 5,42 GiB libres al iniciar el build de Bridge y unos 1.006 GiB disponibles en disco. Se detuvo el build final de la API por indicación del usuario. El arranque limpio completo quedó pendiente tras medir Kestra por encima del 90 % en varias muestras. Los diez servicios existentes permanecieron saludables y conservaron sus volúmenes.
+
+El gráfico del memo y la presentación contiene el ajuste por calendario y el rechazo registrado en 2029-t2, con costo de 1,885 para v1 y 1,905 para v3. Los aliases permanecen en champion v1 y challenger v3.
+
+CI ejecuta pytest y construye Bridge y API en secuencia. CD toma el SHA de CI exitoso en un push a `main` de este repositorio. Compose resolvió esa referencia GHCR de prueba para la API y tres workers. La primera publicación, la ejecución remota de CI/CD y el pull de la etiqueta final quedan pendientes de autorización. [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run) · [Uso de GHCR desde Compose](../README.md#arranque).

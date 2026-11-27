@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-27T03:28:25.978453+00:00",
+  "predicciones_sha256": "5fbbcb681914fee694ee18c346f5d580147492016c812f88ee50442165104ca3",
+  "reserva_sha256": "d3474837fc1574147a1ac2ce99f44339059efbe44836c2881e780ce054710ef5",
+  "modelo_sha256": "60a5a104a5d871acd4ac6e745758814107bf5546e09f1ec9fb2130809d7cfc11",
+  "filas": 4000,
+  "inferencia_seg": {
+    "logistica": 0.03498090011999011,
+    "svc": 3.1519299000501633
+  },
+  "umbrales": {
+    "logistica": 0.54,
+    "svc": 0.54
+  }
+}

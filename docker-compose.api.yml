@@ -3,7 +3,7 @@ services:
     image: ${PSET4_API_IMAGE:-pset4-api:local}
     build:
       context: .
-      dockerfile: infra/Dockerfile.api
+      dockerfile: api/Dockerfile
     init: true
     read_only: true
     cap_drop: ["ALL"]

@@ -46,7 +46,9 @@ def calculate(execution,audit):
             alerts,streak=assess(item,policy,streak)
             monitor.append(item)
             events.extend(alerts)
-        return persist(cur,policy["id"],execution,monitor,events)
+        result=persist(cur,policy["id"],execution,monitor,events)
+        return {**result,"reentrenamiento_elegible":any(m["diagnostico"]["reentrenamiento_elegible"] for m in monitor),
+                "buzon":[{"lote":a["lote"],"codigo":a["codigo"],"severidad":a["severidad"]} for a in events]}
 
 
 @app.get("/salud")

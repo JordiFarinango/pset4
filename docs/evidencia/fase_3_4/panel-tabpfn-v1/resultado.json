@@ -1,0 +1,15 @@
+{
+  "id": "panel-tabpfn-v1",
+  "llm_run_id": "6c30166e85f445ea84affd77eaab6a18",
+  "tabpfn_run_id": "adcaad58f6604cfbb9c8e385dbee5c17",
+  "panel_sha256": "b1074b741a713683a474bc7086ff1d388388cfea536621e2780e340b7bb089e5",
+  "oof_tabpfn_sha256": "a972f8f35f5ab70b2f7b713bda4a2399f28734b801d57bcce421d27c1c1507c0",
+  "claves": 120,
+  "scores": 1080,
+  "folds": [
+    2021,
+    2022,
+    2023
+  ],
+  "ajustes_nuevos": 0
+}

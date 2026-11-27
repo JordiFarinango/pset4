@@ -1,0 +1,52 @@
+{
+  "estado": "preliminar",
+  "criterio": "CV completa, diferencias pareadas, costo semanal al 10 %, latencia y despliegue",
+  "finalistas": [
+    {
+      "familia": "logistica",
+      "configuracion": "default 3.2",
+      "run_id": "c88f49d866be4bf2b1951c1522d899ad",
+      "fold_run_ids": [
+        "df8fbc9194634fbc9e6dd99b3eff13e2",
+        "38ce2f57145941f495be72da607c66f8",
+        "62c681e069ce49baa61d40b723ee51c1"
+      ],
+      "git_sha": "38dfa2b134732ae84f2cee5096055e5b5a7ae067",
+      "probabilidad_nativa": true
+    },
+    {
+      "familia": "svc",
+      "configuracion": "svc-16",
+      "run_id": "365e0bb6bbf4418397267dfee80c24d2",
+      "fold_run_ids": [
+        "4adb7cff0f214611a35e879db168df96",
+        "ec19f159f55a408f8e07dfa345c544a1",
+        "e328b3c4f6df40b5aba14dbf6417d3fc"
+      ],
+      "parametros": {
+        "C": 13.90125343626988,
+        "gamma": 0.002599494583445617,
+        "class_weight": "balanced"
+      },
+      "git_sha": "5080affb5c727b6017d9f8a6b94402e1191cccc0",
+      "probabilidad_nativa": false,
+      "calibracion": "diseno temporal, pendiente"
+    }
+  ],
+  "diferencias_pareadas_auc": {
+    "logistica_menos_svc": {
+      "media": 0.0034786885544899246,
+      "de": 0.005509037654502424
+    },
+    "tabpfn_menos_svc": {
+      "media": 0.00029163572060619813,
+      "de": 0.0062839008405260605
+    }
+  },
+  "evidencia_sha256": {
+    "ranking_completo": "88a029f418442364e62e6eab679675bd52a8bd057089231624872b55b5cfa986",
+    "utilidad": "e319fb6510f8643779d698898c45a8550dc565f5a614c6e47efbd264459b3545"
+  },
+  "evaluacion_independiente_realizada": false,
+  "aliases_asignados": false
+}

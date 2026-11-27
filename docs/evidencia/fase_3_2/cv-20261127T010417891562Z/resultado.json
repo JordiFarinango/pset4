@@ -1,0 +1,148 @@
+{
+  "runs_experimento": 33,
+  "corridas_lote": [
+    {
+      "run_id": "cf2b5b7b08ca438083576a974a522271",
+      "nombre": "svc-2023",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "d22bf8bbdcae48669bb81e36bdc2e31f",
+      "nombre": "svc-2022",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "9b1f484137f0446ab17dc908557d20ba",
+      "nombre": "svc-2021",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "7e1655b88f724fc280c3844c2da7a779",
+      "nombre": "svc",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "78c1b6debf634c81bd328294eff2ca47",
+      "nombre": "mlp-2023",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "ac88f9c5715f4a539c6305e73343038d",
+      "nombre": "mlp-2022",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "5c576598a17248d2b8a8b51997b304bc",
+      "nombre": "mlp-2021",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "bbc87b400c8d45b986a80acba8653603",
+      "nombre": "mlp",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "592962c547e145219a3bfcd32404c1a7",
+      "nombre": "hist_boosting-2023",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "8cf5327b2154414aa304c816a003df83",
+      "nombre": "hist_boosting-2022",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "77015ac1ea14495d9dd49f76942e2deb",
+      "nombre": "hist_boosting-2021",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "c7b1e79b9ed04be8a66fde250e8d923d",
+      "nombre": "hist_boosting",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "d15e0f651085478a900e14df84ff0ef1",
+      "nombre": "random_forest-2023",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "26e381266d9b492cb7127a6a5a34df84",
+      "nombre": "random_forest-2022",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "20a3b279161d4806b8a539971ea14b52",
+      "nombre": "random_forest-2021",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "e9e26c562e6d498d8f8276a7a402e89d",
+      "nombre": "random_forest",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "62c681e069ce49baa61d40b723ee51c1",
+      "nombre": "logistica-2023",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "38ce2f57145941f495be72da607c66f8",
+      "nombre": "logistica-2022",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "df8fbc9194634fbc9e6dd99b3eff13e2",
+      "nombre": "logistica-2021",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "c88f49d866be4bf2b1951c1522d899ad",
+      "nombre": "logistica",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "6ac7149787b44c74a64b9a6d3d1d2930",
+      "nombre": "regla_academica-2023",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "baad61abe3624b31ac14f3b6e42a3f0f",
+      "nombre": "regla_academica-2022",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "f9ac66c94e14430dbeda1981e05119a9",
+      "nombre": "regla_academica-2021",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "da04dcae2c3244c0b797a2a8784f3724",
+      "nombre": "regla_academica",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "aca34196aa4d4ae989550532f768fb8f",
+      "nombre": "dummy-2023",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "123cbed6db584bfeb5796d8d927b861e",
+      "nombre": "dummy-2022",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "fb1a71a6833b4fbd990fa1e300b89053",
+      "nombre": "dummy-2021",
+      "estado": "FINISHED"
+    },
+    {
+      "run_id": "7dae2310862c4399b6f72ca1d0ad959d",
+      "nombre": "dummy",
+      "estado": "FINISHED"
+    }
+  ],
+  "folds_terminados": 21,
+  "git_sha": "38dfa2b134732ae84f2cee5096055e5b5a7ae067",
+  "bloqueo": null
+}

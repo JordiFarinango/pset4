@@ -1,0 +1,42 @@
+[
+  {
+    "origen": "PSet1_memo_Farinango_Andrango_corregido.pdf",
+    "anexo": "PSet1_memo_Farinango_Andrango.pdf",
+    "paginas": 5,
+    "bytes": 90287,
+    "sha256": "5cbf1b02a4a08508749a933072d56a19db2f0f1a6f0b389e0a147476714fbe7a",
+    "patron_credencial_en_texto": false,
+    "adjuntos_procedencia_retirados": 1,
+    "sha256_copia": "611cdb7c22fe4ff9d2808a7b5f90e9d7777e8fa5c0d3d6d6a12b5ee62b5112b9"
+  },
+  {
+    "origen": "Pitch de Negocio - Diapositivas.pdf",
+    "anexo": "PSet1_pitch_Farinango_Andrango.pdf",
+    "paginas": 12,
+    "bytes": 665271,
+    "sha256": "90c5c1e853ed9fd302558bbf7bf2f1d55217dcaee947e87ca437e761b79d3ab7",
+    "patron_credencial_en_texto": false,
+    "adjuntos_procedencia_retirados": 1,
+    "sha256_copia": "d31d4148140de63b1ae8c14f2784e1181c36bfa23e62ea0f93f030ccea395cab"
+  },
+  {
+    "origen": "PSet2_memo_Farinango_Andrango.pdf",
+    "anexo": "PSet2_memo_Farinango_Andrango.pdf",
+    "paginas": 5,
+    "bytes": 173923,
+    "sha256": "e513107ad4082c5b548bd57aa1a811202067e773de2364697d6d41d471ab274e",
+    "patron_credencial_en_texto": false,
+    "adjuntos_procedencia_retirados": 0,
+    "sha256_copia": "e513107ad4082c5b548bd57aa1a811202067e773de2364697d6d41d471ab274e"
+  },
+  {
+    "origen": "PSet3_memo_Farinango_Andrango.pdf",
+    "anexo": "PSet3_memo_Farinango_Andrango.pdf",
+    "paginas": 6,
+    "bytes": 595673,
+    "sha256": "2073a3079ece4b2f9f5e5a9bb45eb10c015c6dc58a23d06d1668a1fbafc92f6c",
+    "patron_credencial_en_texto": false,
+    "adjuntos_procedencia_retirados": 1,
+    "sha256_copia": "8a1f86e1628db5ad67578c2eff4968a88514dd9a9573fbc9cbe1d31911d895ec"
+  }
+]

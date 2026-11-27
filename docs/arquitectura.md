@@ -1,5 +1,10 @@
 # Orquestación y persistencia
 
+![Arquitectura de extremo a extremo](arquitectura.png)
+
+![Modelo dimensional y grano](modelo_dimensional.png)
+
+
 ```mermaid
 flowchart LR
     F[Obligaciones y movimientos v1] --> B[Ejecutor Linux bridge]

@@ -1,0 +1,60 @@
+{
+  "utc": "2026-11-27T03:28:00.149328+00:00",
+  "origen": "Monte Carlo sintético independiente, sin Snowflake",
+  "filas": 4000,
+  "plan_sha256": "6ff6451b3b23d76ee4fc66f77bd73db3b68f06db6170e79b8446e2e47a85b9c3",
+  "configuracion_generador": {
+    "version": "mc-eventos-v1",
+    "seed": 871450329,
+    "years": [
+      2025,
+      2026
+    ],
+    "per_year": 2000,
+    "observation_end": "2027-12-31",
+    "horizon_days": 90,
+    "trajectory_days": 365,
+    "assumptions": {
+      "area_log_mean": 5.0,
+      "area_log_sd": 0.8,
+      "value_per_m2": [
+        95,
+        150,
+        230
+      ],
+      "value_log_sd": 0.45,
+      "academic_rate": 0.0012,
+      "fixed_charge": 12.0,
+      "frailty_sd": 0.95,
+      "weibull_shape": 1.25,
+      "arrival_scale_days": 58,
+      "max_opportunities": 10,
+      "full_payment_probability": 0.42,
+      "reversal_probability": 0.025,
+      "administrative_event_probability": 0.015,
+      "area_missing_probability": 0.035,
+      "channel_missing_probability": 0.02
+    },
+    "note": "Supuestos academicos; no representan tasas, estadisticas o reglas del Municipio de Cayambe."
+  },
+  "generador_sha256": "b4596f57c102b31cf1b5de9f1f1109270a37ef8fa27a961c5207ad8294b72c58",
+  "movimientos": 6609,
+  "lote": "89ab52fb-137b-5df3-9c80-d2b6594e7afa",
+  "hito_futuro_reservado": {
+    "produccion": [
+      2027
+    ],
+    "deriva": [
+      2028
+    ],
+    "reentrenamiento": [
+      2029
+    ]
+  },
+  "sha_emision": "6f134acb5a441add339d389c2eddd35d8d474011b4be8f0aa4fbda1d943edc08",
+  "sha_claves": "8171137a2f96cdb77514329a16833d8aebc06881ee8aafcf4c3f31979b943d12",
+  "sha_etiquetas_cifradas": "d6d19c9129fd51fa05425802977187a75155b8e70157fd32bda0e70362a3c39c",
+  "sha_etiquetas_claras": "d6adb93fb78530712f7ca975b2f123af38c63835610732e2c50c825fb18db6bf",
+  "sha_modelos_congelados": "60a5a104a5d871acd4ac6e745758814107bf5546e09f1ec9fb2130809d7cfc11",
+  "interseccion_historica": 0
+}

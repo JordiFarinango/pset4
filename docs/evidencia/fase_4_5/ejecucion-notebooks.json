@@ -1,0 +1,59 @@
+{
+  "completado_en_utc": "2026-11-27T11:51:47.325923+00:00",
+  "python": "3.12.10",
+  "dependencias": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "pyarrow": "26.0.1",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.7",
+    "ipykernel": "6.30.1",
+    "nbformat": "5.10.4",
+    "nbclient": "0.11.0"
+  },
+  "notebooks": [
+    {
+      "notebook": "01_eda.ipynb",
+      "segundos": 11.193,
+      "celdas_de_codigo": 5,
+      "errores": 0
+    },
+    {
+      "notebook": "02_features.ipynb",
+      "segundos": 11.48,
+      "celdas_de_codigo": 4,
+      "errores": 0
+    },
+    {
+      "notebook": "03_baseline_candidatos.ipynb",
+      "segundos": 3.179,
+      "celdas_de_codigo": 5,
+      "errores": 0
+    },
+    {
+      "notebook": "04_tuning.ipynb",
+      "segundos": 3.22,
+      "celdas_de_codigo": 4,
+      "errores": 0
+    },
+    {
+      "notebook": "05_seleccion.ipynb",
+      "segundos": 3.468,
+      "celdas_de_codigo": 4,
+      "errores": 0
+    },
+    {
+      "notebook": "06_simulacion_produccion.ipynb",
+      "segundos": 4.122,
+      "celdas_de_codigo": 4,
+      "errores": 0
+    },
+    {
+      "notebook": "07_analisis_monitoreo.ipynb",
+      "segundos": 4.002,
+      "celdas_de_codigo": 4,
+      "errores": 0
+    }
+  ]
+}

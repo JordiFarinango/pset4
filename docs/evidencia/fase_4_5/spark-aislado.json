@@ -1,0 +1,16 @@
+{
+  "ejecucion": "fase45AisladoSpark",
+  "cohorte": 2019,
+  "particion": "5313f67fac9e1345e34fbf419b3a33aa66a944673ec460e347720cc9d9bedf3f",
+  "sha256_parquet": "b46ab1eb28f770f2525c5f8c6f230bbf81e10cc0ec6f562a3bf119ac48f55289",
+  "filas_obt": 2000,
+  "metricas": {
+    "aplicacion": "local-1795780603981",
+    "spark": "3.5.8",
+    "filas": 2000,
+    "claves_distintas": 2000,
+    "saldos_invalidos": 0,
+    "columnas": 20,
+    "duracion_segundos": 12.42
+  }
+}

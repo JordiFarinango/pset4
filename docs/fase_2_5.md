@@ -64,3 +64,7 @@ La operación portable usa Python y Docker Compose con secretos externos. Incluy
 - Documentación de entrada, contrato, arquitectura, operación y cambios en `README.md` y `docs/`. Evidencias nuevas en [fase_2_5](evidencia/fase_2_5/).
 
 La OBT aprobada conserva el contrato y las particiones temporales requeridas. Puede alimentar las correcciones del PSet #3 una vez autorizada esa fase. Las pruebas nuevas se limitaron a aislamiento e integración de lectura. El despliegue de la recuperación, la reproducción limpia y los entregables académicos finales conservan sus propios criterios pendientes.
+
+## Verificación de cierre en la Fase 4.5
+
+Un proyecto Compose aislado desplegó `ingesta.yml` y reconcilió las seis cohortes en Snowflake. La repetición de 2019 reaprovechó el recibo. `dbt build` ejecutó ocho vistas y nueve pruebas exclusivamente en `PSET4_VALIDACION_AISLADA`. Spark devolvió las 2.000 filas y 20 columnas de 2019 con huella histórica idéntica. La relectura comprobó que el ledger y los objetos originales se conservaron. [Informe de integración](fase_4_5.md).

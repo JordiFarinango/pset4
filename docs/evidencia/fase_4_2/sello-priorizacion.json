@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-27T06:48:51.403018+00:00",
+  "filas": 384,
+  "etiquetas_en_filas": false,
+  "sha256_prioridad": "39bd9f9f35c4d42bef4a8846472f304796bd68fe46feacc31221145d2b06d12e",
+  "sha256_scores": "d2539c38b9b6688f13280076bae02e48b101cdf0c01590248e3b3c7373820577",
+  "cupos": [
+    5,
+    10,
+    20
+  ],
+  "costo": {
+    "fp": 1,
+    "fn": 3
+  },
+  "politica": {
+    "champion_5": 16,
+    "regla_academica_5": 16,
+    "sin_recordatorios_5": 0,
+    "champion_10": 32,
+    "regla_academica_10": 32,
+    "sin_recordatorios_10": 0,
+    "champion_20": 72,
+    "regla_academica_20": 72,
+    "sin_recordatorios_20": 0
+  }
+}

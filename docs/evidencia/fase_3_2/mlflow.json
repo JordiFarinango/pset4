@@ -1,0 +1,14 @@
+{
+  "uri": "http://127.0.0.1:5004",
+  "version": "3.18.0",
+  "health_http": 200,
+  "experimento": "pset4_predial_urbano",
+  "experimento_id": "1",
+  "registro": "pset4-predial-urbano-modelo",
+  "aliases": {},
+  "smoke_run_id": "020183f6fda14b87a5db51702c92ea16",
+  "smoke_experimento": "pset4_infra_smoke",
+  "artefacto_sha256": "edbb531a8b063811c5bcb9c90cde827026b56c4f786b70f155bd6685dde29574",
+  "persistencia_reinicio_verificada": true,
+  "verificado_utc": "2026-11-27T00:58:02.205624+00:00"
+}

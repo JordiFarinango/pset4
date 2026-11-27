@@ -1,0 +1,32 @@
+{
+  "predicciones": {
+    "filas": 2384,
+    "claves_unicas": 2384,
+    "bytes": 2638618,
+    "sha256": "2ea7485c87b190c556d7d3b6d492b49adf8cfff6103ba85dbe4f535eabc7eab3"
+  },
+  "monitoreo": {
+    "filas": 12,
+    "claves_unicas": 12,
+    "bytes": 31656,
+    "sha256": "889ec647b4a295cd30e7e8dbd4dce6242191e3f41110c211ea76142ecda4f0de"
+  },
+  "alertas": {
+    "filas": 34,
+    "claves_unicas": 34,
+    "bytes": 9071,
+    "sha256": "ae203172403e23dc4813b2ceb6358f3994d36fc13f05c1c353a51753bd4b5206"
+  },
+  "reentrenamientos": {
+    "filas": 1,
+    "claves_unicas": 1,
+    "bytes": 897,
+    "sha256": "29274bb54a9103d259e570a3dc82e7580b86cb6f70cc66afe6ddc9d5949f1029"
+  },
+  "corridas": {
+    "filas": 412,
+    "claves_unicas": 412,
+    "bytes": 2038540,
+    "sha256": "a9a72dcfd64734cc667df0fae95f3346465fed8830d96c0f249dbae1fa923bbd"
+  }
+}

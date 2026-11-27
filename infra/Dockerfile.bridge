@@ -1,8 +1,9 @@
 FROM python:3.12.12-slim-bookworm
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-COPY requirements.txt infra/requirements-bridge.txt infra/constraints-linux.txt ./
-RUN pip install --no-cache-dir -r requirements.txt -r requirements-bridge.txt -c constraints-linux.txt \
+COPY requirements-core.txt infra/requirements-bridge.txt infra/constraints-linux.txt ./
+RUN python -m pip install --no-cache-dir pip==26.3 \
+    && python -m pip install --no-cache-dir -r requirements-core.txt -r requirements-bridge.txt -c constraints-linux.txt \
     && pip check \
     && install -d -m 0750 -o 185 -g 185 /gold /spark-out \
     && touch /gold/.volume /spark-out/.volume

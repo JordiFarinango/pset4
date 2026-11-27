@@ -25,3 +25,12 @@ tasks:
       interval: PT10S
     body: >-
       {"ejecucion":"{{ execution.id }}"}
+
+  - id: alertas_academicas
+    type: io.kestra.plugin.core.log.Log
+    runIf: "{{ inputs.confirmar }}"
+    message: "{{ fromJson(outputs.calcular_y_publicar.body).buzon | toJson }}"
+outputs:
+  - id: reentrenamiento_elegible
+    type: BOOL
+    value: "{{ inputs.confirmar ? fromJson(outputs.calcular_y_publicar.body).reentrenamiento_elegible : false }}"

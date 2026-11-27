@@ -1,0 +1,34 @@
+[
+  {
+    "id": "4xYcENKkwBDRlbYTDFX5lz",
+    "tareas": [
+      [
+        "raw",
+        "SKIPPED"
+      ],
+      [
+        "dbt_gold",
+        "SKIPPED"
+      ],
+      [
+        "spark",
+        "SKIPPED"
+      ],
+      [
+        "publicar",
+        "SKIPPED"
+      ],
+      [
+        "verificar",
+        "SUCCESS"
+      ]
+    ],
+    "respuesta": {
+      "ejecucion": "1w3YHS48r0sX0tfPOzf6oP",
+      "cohorte": 2019,
+      "estado": "YA_VERIFICADA",
+      "particion": "5313f67fac9e1345e34fbf419b3a33aa66a944673ec460e347720cc9d9bedf3f",
+      "verificada_en_ejecucion": "4okcc9FmdlcNsfjeTzFPbP"
+    }
+  }
+]

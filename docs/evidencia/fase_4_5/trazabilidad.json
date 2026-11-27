@@ -1,0 +1,108 @@
+{
+  "obt": {
+    "tabla": "PSET4_SINTETICO.OBT.OBT_PREDIAL",
+    "query_id": "01c8ae12-030a-1f57-0013-16ae000bb336",
+    "sha256": "c6b64ce3fb2a4306ad4080f8397862a90ea2f7a469aad9e7e9bd203cfc880487",
+    "cohortes": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "gold": [
+      "PSET4_SINTETICO.GOLD.FCT_OBLIGACIONES",
+      "PSET4_SINTETICO.GOLD.FCT_MOVIMIENTOS"
+    ]
+  },
+  "prediccion_api": {
+    "id": "96f94f3f-7e3b-4bf1-acb9-8db9e6b2c02b",
+    "huella": "c99509e6c0d5c04803b8eab25af698ff4d033bd69c8161cc11e770abb8a258bc",
+    "run": "460a2ac4d2a84f6bae55cce0639177dc",
+    "git_sha": "e16a664a8d737ee056d7598cbacfc6f078da5276",
+    "auditoria": [
+      {
+        "operacion": "USE",
+        "estado": "ok",
+        "query_id": "01c8b0d2-020a-1fd2-0013-16ae000bda6e"
+      },
+      {
+        "operacion": "SELECT",
+        "estado": "ok",
+        "query_id": "01c8b0d2-020a-21c8-0013-16ae000c811a"
+      },
+      {
+        "operacion": "SELECT",
+        "estado": "ok",
+        "query_id": "01c8b0d2-020a-2055-0013-16ae000c910a"
+      },
+      {
+        "operacion": "DESCRIBE",
+        "estado": "ok",
+        "query_id": "01c8b0d2-020a-21c7-0013-16ae000c711e"
+      },
+      {
+        "operacion": "DESCRIBE",
+        "estado": "ok",
+        "query_id": "01c8b0d2-020a-1edd-0013-16ae000bcc66"
+      },
+      {
+        "operacion": "DESCRIBE",
+        "estado": "ok",
+        "query_id": "01c8b0d2-020a-1edd-0013-16ae000bcc6a"
+      },
+      {
+        "operacion": "SELECT",
+        "estado": "ok",
+        "query_id": "01c8b0d2-020a-21c7-0013-16ae000c7122"
+      },
+      {
+        "operacion": "SELECT",
+        "estado": "ok",
+        "query_id": "01c8b0d2-020a-21c8-0013-16ae000c811e"
+      }
+    ]
+  },
+  "lote_08": {
+    "score": [
+      "2027-03-01",
+      48,
+      "d73b74eee826ecf86e663fbe2729330fc4d53814f4c932803e6cf2c9f0c1ff76",
+      "7idsgj0DomUvTD6g9Mxsn6"
+    ],
+    "madurez": [
+      "2027-05-31",
+      48,
+      "d6a281df729b71a3db191ae2684730c76da73156ab74dc81450d495f66a1871c",
+      "fase42-corte-2027-05-31"
+    ],
+    "monitor": {
+      "ejecucion": "228xp627LMTie9qND5p0K0",
+      "sha256": "91da44d6d3033e45ff5734359dc0cd130c87eb7a90edf669af62b0f59826a194"
+    }
+  },
+  "reentrenamiento": {
+    "run": "de3aa0da2346495e8c6f39d942dab12d",
+    "alias": "challenger",
+    "version": "3",
+    "motivo_ciclo": "calendario",
+    "decision": {
+      "aprobada": false,
+      "challenger_version": "3",
+      "champion_version": "1",
+      "ejecucion_original": "743L6YAKnh9egIlAvjf43l",
+      "estado": "RECHAZADO",
+      "motivo": "El challenger v3 incrementa el costo de negocio de 1,885 a 1,905 por obligación y no cumple el margen de no inferioridad de ROC-AUC. Se rechaza su promoción y se conserva el champion v1.",
+      "por": null,
+      "promocion_efectiva": false,
+      "reanudada_en": "2026-11-27T07:28:01.027559886",
+      "run_id": "de3aa0da2346495e8c6f39d942dab12d"
+    },
+    "huella_decision": "f3794f7261aff3de0876d3f1e14df626c04cfa0f6fb14c8945a39eb984c923a3"
+  },
+  "estado_experimentos": {
+    "FINISHED": 402,
+    "FAILED": 10
+  }
+}

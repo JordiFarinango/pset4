@@ -1,0 +1,11 @@
+{
+  "lotes": 8,
+  "claves_unicas": 384,
+  "filas_por_lote": 48,
+  "ledger_original_conservado": true,
+  "huellas_y_conteos_iguales": true,
+  "cero_duplicados": true,
+  "ejecucion_principal": "7idsgj0DomUvTD6g9Mxsn6",
+  "ejecucion_repeticion": "5IbK5tlRSG5TfT81HOtm5w",
+  "priorizacion_antes_de_etiquetas_verificada": true
+}

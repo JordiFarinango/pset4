@@ -16,6 +16,18 @@ x-worker: &worker
   stop_grace_period: 30s
   logging: *logging
 
+x-runtime: &runtime
+  init: true
+  read_only: true
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  cpus: 1
+  pids_limit: 80
+  tmpfs: ["/tmp:rw,nosuid,size=96m,mode=1777"]
+  logging:
+    driver: json-file
+    options: {max-size: "5m", max-file: "2"}
+
 services:
   postgres:
     image: postgres:18.6-bookworm
@@ -123,15 +135,228 @@ services:
     cpus: 2.0
     healthcheck: *worker-health
 
+
+  # Perfil plataforma del proyecto unificado.
+  mlflow:
+    profiles: [plataforma, tracking]
+    image: ghcr.io/mlflow/mlflow:v3.18.0-full@sha256:a8459ca08b1e8a0dc287b4e226d4f2338f56052d7e2d333a4aa5891be0670919
+    entrypoint: ["mlflow", "server"]
+    command:
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --backend-store-uri
+      - sqlite:////backend/tracking.db
+      - --serve-artifacts
+      - --artifacts-destination
+      - /artifacts
+    environment:
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+      MLFLOW_DISABLE_TELEMETRY: "true"
+      DO_NOT_TRACK: "true"
+    ports: ["127.0.0.1:5004:5000"]
+    volumes:
+      - mlflow_backend:/backend
+      - mlflow_artifacts:/artifacts
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 96
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+
+  api:
+    profiles: [plataforma, tracking]
+    image: ${PSET4_API_IMAGE:-pset4-api:local}
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,nosuid,size=128m,mode=1777"]
+    environment:
+      PSET4_MLFLOW_URI: "${PSET4_MLFLOW_URI:-http://mlflow:5000}"
+      PSET4_PERSISTIR_SNOWFLAKE: "${PSET4_PERSISTIR_SNOWFLAKE:-0}"
+      PSET4_MODO_RESPALDO: "${PSET4_MODO_RESPALDO:-0}"
+    volumes:
+      - type: bind
+        source: ${PSET4_SNOWFLAKE_DIR:-/etc/pset4/snowflake}
+        target: /run/pset4-snowflake
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${PSET4_API_CONTROL:-./.runtime/fase_4_1/control}"
+        target: /control
+        read_only: true
+        bind: {create_host_path: false}
+    ports: ["127.0.0.1:${PSET4_API_PORT:-8000}:8000"]
+    depends_on:
+      mlflow: {condition: service_healthy}
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 80
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/salud', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+
+  produccion-lotes:
+    profiles: [plataforma, produccion]
+    image: ${PSET4_API_IMAGE:-pset4-api:local}
+    command: ["uvicorn", "ingesta.produccion42:app", "--host", "0.0.0.0", "--port", "8091"]
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 560m
+    cpus: 1
+    pids_limit: 80
+    env_file: []
+    environment:
+      PSET4_MLFLOW_URI: http://mlflow:5000
+      PSET4_MODO_RESPALDO: "0"
+    tmpfs: ["/tmp:rw,nosuid,size=128m,mode=1777"]
+    volumes:
+      - ./ingesta/produccion42.py:/app/ingesta/produccion42.py:ro
+      - type: bind
+        source: ./.runtime/fase_4_2/publico
+        target: /publico
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${PSET4_SNOWFLAKE_DIR:-/etc/pset4/snowflake}"
+        target: /run/pset4-snowflake
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [bridge_control, default]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8091/salud', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+
+  monitoreo-worker:
+    profiles: [plataforma, monitoreo]
+    <<: *runtime
+    image: ${PSET4_API_IMAGE:-pset4-api:local}
+    command: ["uvicorn", "monitoreo.worker:app", "--host", "0.0.0.0", "--port", "8092"]
+    mem_limit: 640m
+    volumes:
+      - ./monitoreo:/app/monitoreo:ro
+      - ./config:/monconfig:ro
+      - ./.runtime/fase_4_3:/referencia:ro
+      - type: bind
+        source: "${PSET4_SNOWFLAKE_DIR:-/etc/pset4/snowflake}"
+        target: /run/pset4-snowflake
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [bridge_control, egress]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8092/salud', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  tablero:
+    profiles: [plataforma, monitoreo]
+    <<: *runtime
+    image: pset4-tablero:local
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.tablero
+    command: ["streamlit", "run", "monitoreo/tablero.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--browser.gatherUsageStats=false"]
+    ports: ["127.0.0.1:${PSET4_TABLERO_PORT:-8501}:8501"]
+    mem_limit: 560m
+    environment:
+      PYTHONPATH: /app
+    volumes:
+      - ./monitoreo:/app/monitoreo:ro
+      - type: bind
+        source: "${PSET4_SNOWFLAKE_DIR:-/etc/pset4/snowflake}"
+        target: /run/pset4-snowflake
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [egress]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  reentreno:
+    profiles: [plataforma, reentrenamiento]
+    image: ${PSET4_API_IMAGE:-pset4-api:local}
+    command: ["uvicorn", "reentrenamiento.worker:app", "--host", "0.0.0.0", "--port", "8093"]
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1
+    mem_limit: 768m
+    pids_limit: 80
+    tmpfs: ["/tmp:rw,nosuid,size=128m,mode=1777"]
+    environment:
+      PSET4_REENTRENO_GIT_SHA: "${PSET4_REENTRENO_GIT_SHA:-}"
+    volumes:
+      - ./reentrenamiento:/app/reentrenamiento:ro
+      - ./src/reentrenar.py:/app/src/reentrenar.py:ro
+      - ./monitoreo:/app/monitoreo:ro
+      - ./config:/monconfig:ro
+      - ./.runtime/fase_4_3:/referencia:ro
+      - ./.runtime/fase_4_4/datos:/fase44/datos:ro
+      - ./.runtime/fase_4_4/custodia:/fase44/custodia:ro
+      - ./.runtime/fase_4_4/estado:/estado
+      - type: bind
+        source: "${PSET4_SNOWFLAKE_DIR:-/etc/pset4/snowflake}"
+        target: /run/pset4-snowflake
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [bridge_control, default]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8093/salud', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+
 networks:
   ui:
   state: {internal: true}
   bridge_control: {internal: true}
   spark_control: {internal: true}
   snowflake_egress:
+  egress:
 
 volumes:
   postgres_data:
   kestra_data:
   gold_exchange:
   spark_exchange:
+  mlflow_backend:
+  mlflow_artifacts:

@@ -158,3 +158,20 @@ class InfrastructureContract(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+from tests.test_fase_4_1 import PAYLOAD, service, post
+import pytest
+from fastapi.testclient import TestClient
+from src.api41 import create_app
+
+
+@pytest.mark.parametrize("bad", [
+    {**PAYLOAD, "TARGET_NO_PAGADA_90D": 1}, {**PAYLOAD, "LOG_AREA_M2": -1},
+    {**PAYLOAD, "PLAZO_DIAS_SIMULADO": 30.0}, {**PAYLOAD, "CANAL_NOTIFICACION": "INVALIDO"},
+    {k: v for k, v in PAYLOAD.items() if k != "LOG_AREA_M2"},
+    {**PAYLOAD, "LOG_IMPORTE_EMISION": "3.2"},
+])
+def test_contrato_422(service, bad):
+    with TestClient(create_app(service[0])) as client:
+        assert post(client, bad).status_code == 422
+        assert client.post("/predecir", json=PAYLOAD).status_code == 422

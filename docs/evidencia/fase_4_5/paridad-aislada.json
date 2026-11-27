@@ -1,0 +1,46 @@
+{
+  "resultado": {
+    "cohorte": 2019,
+    "filas": 2000,
+    "columnas": 20,
+    "huella_historica": "af3ffcd069df1b3da79d8a3a7d04ceb0df0d6886607027e28fd8a04b0b636ad6",
+    "sha256_parquet": "b46ab1eb28f770f2525c5f8c6f230bbf81e10cc0ec6f562a3bf119ac48f55289"
+  },
+  "auditoria": [
+    {
+      "operacion": "USE",
+      "estado": "ok",
+      "query_id": "01c8b0cd-020a-1fd2-0013-16ae000bda6a"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8b0cd-020a-1edd-0013-16ae000bcc5a"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8b0cd-020a-1edd-0013-16ae000bcc5e"
+    },
+    {
+      "operacion": "DESCRIBE",
+      "estado": "ok",
+      "query_id": "01c8b0cd-020a-2055-0013-16ae000c9106"
+    },
+    {
+      "operacion": "DESCRIBE",
+      "estado": "ok",
+      "query_id": "01c8b0cd-020a-21c7-0013-16ae000c711a"
+    },
+    {
+      "operacion": "DESCRIBE",
+      "estado": "ok",
+      "query_id": "01c8b0cd-020a-1edd-0013-16ae000bcc62"
+    },
+    {
+      "operacion": "SELECT",
+      "estado": "ok",
+      "query_id": "01c8b0cd-020a-21c8-0013-16ae000c8116"
+    }
+  ]
+}

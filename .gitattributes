@@ -1,0 +1,3 @@
+*.pdf binary
+docs/*.csv -text whitespace=cr-at-eol
+docs/evidencia/** -text whitespace=cr-at-eol

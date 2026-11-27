@@ -1,0 +1,1930 @@
+{
+  "2027-s01": {
+    "anticipado": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c40fa"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11ca"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2135-0013-16ae000c22b2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc78a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c40fe"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11ce"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11d2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc78e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c4102"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-01-11",
+        "corte_madurez": "2027-04-12",
+        "habilitado": false,
+        "lote": "2027-s01",
+        "score_sha256": "163de379c8228690e60a09e7030bc8c2ca0a320e748f5e70dea0525196e61e7d",
+        "visibles": 0
+      }
+    },
+    "al_corte": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c413e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c22de"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c120e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4142"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7c6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd576"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c1212"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7ca"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c1216"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-04-12",
+        "corte_madurez": "2027-04-12",
+        "habilitado": true,
+        "lote": "2027-s01",
+        "score_sha256": "163de379c8228690e60a09e7030bc8c2ca0a320e748f5e70dea0525196e61e7d",
+        "visibles": 0
+      }
+    },
+    "maduracion": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c22e2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7ce"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4146"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c121a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c414a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c22e6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c414e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c121e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd57a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4152"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4156"
+        },
+        {
+          "estado": "ok",
+          "operacion": "BEGIN",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c1222"
+        },
+        {
+          "estado": "ok",
+          "operacion": "UPDATE",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd57e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c22ea"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c22ee"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7d2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c415a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c1226"
+        },
+        {
+          "estado": "ok",
+          "operacion": "COMMIT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7d6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c415e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c122a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4162"
+        }
+      ],
+      "resultado": {
+        "commit_query_id": "01c8af9a-030a-1edd-0013-16ae000bc7d6",
+        "disponibles": 48,
+        "etapa": "madurez",
+        "filas": 48,
+        "insert_query_id": "01c8af9a-030a-1edd-0013-16ae000bc7d2",
+        "lote": "2027-s01",
+        "original": "fase42-corte-2027-04-12",
+        "reutilizado": false,
+        "sha256": "f835a1fea8850022a8ae5412019ca6518828e329bf6faa5254d72171078bd1e9"
+      }
+    }
+  },
+  "2027-s02": {
+    "anticipado": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af99-030a-1fd2-0013-16ae000bd546"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc792"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11d6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2135-0013-16ae000c22b6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11da"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc796"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c4106"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1fd2-0013-16ae000bd54a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc79a"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-01-18",
+        "corte_madurez": "2027-04-19",
+        "habilitado": false,
+        "lote": "2027-s02",
+        "score_sha256": "e64eee3735a4f5a3c2c7cc6d6e8aeba7b34ec7ea861e36defa1a1edbf9c06892",
+        "visibles": 0
+      }
+    },
+    "al_corte": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4166"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c122e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7da"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd582"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c416a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c1232"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c22f2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c22f6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7de"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-04-19",
+        "corte_madurez": "2027-04-19",
+        "habilitado": true,
+        "lote": "2027-s02",
+        "score_sha256": "e64eee3735a4f5a3c2c7cc6d6e8aeba7b34ec7ea861e36defa1a1edbf9c06892",
+        "visibles": 0
+      }
+    },
+    "maduracion": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c416e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c1236"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4172"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c22fa"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7e2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd586"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c22fe"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c123a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7e6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c123e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7ea"
+        },
+        {
+          "estado": "ok",
+          "operacion": "BEGIN",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4176"
+        },
+        {
+          "estado": "ok",
+          "operacion": "UPDATE",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd58a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c1242"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7ee"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c2302"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd58e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c417a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "COMMIT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c2306"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd592"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c1246"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c417e"
+        }
+      ],
+      "resultado": {
+        "commit_query_id": "01c8af9a-030a-2135-0013-16ae000c2306",
+        "disponibles": 48,
+        "etapa": "madurez",
+        "filas": 48,
+        "insert_query_id": "01c8af9a-030a-2135-0013-16ae000c2302",
+        "lote": "2027-s02",
+        "original": "fase42-corte-2027-04-19",
+        "reutilizado": false,
+        "sha256": "ae463d4561923faa3f532091503f0b6d77393280b2c4abf65c3cce0040b427d1"
+      }
+    }
+  },
+  "2027-s03": {
+    "anticipado": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc79e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c410a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11de"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2135-0013-16ae000c22ba"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c410e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2135-0013-16ae000c22be"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1fd2-0013-16ae000bd54e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc7a2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1fd2-0013-16ae000bd552"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-01-25",
+        "corte_madurez": "2027-04-26",
+        "habilitado": false,
+        "lote": "2027-s03",
+        "score_sha256": "8b451ef536c0310ab92a8f4481e507aebffa628da5ffbe819c559ee42c897b96",
+        "visibles": 0
+      }
+    },
+    "al_corte": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c230a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c230e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7f2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4182"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c124a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c2312"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c2316"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4186"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c418a"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-04-26",
+        "corte_madurez": "2027-04-26",
+        "habilitado": true,
+        "lote": "2027-s03",
+        "score_sha256": "8b451ef536c0310ab92a8f4481e507aebffa628da5ffbe819c559ee42c897b96",
+        "visibles": 0
+      }
+    },
+    "maduracion": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c231a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c124e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7f6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c231e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd596"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c418e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c1252"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c2322"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd59a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4192"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7fa"
+        },
+        {
+          "estado": "ok",
+          "operacion": "BEGIN",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c2326"
+        },
+        {
+          "estado": "ok",
+          "operacion": "UPDATE",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7fe"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd59e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c1256"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5a2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc802"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5a6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "COMMIT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c125a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c4196"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c125e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c419a"
+        }
+      ],
+      "resultado": {
+        "commit_query_id": "01c8af9b-030a-1f70-0013-16ae000c125a",
+        "disponibles": 48,
+        "etapa": "madurez",
+        "filas": 48,
+        "insert_query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5a2",
+        "lote": "2027-s03",
+        "original": "fase42-corte-2027-04-26",
+        "reutilizado": false,
+        "sha256": "551cf87e66115d11bcb95603064455226627bc91fbf225a29d66f0a54566a341"
+      }
+    }
+  },
+  "2027-s04": {
+    "anticipado": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af99-030a-1fd2-0013-16ae000bd556"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c4112"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1fd2-0013-16ae000bd55a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2135-0013-16ae000c22c2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c4116"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11e2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2135-0013-16ae000c22c6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2135-0013-16ae000c22ca"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11e6"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-02-01",
+        "corte_madurez": "2027-05-03",
+        "habilitado": false,
+        "lote": "2027-s04",
+        "score_sha256": "564dd8e83d9c93a9cc7006062b71f2944d045407fee58035628e73d5e9d5c2b1",
+        "visibles": 0
+      }
+    },
+    "al_corte": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c419e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c1262"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c232a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc806"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc80a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41a2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41a6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41aa"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c1266"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-05-03",
+        "corte_madurez": "2027-05-03",
+        "habilitado": true,
+        "lote": "2027-s04",
+        "score_sha256": "564dd8e83d9c93a9cc7006062b71f2944d045407fee58035628e73d5e9d5c2b1",
+        "visibles": 0
+      }
+    },
+    "maduracion": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41ae"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c232e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc80e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c126a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5aa"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c2332"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5ae"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41b2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41b6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c126e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c1272"
+        },
+        {
+          "estado": "ok",
+          "operacion": "BEGIN",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5b2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "UPDATE",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c1276"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5b6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c127a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c2336"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c127e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc812"
+        },
+        {
+          "estado": "ok",
+          "operacion": "COMMIT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5ba"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c233a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41ba"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c233e"
+        }
+      ],
+      "resultado": {
+        "commit_query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5ba",
+        "disponibles": 48,
+        "etapa": "madurez",
+        "filas": 48,
+        "insert_query_id": "01c8af9b-030a-2135-0013-16ae000c2336",
+        "lote": "2027-s04",
+        "original": "fase42-corte-2027-05-03",
+        "reutilizado": false,
+        "sha256": "e997dc2ea5d7a9da068fdacaef7a3557643c419ebc9e19303ffc902b770b4279"
+      }
+    }
+  },
+  "2027-s05": {
+    "anticipado": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11ea"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11ee"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc7a6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c411a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11f2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11f6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc7aa"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2135-0013-16ae000c22ce"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1fd2-0013-16ae000bd55e"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-02-08",
+        "corte_madurez": "2027-05-10",
+        "habilitado": false,
+        "lote": "2027-s05",
+        "score_sha256": "ef60c0cacdc5b343b311f319749dd3b06e0727f6fbfc464df3b35e87f80c068e",
+        "visibles": 0
+      }
+    },
+    "al_corte": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41be"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c1282"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5be"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41c2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c1286"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c2342"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41c6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41ca"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41ce"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-05-10",
+        "corte_madurez": "2027-05-10",
+        "habilitado": true,
+        "lote": "2027-s05",
+        "score_sha256": "ef60c0cacdc5b343b311f319749dd3b06e0727f6fbfc464df3b35e87f80c068e",
+        "visibles": 0
+      }
+    },
+    "maduracion": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5c2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41d2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41d6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c128a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc816"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5c6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c2346"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5ca"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5ce"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41da"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc81a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "BEGIN",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc81e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "UPDATE",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5d2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5d6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41de"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c234a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5da"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5de"
+        },
+        {
+          "estado": "ok",
+          "operacion": "COMMIT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41e2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c128e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41e6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41ea"
+        }
+      ],
+      "resultado": {
+        "commit_query_id": "01c8af9b-030a-2150-0013-16ae000c41e2",
+        "disponibles": 48,
+        "etapa": "madurez",
+        "filas": 48,
+        "insert_query_id": "01c8af9b-030a-2135-0013-16ae000c234a",
+        "lote": "2027-s05",
+        "original": "fase42-corte-2027-05-10",
+        "reutilizado": false,
+        "sha256": "31f633b5f5d9c77b3059c38f3c23f4fa4309d994de7607797c4814e00adbfff1"
+      }
+    }
+  },
+  "2027-s06": {
+    "anticipado": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af99-030a-1fd2-0013-16ae000bd562"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11fa"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc7ae"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c411e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-1fd2-0013-16ae000bd566"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c11fe"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc7b2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c4122"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c4126"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-02-15",
+        "corte_madurez": "2027-05-17",
+        "habilitado": false,
+        "lote": "2027-s06",
+        "score_sha256": "7f95ad3a060c8a0660742afbb157433c5b645cca438013adca45db00140b47d2",
+        "visibles": 0
+      }
+    },
+    "al_corte": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5e2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c1292"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c1296"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c234e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c129a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc822"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c2352"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2135-0013-16ae000c2356"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c129e"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-05-17",
+        "corte_madurez": "2027-05-17",
+        "habilitado": true,
+        "lote": "2027-s06",
+        "score_sha256": "7f95ad3a060c8a0660742afbb157433c5b645cca438013adca45db00140b47d2",
+        "visibles": 0
+      }
+    },
+    "maduracion": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c12a2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5e6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c12a6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1f70-0013-16ae000c12aa"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc826"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41ee"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5ea"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc82a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-2150-0013-16ae000c41f2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc82e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9b-030a-1fd2-0013-16ae000bd5ee"
+        },
+        {
+          "estado": "ok",
+          "operacion": "BEGIN",
+          "query_id": "01c8af9b-030a-1edd-0013-16ae000bc832"
+        },
+        {
+          "estado": "ok",
+          "operacion": "UPDATE",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c41f6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12ae"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c41fa"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12b2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd5f2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c235a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "COMMIT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd5f6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd5fa"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc836"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c41fe"
+        }
+      ],
+      "resultado": {
+        "commit_query_id": "01c8af9c-030a-1fd2-0013-16ae000bd5f6",
+        "disponibles": 48,
+        "etapa": "madurez",
+        "filas": 48,
+        "insert_query_id": "01c8af9c-030a-1f70-0013-16ae000c12b2",
+        "lote": "2027-s06",
+        "original": "fase42-corte-2027-05-17",
+        "reutilizado": false,
+        "sha256": "294e387bef9b6bd638b7e6575983ee41c671eb473488266ac694703d01966284"
+      }
+    }
+  },
+  "2027-s07": {
+    "anticipado": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af99-030a-2135-0013-16ae000c22d2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc7b6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1edd-0013-16ae000bc7ba"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c412a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-2135-0013-16ae000c22d6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af99-030a-1fd2-0013-16ae000bd56a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c412e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-1f70-0013-16ae000c1202"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af99-030a-2150-0013-16ae000c4132"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-02-22",
+        "corte_madurez": "2027-05-24",
+        "habilitado": false,
+        "lote": "2027-s07",
+        "score_sha256": "594e3546cc7809bb3f8c0e50dd6b47b5b34e46ea2b7f8187f1eb56a5242c5449",
+        "visibles": 0
+      }
+    },
+    "al_corte": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc83a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12b6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12ba"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c4202"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c235e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd5fe"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12be"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c2362"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c4206"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-05-24",
+        "corte_madurez": "2027-05-24",
+        "habilitado": true,
+        "lote": "2027-s07",
+        "score_sha256": "594e3546cc7809bb3f8c0e50dd6b47b5b34e46ea2b7f8187f1eb56a5242c5449",
+        "visibles": 0
+      }
+    },
+    "maduracion": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c2366"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc83e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c420a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c420e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd602"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12c2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c236a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c236e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd606"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc842"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12c6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "BEGIN",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc846"
+        },
+        {
+          "estado": "ok",
+          "operacion": "UPDATE",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc84a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12ca"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd60a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd60e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c4212"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd612"
+        },
+        {
+          "estado": "ok",
+          "operacion": "COMMIT",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc84e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12ce"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc852"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc856"
+        }
+      ],
+      "resultado": {
+        "commit_query_id": "01c8af9c-030a-1edd-0013-16ae000bc84e",
+        "disponibles": 48,
+        "etapa": "madurez",
+        "filas": 48,
+        "insert_query_id": "01c8af9c-030a-1fd2-0013-16ae000bd60e",
+        "lote": "2027-s07",
+        "original": "fase42-corte-2027-05-24",
+        "reutilizado": false,
+        "sha256": "72d0d06ea2b4df264c3fd49dc52fc907a047845c3e97406c7d3f4d9979d82955"
+      }
+    }
+  },
+  "2027-s08": {
+    "anticipado": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c1206"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd56e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c4136"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7be"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-1f70-0013-16ae000c120a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9a-030a-2135-0013-16ae000c22da"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1fd2-0013-16ae000bd572"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-2150-0013-16ae000c413a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9a-030a-1edd-0013-16ae000bc7c2"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-03-01",
+        "corte_madurez": "2027-05-31",
+        "habilitado": false,
+        "lote": "2027-s08",
+        "score_sha256": "d73b74eee826ecf86e663fbe2729330fc4d53814f4c932803e6cf2c9f0c1ff76",
+        "visibles": 0
+      }
+    },
+    "al_corte": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c2372"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd616"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c2376"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc85a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c237a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc85e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd61a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc862"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12d2"
+        }
+      ],
+      "resultado": {
+        "corte": "2027-05-31",
+        "corte_madurez": "2027-05-31",
+        "habilitado": true,
+        "lote": "2027-s08",
+        "score_sha256": "d73b74eee826ecf86e663fbe2729330fc4d53814f4c932803e6cf2c9f0c1ff76",
+        "visibles": 0
+      }
+    },
+    "maduracion": {
+      "auditoria": [
+        {
+          "estado": "ok",
+          "operacion": "USE",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd61e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c4216"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12d6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12da"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c237e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "DESCRIBE",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc866"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12de"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c2382"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c2386"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c238a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd622"
+        },
+        {
+          "estado": "ok",
+          "operacion": "BEGIN",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12e2"
+        },
+        {
+          "estado": "ok",
+          "operacion": "UPDATE",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc86a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1edd-0013-16ae000bc86e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c421a"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9c-030a-2135-0013-16ae000c238e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1fd2-0013-16ae000bd626"
+        },
+        {
+          "estado": "ok",
+          "operacion": "INSERT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12e6"
+        },
+        {
+          "estado": "ok",
+          "operacion": "COMMIT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12ea"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c421e"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-2150-0013-16ae000c4222"
+        },
+        {
+          "estado": "ok",
+          "operacion": "SELECT",
+          "query_id": "01c8af9c-030a-1f70-0013-16ae000c12ee"
+        }
+      ],
+      "resultado": {
+        "commit_query_id": "01c8af9c-030a-1f70-0013-16ae000c12ea",
+        "disponibles": 48,
+        "etapa": "madurez",
+        "filas": 48,
+        "insert_query_id": "01c8af9c-030a-2135-0013-16ae000c238e",
+        "lote": "2027-s08",
+        "original": "fase42-corte-2027-05-31",
+        "reutilizado": false,
+        "sha256": "d6a281df729b71a3db191ae2684730c76da73156ab74dc81450d495f66a1871c"
+      }
+    }
+  }
+}

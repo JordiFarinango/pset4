@@ -1,0 +1,23 @@
+{
+  "lotes": 8,
+  "features_lote": 64,
+  "alertas": 21,
+  "alertas_por_lote": {
+    "2027-s01": 3,
+    "2027-s02": 2,
+    "2027-s03": 2,
+    "2027-s04": 2,
+    "2027-s05": 2,
+    "2027-s06": 3,
+    "2027-s07": 2,
+    "2027-s08": 5
+  },
+  "proteccion_datos_previos": true,
+  "ejecuciones_originales": [
+    "228xp627LMTie9qND5p0K0"
+  ],
+  "huellas_y_alertas_repeticion_iguales": true,
+  "monitoreo_csv_sha256": "40dec711e67a4c916cb1ebe751da39cc685a56f71345dd77f1b1ee5e6e5124ee",
+  "alertas_csv_sha256": "ac562428c5922cb898abba3d9e8e6a664bb52e2f5a86b4b8c40eeeecdbfd740b",
+  "disparadores_reentrenamiento": 0
+}
