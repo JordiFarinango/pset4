@@ -1,0 +1,87 @@
+id: reentrenamiento
+namespace: pset4.sintetico
+description: Revisión académica de lote maduro con comparación y pausa humana obligatoria.
+concurrency:
+  limit: 1
+  behavior: QUEUE
+inputs:
+  - id: origen
+    type: SELECT
+    defaults: desempeno
+    values: [desempeno, calendario]
+  - id: corte_ajuste
+    type: STRING
+    defaults: "2029-04-02"
+  - id: corte_evaluacion
+    type: STRING
+    defaults: "2029-10-02"
+tasks:
+  - id: disparador
+    type: io.kestra.plugin.core.http.Request
+    uri: http://reentreno:8093/disparador
+    method: POST
+    contentType: application/json
+    timeout: PT4M
+    options:
+      timeout: {connectTimeout: PT5S, readIdleTimeout: PT3M}
+    body: >-
+      {"ejecucion":"{{ execution.id }}","origen":{{ inputs.origen | toJson }},"corte":{{ inputs.corte_ajuste | toJson }}}
+  - id: ajustar
+    type: io.kestra.plugin.core.http.Request
+    runIf: "{{ fromJson(outputs.disparador.body).elegible }}"
+    uri: http://reentreno:8093/ajustar
+    method: POST
+    contentType: application/json
+    timeout: PT4M
+    options:
+      timeout: {connectTimeout: PT5S, readIdleTimeout: PT3M}
+    body: >-
+      {"ejecucion":"{{ execution.id }}","origen":{{ inputs.origen | toJson }},"corte":{{ inputs.corte_ajuste | toJson }}}
+  - id: comparar
+    type: io.kestra.plugin.core.http.Request
+    runIf: "{{ fromJson(outputs.disparador.body).elegible }}"
+    uri: http://reentreno:8093/evaluar
+    method: POST
+    contentType: application/json
+    timeout: PT5M
+    options:
+      timeout: {connectTimeout: PT5S, readIdleTimeout: PT4M}
+    body: >-
+      {"ejecucion":"{{ execution.id }}","corte":{{ inputs.corte_evaluacion | toJson }}}
+  - id: aprobacion_humana
+    type: io.kestra.plugin.core.flow.Pause
+    runIf: "{{ fromJson(outputs.disparador.body).elegible }}"
+    onResume:
+      - id: aprobada
+        type: BOOL
+        required: true
+      - id: motivo
+        type: STRING
+        required: true
+  - id: registrar_decision
+    type: io.kestra.plugin.core.http.Request
+    runIf: "{{ fromJson(outputs.disparador.body).elegible }}"
+    uri: http://reentreno:8093/decidir
+    method: POST
+    contentType: application/json
+    body: >-
+      {"ejecucion":"{{ execution.id }}","aprobada":{{ outputs.aprobacion_humana.onResume.aprobada | toJson }},"motivo":{{ outputs.aprobacion_humana.onResume.motivo | toJson }},"por":{{ outputs.aprobacion_humana.resumed.by | toJson }}}
+triggers:
+  - id: revision_mensual
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "15 3 1 * *"
+    timezone: UTC
+    recoverMissedSchedules: NONE
+    disabled: true
+    inputs:
+      origen: calendario
+  - id: demostracion_acotada
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "* * * * *"
+    timezone: UTC
+    recoverMissedSchedules: NONE
+    lateMaximumDelay: PT1M
+    when: "{{ false }}"
+    disabled: true
+    inputs:
+      origen: calendario
