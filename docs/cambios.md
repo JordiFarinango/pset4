@@ -86,3 +86,9 @@ La Fase 3.3 conserva las 33 corridas anteriores, registra los SHA efectivos y de
 - FastAPI valida las ocho features y carga el champion auténtico desde MLflow. La recomendación individual y la priorización semanal se probaron como comportamientos distintos. [Informe](fase_4_1.md).
 - El esquema académico guarda predicciones por UUID con escritura serializada. Tres solicitudes concurrentes y el reintento conservaron una sola fila en Snowflake. También se releyó una predicción de respaldo. [Concurrencia y relectura](evidencia/fase_4_1/api-persistencia.json).
 - Se verificaron el ciclo v1 → v2 → v1 sin reconstrucción durante la prueba, el respaldo automático y manual, los aliases originales y los seis servicios saludables. Pasaron 14 pruebas Linux. CI y CD quedan pendientes de ejecución remota. [Rollback](evidencia/fase_4_1/aliases-y-respaldo.json) · [Pytest](evidencia/fase_4_1/pytest-linux.xml).
+
+## Fase 4.2 · Simulación académica de producción
+
+- Se congelaron ocho lotes semanales de 2027, con 384 claves distintas de entrenamiento y evaluación. El lote 08 incorpora los cambios de área y oportunidades de pago predeclarados. [Manifiesto](evidencia/fase_4_2/manifiesto.json).
+- Kestra completó la ejecución y su repetición. El lote inicial recuperó una pérdida de respuesta posterior al COMMIT. Snowflake conservó claves, huellas y ledger. Se confirmaron 384 targets diferidos y el bloqueo anticipado. [Idempotencia](evidencia/fase_4_2/idempotencia.json) · [Maduración](evidencia/fase_4_2/maduracion.json).
+- Al cupo del 10 %, el champion redujo 2,71 % el costo frente a la regla sobre la población simulada. Se conservaron aliases, exportación, notebook y serie para monitoreo. [Informe](fase_4_2.md) · [Predicciones CSV](predicciones.csv).

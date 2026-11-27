@@ -1,0 +1,42 @@
+id: produccion_lotes
+namespace: pset4.sintetico
+description: Simulación académica semanal con batch de inferencia y relectura de Snowflake.
+concurrency:
+  limit: 1
+  behavior: QUEUE
+inputs:
+  - id: lotes
+    type: ARRAY
+    itemType: STRING
+    defaults: ["2027-s01", "2027-s02", "2027-s03", "2027-s04", "2027-s05", "2027-s06", "2027-s07", "2027-s08"]
+  - id: prueba_retry
+    type: BOOL
+    defaults: false
+tasks:
+  - id: lotes_secuenciales
+    type: io.kestra.plugin.core.flow.Loop
+    values: "{{ inputs.lotes | toJson }}"
+    concurrencyLimit: 1
+    transmitFailed: true
+    breakWhen: "{{ iteration.state == 'FAILED' }}"
+    tasks:
+      - id: puntuar_lote
+        type: io.kestra.plugin.core.http.Request
+        uri: http://produccion-lotes:8091/puntuar
+        method: POST
+        timeout: PT4M
+        contentType: application/json
+        options:
+          followRedirects: false
+          retryOnStatusCodes: "[]"
+          retry:
+            type: constant
+            maxAttempts: 1
+            interval: PT1S
+          timeout: {connectTimeout: PT5S, readIdleTimeout: PT3M}
+        retry:
+          type: constant
+          maxAttempts: 2
+          interval: PT10S
+        body: >-
+          {"lote":{{ item.value | toJson }},"ejecucion":"{{ execution.id }}","prueba_retry":{{ inputs.prueba_retry | toJson }}}
