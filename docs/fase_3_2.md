@@ -4,6 +4,42 @@ La comparación utiliza el snapshot autenticado de `PSET4_SINTETICO.OBT.OBT_PRED
 
 La corrección visual del cuarto hallazgo imprime una frase y preserva su contenido estadístico. La evidencia de la Fase 3.1 permanece separada de las nuevas ejecuciones. Las capturas de las fases 2.3 y 2.4 fueron tomadas y revisadas externamente según confirmó el usuario. Queda incorporarlas al paquete final junto con las demás evidencias aprobadas.
 
+## Resultado verificado el 26 de noviembre de 2026
+
+**21 folds completos**, 7 agregadores y **38.570 predicciones OOF** sobre 5.510 obligaciones por candidato. El CSV consultado a la API contiene **28 runs `FINISHED` y 5 `FAILED`**. El SHA de los 28 runs completos es `38dfa2b134732ae84f2cee5096055e5b5a7ae067`. Los cinco fallos iniciales conservan `63cb62e4411d18034687d31645df086144b83ccf`. La verificación posterior al ajuste encontró el árbol limpio y comprobó las firmas y ejemplos de los 21 modelos registrados como artefactos. El registro independiente quedó sin versiones ni aliases. [CSV de MLflow](corridas.csv) · [Verificación de folds, SHA y artefactos](evidencia/fase_3_2/verificacion-final.json) · [Notebook ejecutado](../notebooks/03_baseline_candidatos.ipynb).
+
+| Candidato | ROC-AUC train | ROC-AUC CV ± DE | AP CV | Brecha AUC | Ajuste medio (s) | Inferencia media (ms/fila) |
+|---|---:|---:|---:|---:|---:|---:|
+| Logística | 0,57507 | **0,57046 ± 0,00226** | 0,62876 | 0,00461 | 0,063 | 0,030 |
+| SVC | 0,65729 | 0,55415 ± 0,01561 | 0,60957 | 0,10314 | 1,564 | 0,970 |
+| HistGradientBoosting | 0,88381 | 0,54236 ± 0,02086 | 0,60119 | 0,34145 | 0,276 | 0,034 |
+| MLP | 0,71238 | 0,53445 ± 0,01380 | 0,59559 | 0,17793 | 2,814 | 0,030 |
+| Random forest | 1,00000 | 0,51868 ± 0,00738 | 0,57898 | 0,48132 | 0,716 | 0,054 |
+| Regla académica | 0,52219 | 0,51838 ± 0,02691 | 0,58406 | 0,00381 | 0,058 | 0,031 |
+| Dummy prior | 0,50000 | 0,50000 ± 0,00000 | 0,56440 | 0,00000 | 0,057 | 0,025 |
+
+La logística lideró el ranking técnico provisional. Random forest obtuvo AUC 1,00 en train y una brecha de 0,48132. HistGradientBoosting también mostró una brecha amplia. MLP llegó a su límite predeterminado de 200 iteraciones sin converger en los tres folds. Los 21 ajustes conservaron el aviso de inferencia de firma sobre el campo entero. El plazo de emisión es no nulo en el contrato y en el snapshot. Se mantuvieron los márgenes de SVC como scores de ordenamiento. La tabla completa incluye medias, desviaciones estándar muestrales y métricas de entrenamiento y validación. [Resumen completo](evidencia/fase_3_2/cv-20261127T010417891562Z/comparacion.csv) · [Métricas por fold](evidencia/fase_3_2/cv-20261127T010417891562Z/folds.csv) · [Predicciones OOF](evidencia/fase_3_2/cv-20261127T010417891562Z/predicciones-oof.csv) · [Versiones y avisos](evidencia/fase_3_2/entorno.json).
+
+### Utilidad bajo cupo
+
+Se evaluaron las mismas 5.510 claves OOF, con 3.108 positivas. La columna de mejora observada compara el modelo con menor costo y la regla académica al mismo cupo. El piso ideal se calcula semana a semana y usa etiquetas retrospectivas solo para mostrar el límite matemático.
+
+| Cupo semanal | Contactos máximos | Costo regla | Piso ideal | Reducción máxima | ¿Posible la meta del 10 %? | Mejor modelo observado | Reducción observada |
+|---|---:|---:|---:|---:|---|---|---:|
+| 5 % | 198 | 1,64537 | 1,58439 | 3,71 % | No | HistGradientBoosting | 0,79 % |
+| **10 % principal** | **482** | **1,57495** | **1,42976** | **9,22 %** | **No** | Logística | **1,01 %** |
+| 20 % | 1.047 | 1,44737 | 1,12214 | 22,47 % | Sí | Logística | 2,96 % |
+
+Al 10 %, logística redujo el costo a 1,55898 y obtuvo 304 aciertos, 178 FP y 2.804 FN. La política por importe costó 1,57568 y la opción sin recordatorios 1,69220. Con 5 % o 10 %, ni una política con predicciones perfectas alcanzaría la meta en estas ventanas. Con 20 % la meta es viable en teoría y los candidatos quedaron por debajo de ella. Se conserva como principal el cupo del 10 % fijado antes de puntuar. Estos resultados OOF describen la comparación exploratoria sobre datos sintéticos. [Utilidad agregada](evidencia/fase_3_2/cv-20261127T010417891562Z/utilidad.csv) · [Utilidad semanal](evidencia/fase_3_2/cv-20261127T010417891562Z/utilidad-semanal.csv).
+
+### Recursos, incidencias y revisiones locales
+
+- La primera lectura de memoria disponible mostró 2,94 GiB y se pospusieron los ajustes. La primera ejecución del preflight también requirió convertir la ruta del disco a texto para `psutil` en Windows. El reintento guardó 5,79 GiB disponibles, 6 núcleos físicos, 12 hilos, 4.096 MiB de VRAM de los que 3.753 estaban libres, y los cinco servicios saludables. Durante los ajustes completos el mínimo de RAM disponible fue 6,00 GiB y el máximo RSS del árbol de un worker fue 477,2 MiB. Kestra alcanzó 81,61 % como máximo entre los preflights guardados. [Preflight tras liberar RAM](evidencia/fase_3_2/preflight-20261127T005551133416Z.json).
+- El smoke de MLflow guardó su primera corrida, pero la consola de Windows no pudo imprimir los caracteres de la URL de tracking. Modo UTF-8 permitió recuperar el mismo ID `020183f6fda14b87a5db51702c92ea16` y verificarlo después del reinicio del servicio aislado. [Prueba de persistencia](evidencia/fase_3_2/mlflow.json).
+- Los tres folds Dummy del primer commit completaron el cálculo local y fallaron al registrar el artefacto. Se conservaron como `FAILED`, junto con los padres Dummy y regla académica del lote interrumpido. El intento corregido usa la lista de tipos comprobados de cada pipeline propio. [Estados del lote inicial](evidencia/fase_3_2/cv-20261127T010205382761Z/resultado.json).
+- El primer commit incluyó 112 blobs cotejados byte a byte con la auditoría. La corrección del serializador pasó la auditoría de nuevo y se guardó en un segundo commit local. El notebook ejecutado y el cierre documental quedaron como cambios posteriores al SHA usado en los fits. `origin` permanece configurado y no hubo `push`. [Auditoría](evidencia/fase_3_2/auditoria-git.json) · [SHA inicial](evidencia/fase_3_2/git-inicial.json) · [SHA del lote completo](evidencia/fase_3_2/git.json).
+- El cuarto hallazgo de EDA se reejecutó con un kernel limpio y se comparó con el JSON original. La frase coincidió y los demás datos quedaron idénticos. El notebook de features, los recibos originales y el snapshot de Snowflake se conservaron. [Consolidación de la Fase 3.1](evidencia/fase_3_2/consolidacion-3-1.json) · [Ejecución de EDA corregida](evidencia/fase_3_2/eda-corregido/ejecucion-notebooks.json).
+
 ## Versionado y prueba de infraestructura
 
 El proyecto raíz `pset_4` tiene Git independiente, rama `main` y `origin` en `https://github.com/JordiFarinango/pset4.git`. Antes de entrenar, `infra/auditar_git.py` inspecciona el inventario de archivos elegibles, configuraciones, JSON, notebooks con salidas y formatos de credenciales. Los Parquet aprobados se verifican por huella y corresponderán a la población sintética. Los ZIP históricos se inventarían y se conservan fuera del índice. Solamente se incluyen artefactos revisados de la Fase 3.1. Las evidencias históricas pendientes de selección, las salidas nuevas, secretos, entornos, DB, modelos y caches permanecen en rutas excluidas. La auditoría requiere revisar cualquier alerta antes de crear el commit. El ejecutor exige que `HEAD` sea un commit auténtico con checkout limpio y que la extracción de Snowflake esté versionada. MLflow recibe el SHA, el digest del árbol de código y las huellas analíticas. La publicación remota queda para una decisión posterior del usuario.
@@ -12,7 +48,7 @@ MLflow 3.18.0 se ejecuta desde `docker-compose.mlflow.yml` con imagen fijada por
 
 ## Comparación predeclarada
 
-Dummy prior y regla de negocio se comparan con logística, RF, HistGradientBoosting, MLP y SVC. Los constructores convencionales conservan los defaults de scikit-learn 1.7.2. La única excepción, donde el parámetro existe, es `random_state` con semillas 20261117–20261119. SVC mantiene `probability=False`; se usa el margen para AUC y AP y su decisión nativa para las métricas de clase. La regla de negocio conserva la sigmoide de importe estandarizado y seno del mes, umbral 0,50. La política por importe se evalúa como política operativa sobre las mismas emisiones OOF. Los siete candidatos usan el mismo preprocesamiento del train del fold, con salida densa para los estimadores que la requieren.
+Dummy prior y regla de negocio se comparan con logística, RF, HistGradientBoosting, MLP y SVC. Los constructores convencionales conservan los defaults de scikit-learn 1.7.2. La única excepción, donde el parámetro existe, es `random_state` con semillas 20261117–20261119. SVC mantiene `probability=False` y usa el margen para AUC y AP, y su decisión nativa para las métricas de clase. La regla de negocio conserva la sigmoide de importe estandarizado y seno del mes, umbral 0,50. La política por importe se evalúa como política operativa sobre las mismas emisiones OOF. Los siete candidatos usan el mismo preprocesamiento del train del fold, con salida densa para los estimadores que la requieren.
 
 El supervisor exige al menos 5 GiB disponibles, 10 GiB de disco y servicios saludables antes de cada ajuste. Ejecuta un worker y dos hilos nativos. Mide el árbol del worker, reserva 2,5 GiB al host y detiene el worker propio si supera 3 GiB de memoria o su tiempo máximo. Revisa salud y presión de Docker mientras corre. Un preflight que no pasa impide disparar un fit. Los intentos, fallos y advertencias se conservan.
 
@@ -23,6 +59,8 @@ El cupo primario es **10 % semanal**, con sensibilidad **5 % y 20 %**. La semana
 ## Recursos para TabPFN y prompting futuro
 
 El checkpoint histórico `tabpfn-v2-classifier-finetuned-zk73skhh.ckpt` pesa 29.009.539 bytes y tiene SHA-256 `cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49`. El intento histórico usó TabPFN 10.2.0 y Torch 2.15.0 en CPU, un estimador y `fit_with_cache`. Un fold de 3.513/2.000 terminó con 37,2 s de ajuste y el siguiente agotó el margen de memoria con 5.487 filas de train. El soporte no se deduce del tamaño del archivo. Los pesos V2 usan Prior Labs License 1.1 con atribución adicional. Verificar compatibilidad de los 7.514 registros del fold mayor, licencia, versión, SHA y memoria antes de reutilizar pesos. [Proyecto TabPFN](https://github.com/PriorLabs/TabPFN) · [Licencia de los pesos V2](https://huggingface.co/Prior-Labs/TabPFN-v2-clf/blob/main/LICENSE.txt).
+
+El código de la instalación histórica declara hasta 10.000 ejemplos para V2 y aplica un límite predeterminado de 1.000 en CPU. En esa misma versión del paquete las variantes V3 tienen un límite predeterminado de 5.000 en CPU. `allow_cpu_large_dataset` existe como excepción y sus efectos deben evaluarse bajo un presupuesto medido. Para V2, usar GPU en laboratorio evita basar el ensayo principal en esa excepción local.
 
 Para completar los tres folds, priorizar un host de laboratorio autorizado, con un presupuesto inicial de ≥16 GiB RAM libres o GPU compatible con ≥8–12 GiB de VRAM como estimación previa a medir. Confirmar que la variante soporta el conjunto completo, probar `low_memory` cuando esté disponible, un worker, lotes de predicción de 64, medir RSS/VRAM y fijar presupuesto por fold según un ensayo de recursos con la cohorte de train completa. La GTX 1650 local tiene 4 GiB. El intento previo y la capacidad actual justifican priorizar el laboratorio. Una variante de pesos, dispositivo o modo de inferencia distinta constituye una configuración nueva y requiere los tres folds de nuevo. Los presupuestos son referencias para preflight, sin garantía de que todos los casos quepan.
 

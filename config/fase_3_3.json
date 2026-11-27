@@ -1,0 +1,41 @@
+{
+  "panel": {"por_fold": 40, "semilla": 20261117, "estrato": "mes UTC", "seleccion": "proporcional por restos mayores y SHA256 de la clave, sin etiquetas"},
+  "llm": {
+    "repositorio": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+    "revision": "593b5a2e04c8f3e4ee880263f93e0bd2901ad47f",
+    "archivo": "smollm2-360m-instruct-q8_0.gguf",
+    "bytes": 386404992,
+    "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+    "licencia": "Apache-2.0",
+    "motor": "llama.cpp b12800 (47d6192fc), Windows x86_64 CPU, MIT",
+    "motor_zip_sha256": "cb3252655b22d749544613a4b99ea17704137b22b8b4c072b620e69dc6bab16d",
+    "motor_exe_sha256": "ca48cb1fd95eaee521e76deda48f4cc71ae289ce16fdb31c97219e901d67753a",
+    "cpu_hilos": 2,
+    "contexto": 2048,
+    "tokens_salida_max": 32,
+    "temperatura": 0,
+    "top_p": 1,
+    "ejemplos_por_clase": 4,
+    "ensayo_train_por_fold": 10,
+    "reintentos_formato": 1,
+    "presupuesto_cv_completa_seg": 1200,
+    "memoria_inicio_gib": 5
+  },
+  "tabpfn": {
+    "version": "10.2.0",
+    "torch": "2.15.0+cpu",
+    "archivo": "tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+    "sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
+    "licencia": "Prior Labs License 1.1",
+    "device": "cpu",
+    "fit_mode": "low_memory",
+    "memory_saving_mode": true,
+    "n_estimators": 1,
+    "n_preprocessing_jobs": 1,
+    "cpu_hilos": 2,
+    "lote_prediccion": 64,
+    "memoria_inicio_gib": 6,
+    "tiempo_max_seg_fold": 900
+  },
+  "supervision": {"rss_max_gib": 3, "reserva_host_gib": 3, "muestra_seg": 1, "docker_muestra_seg": 30}
+}

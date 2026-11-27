@@ -1,4 +1,5 @@
 """Revisa los archivos elegibles para el primer commit; reporta hallazgos sin secretos."""
+from argparse import ArgumentParser
 from base64 import b64decode
 from hashlib import sha256
 from io import BytesIO
@@ -74,6 +75,11 @@ def approve(path):
 
 
 def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--salida", type=Path, default=OUTPUT / "auditoria-git.json")
+    target = parser.parse_args().salida.resolve()
+    if not target.is_relative_to(ROOT):
+        parser.error("el recibo debe quedar dentro de pset_4")
     candidates = {line.decode("utf-8") for line in git("ls-files", "-c", "-o", "--exclude-standard", "-z").split(b"\0") if line}
     approved, findings = [], []
     for name in sorted(candidates):
@@ -88,10 +94,9 @@ def main():
         with ZipFile(path) as archive:
             excluded_zips.append({"archivo": path.relative_to(ROOT).as_posix(), "entradas": len(archive.infolist()),
                                   "sha256": sha256(path.read_bytes()).hexdigest(), "versionado": False})
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    (OUTPUT / "auditoria-git.json").write_text(json.dumps({"aprobados": approved, "hallazgos": findings,
-                                                            "zip_historicos_excluidos": excluded_zips}, indent=2) + "\n",
-                                                encoding="utf-8")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps({"aprobados": approved, "hallazgos": findings,
+                                  "zip_historicos_excluidos": excluded_zips}, indent=2) + "\n", encoding="utf-8")
     print(f"Candidatos {len(candidates)} · aprobados {len(approved)} · alertas {len(findings)}")
     for item in findings:
         print(f"{item['archivo']}: {item['motivo']}")
