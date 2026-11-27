@@ -1,0 +1,78 @@
+{
+  "id": "reentreno-v1-2028-2029",
+  "seed": 81475139,
+  "generator": "mc-eventos-v1",
+  "years": [
+    2028,
+    2029
+  ],
+  "per_year": 2600,
+  "observation_end": "2030-12-31",
+  "drift": {
+    "area_log_mean": 5.55,
+    "arrival_scale_days": 92
+  },
+  "training": [
+    [
+      "2028-t1",
+      "2028-01-01",
+      "2028-04-01",
+      "2028-07-01"
+    ],
+    [
+      "2028-t2",
+      "2028-04-01",
+      "2028-07-01",
+      "2028-10-01"
+    ],
+    [
+      "2028-t3",
+      "2028-07-01",
+      "2028-10-01",
+      "2028-12-31"
+    ],
+    [
+      "2028-t4",
+      "2028-10-01",
+      "2029-01-01",
+      "2029-04-02"
+    ]
+  ],
+  "rows_per_training_lot": 400,
+  "fit_cut": "2029-04-02",
+  "evaluation": {
+    "lot": "2029-t2",
+    "start": "2029-04-02",
+    "end": "2029-07-02",
+    "mature": "2029-10-02",
+    "rows": 400
+  },
+  "selection": "orden de OBLIGACION_ID, sin usar target",
+  "base": {
+    "champion": "1",
+    "challenger": "2",
+    "run_id": "460a2ac4d2a84f6bae55cce0639177dc",
+    "probability_threshold": 0.54
+  },
+  "calendar": {
+    "timezone": "UTC",
+    "cron": "15 3 1 * *",
+    "cut": "2029-04-02",
+    "regular_disabled": true,
+    "recoverMissedSchedules": "NONE"
+  },
+  "promotion": {
+    "cost_min_gain": 0.05,
+    "upper_cost_difference_exclusive": 0,
+    "auc_noninferiority_floor": 0.02,
+    "sd_multiplier": 2,
+    "bootstrap": {
+      "seed": 87344073,
+      "replicates": 1600,
+      "block_weeks": 4,
+      "confidence": 0.95,
+      "min_weeks": 8
+    },
+    "human_required": true
+  }
+}
