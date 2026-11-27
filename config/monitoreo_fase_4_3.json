@@ -1,0 +1,67 @@
+{
+  "id": "monitoreo-v1",
+  "reference": "9510 obligaciones de desarrollo del champion v1",
+  "psi": {
+    "quantiles": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "smoothing": 0.5,
+    "watch": 0.1,
+    "alarm": 0.25
+  },
+  "tests": {
+    "alpha": 0.05,
+    "min_lot": 30,
+    "min_nonmissing": 25,
+    "resamples": 2999,
+    "seed": 873701,
+    "correction": "Holm por ocho features de cada lote"
+  },
+  "auc": {
+    "confidence": 0.95,
+    "resamples": 1200,
+    "seed": 583021,
+    "min_class": 10,
+    "sd_multiple": 2
+  },
+  "operations": {
+    "unexpected_http_5xx": 1,
+    "http_4xx": 1,
+    "batch_p95_ms": 500,
+    "min_timings": 5
+  },
+  "business": {
+    "capacity": 10,
+    "fp": 1,
+    "fn": 3,
+    "cost_gap": 0.05
+  },
+  "retrain": {
+    "consecutive": 2,
+    "condition": "etiquetas maduras + IC95% superior de ROC-AUC menor que media CV - 2 DE + costo supera a la regla por al menos 0.05",
+    "dispatch": "revisión humana posterior, sin ejecución automática"
+  },
+  "recipients": {
+    "data": "Responsable de datos académico",
+    "operations": "Operación técnica del PSet",
+    "model": "Responsable de modelo académico"
+  },
+  "known_controlled_http_failure": {
+    "lot": "2027-s01",
+    "status": 503,
+    "marker": "PRUEBA_CORTE_POST_COMMIT"
+  },
+  "required_lots": [
+    "2027-s01",
+    "2027-s02",
+    "2027-s03",
+    "2027-s04",
+    "2027-s05",
+    "2027-s06",
+    "2027-s07",
+    "2027-s08"
+  ]
+}
