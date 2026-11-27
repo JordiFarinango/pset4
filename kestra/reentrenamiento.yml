@@ -60,12 +60,16 @@ tasks:
         required: true
   - id: registrar_decision
     type: io.kestra.plugin.core.http.Request
-    runIf: "{{ fromJson(outputs.disparador.body).elegible }}"
+    runIf: "{{ (execution.originalId ?? execution.id) != execution.id or (outputs.aprobacion_humana.onResume ?? null) is not null }}"
     uri: http://reentreno:8093/decidir
     method: POST
     contentType: application/json
     body: >-
-      {"ejecucion":"{{ execution.id }}","aprobada":{{ outputs.aprobacion_humana.onResume.aprobada | toJson }},"motivo":{{ outputs.aprobacion_humana.onResume.motivo | toJson }},"por":{{ outputs.aprobacion_humana.resumed.by | toJson }}}
+      {% if (execution.originalId ?? execution.id) != execution.id %}
+      {"ejecucion":"{{ execution.id }}","ejecucion_original":{{ execution.originalId | toJson }}}
+      {% else %}
+      {"ejecucion":"{{ execution.id }}","aprobada":{{ outputs.aprobacion_humana.onResume.aprobada | toJson }},"motivo":{{ outputs.aprobacion_humana.onResume.motivo | toJson }},"por":{{ (outputs.aprobacion_humana.resumed.by ?? null) | toJson }},"reanudada_en":{{ outputs.aprobacion_humana.resumed.on | toJson }}}
+      {% endif %}
 triggers:
   - id: revision_mensual
     type: io.kestra.plugin.core.trigger.Schedule

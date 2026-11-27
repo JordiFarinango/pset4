@@ -30,7 +30,7 @@ MLflow registró el run `de3aa0da2346495e8c6f39d942dab12d` con `fase=reentrenami
 | Verdaderos positivos | 23 | 21 |
 | FP / FN | 10 / 248 | 12 / 250 |
 
-La regla académica tuvo costo 1,905. En 13 semanas, la diferencia de costo v3 menos v1 fue **+0,020** por obligación, con IC95 % [−0,0611, +0,0990]. La diferencia de AUC tuvo IC95 % [−0,0818, +0,0031], cuyo límite inferior incumple el margen de −0,02. El challenger registró un Brier menor y **no cumple el criterio de promoción**. La ejecución `743L6YAKnh9egIlAvjf43l` queda a la espera de un valor humano de aprobación y un motivo. FastAPI conserva v1. [Recibo de comparación](evidencia/fase_4_4/calendario-comparar.json) · [Relectura de eventos y lotes](evidencia/fase_4_4/snowflake-calendario.json).
+La regla académica tuvo costo 1,905. En 13 semanas, la diferencia de costo v3 menos v1 fue **+0,020** por obligación, con IC95 % [−0,0611, +0,0990]. La diferencia de AUC tuvo IC95 % [−0,0818, +0,0031], cuyo límite inferior incumple el margen de −0,02. El challenger registró un Brier menor y **no cumple el criterio de promoción**. La decisión humana se registró como rechazo en la recuperación descrita abajo. FastAPI conserva v1. [Recibo de comparación](evidencia/fase_4_4/calendario-comparar.json) · [Relectura de eventos y lotes](evidencia/fase_4_4/snowflake-calendario.json).
 
 ## Exportaciones, tablero y controles
 
@@ -38,7 +38,7 @@ Los CSV acumulados preservan los valores anteriores. Sus versiones originales se
 
 [Reentrenamientos](reentrenamientos.csv) · [Corridas](corridas.csv) · [Predicciones](predicciones.csv) · [Monitoreo](monitoreo.csv) · [Alertas](alertas.csv).
 
-## Capturas y pendiente humano
+## Capturas
 
 | N.º | Captura |
 |---:|---|
@@ -48,6 +48,12 @@ Los CSV acumulados preservan los valores anteriores. Sus versiones originales se
 | 65 | Comparación del hold-out, intervalos de costo y AUC y criterio congelado. |
 | 66 | Tablero · cuatro lotes de vigilancia y comparación pendiente de aprobación. |
 | 67 | Snowsight · eventos, huellas y lotes del esquema nuevo. |
-| 68 | Decisión humana y champion efectivo después de reanudar, pendiente. |
+| 68 | Decisión humana persistida, continuación exitosa y champion efectivo v1. |
 
-Para registrar la decisión, abrir [Kestra local](http://127.0.0.1:8085), buscar `743L6YAKnh9egIlAvjf43l` y completar `aprobada` y `motivo` en **Resume**. La ejecución queda pausada al cierre de esta entrega.
+## Cierre de la decisión humana
+
+La pausa original de `743L6YAKnh9egIlAvjf43l` devolvió `aprobada=false`, el motivo escrito por el usuario y la hora de reanudación registrada por Kestra. La salida carecía de `resumed.by`. Por ello, la identidad se guardó como `null`. [Salida auténtica de la pausa](evidencia/fase_4_4/salida-pausa-real.json).
+
+El intento original quedó en `FAILED` por la referencia obligatoria a `by`. La revisión 4 evidenció que una continuación sobre otra revisión tampoco expone el cuerpo anterior de `disparador` en las expresiones de la tarea. La revisión 5 recuperó la salida de la pausa original mediante su identificador, con evidencia obtenida por la API autenticada de Kestra. La continuación `6CHVqnepPCn0Coy5zzNDWm` terminó en `SUCCESS`. Solo se recuperó `registrar_decision`. Los estados, tiempos e intentos de las cuatro tareas previas coincidieron. [Evidencia de revisión 4](evidencia/fase_4_4/logs-recuperacion-revision4.json) · [Continuación](evidencia/fase_4_4/kestra-recuperacion-decision-final.json) · [Reinicio en otra revisión](https://kestra.io/blueprints/kestra-incident-fix-forward-replay).
+
+Snowflake confirmó un evento `RECHAZADO` con el motivo original, sin cambios en los seis eventos anteriores ni en los cinco lotes nuevos. MLflow conserva las versiones v1, v2 y v3 y registró la decisión en el run existente. Los aliases siguen en `champion=1` y `challenger=3`. FastAPI respondió con v1. [Relectura Snowflake](evidencia/fase_4_4/snowflake-decision.json) · [Verificación de cierre](evidencia/fase_4_4/cierre-rechazo.json) · [CSV actualizado](reentrenamientos.csv).

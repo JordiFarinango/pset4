@@ -45,6 +45,8 @@ class Request(BaseModel):
     aprobada: bool | None=None
     motivo: str | None=None
     por: str | None=None
+    reanudada_en: str | None=None
+    ejecucion_original: str | None=None
 
 
 def digest(p):
@@ -260,8 +262,18 @@ def evaluate(cur,req,plan,manifest):
 def decision(cur,req,plan):
     cycle=plan["id"]
     events=read(cur,"eventos",cycle)
-    require(req.aprobada is not None and req.motivo and req.motivo.strip() and req.por,"DECISION_HUMANA_INCOMPLETA")
-    require("comparacion" in events and events["comparacion"]["ejecucion"]==req.ejecucion,"EJECUCION_DECISION_INVALIDA")
+    original = req.ejecucion_original or req.ejecucion
+    if original != req.ejecucion:
+        require(re.fullmatch("[A-Za-z0-9]{8,50}",original) is not None and req.aprobada is None,
+                "RECUPERACION_INVALIDA")
+        snapshot = load(STATE/f"pausa-{original}.json")
+        require(snapshot["ejecucion"]==original and snapshot["salida"]["onResume"]["aprobada"] is False,
+                "RECUPERACION_SOLO_RECHAZO")
+        pause=snapshot["salida"]
+        req=req.model_copy(update={"aprobada":False,"motivo":pause["onResume"]["motivo"],
+                                   "por":pause["resumed"].get("by"),"reanudada_en":pause["resumed"]["on"]})
+    require(req.aprobada is not None and req.motivo and req.motivo.strip() and req.reanudada_en,"DECISION_HUMANA_INCOMPLETA")
+    require("comparacion" in events and events["comparacion"]["ejecucion"]==original,"EJECUCION_DECISION_INVALIDA")
     report=events["comparacion"]["datos"]
     trk=tracker()
     champion=trk.get_model_version_by_alias(REGISTRY,"champion")
@@ -269,6 +281,7 @@ def decision(cur,req,plan):
     resolution="RECHAZADO" if not req.aprobada else "APROBADO_SIN_PROMOCION_POR_CRITERIO"
     require(not (req.aprobada and report["elegible"]),"GATE_FASTAPI_REQUIERE_HABILITACION_PREVIA")
     result={"estado":resolution,"aprobada":req.aprobada,"motivo":req.motivo.strip(),"por":req.por,
+            "reanudada_en":req.reanudada_en,"ejecucion_original":original,
             "champion_version":champion.version,"challenger_version":report["challenger_version"],
             "run_id":report["run_id"],"promocion_efectiva":False}
     save(cur,cycle,"decision",req.ejecucion,result)

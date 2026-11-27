@@ -104,3 +104,5 @@ La Fase 3.3 conserva las 33 corridas anteriores, registra los SHA efectivos y de
 - Se congeló la población de 2028–2029 y el criterio de promoción antes de generar. El disparador por desempeño cerró sin ajuste pese a deriva persistente. [Protocolo y ejecución](fase_4_4.md).
 - Kestra ejecutó el calendario real, reajustó la logística con 1.600 etiquetas maduras y comparó v1 y v3 en las mismas 400 obligaciones reservadas. La diferencia de costo fue +0,020 para v3 y el candidato incumplió el criterio de promoción. [Comparación](evidencia/fase_4_4/calendario-comparar.json).
 - MLflow conserva v1 como champion y v3 como challenger. El flujo queda en `PAUSED` para decisión humana. Se actualizaron el tablero y los CSV con trazabilidad y preservación del inventario previo. [Reentrenamientos](reentrenamientos.csv) · [Pausa](evidencia/fase_4_4/kestra-calendario.json).
+
+- El rechazo humano se recuperó en Kestra ejecutando únicamente el registro pendiente. Snowflake y MLflow confirman el rechazo original, con identidad ausente en la salida de la pausa. FastAPI conserva champion v1 y v3 sigue como challenger. [Cierre](evidencia/fase_4_4/cierre-rechazo.json).
