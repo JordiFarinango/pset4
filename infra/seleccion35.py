@@ -160,6 +160,7 @@ def train():
                 oof = oof.merge(previous.rename(columns={"score": name}), on=["fold", "lote", "obligacion", "target"],
                                 validate="one_to_one")
             require(len(oof) == 5510, "OOF_BASELINE")
+            oof["importe"] = oof["importe"].astype(float)
             util, _ = evaluate_capacity(oof, [*MODELS, "svc_margen", *BASELINES, "importe"])
             util.to_csv(prep / "utilidad.csv", index=False)
             record(prep / "temporal.json", {"folds_externos": ancestry, "umbrales": fixed, "run_id": tracker_id,

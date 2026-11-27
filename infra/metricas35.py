@@ -142,6 +142,7 @@ def evaluate_reserved():
                                        "TOTAL_OBLIGACION_DECLARADO": "importe"})
     categories = pd.read_parquet(OUT / "emision-reservada.parquet")[["ZONA_SIMULADA", "USO_PREDIO", "CANAL_NOTIFICACION"]]
     data = pd.concat([data, categories], axis=1).assign(fold=0)
+    data["importe"] = data["importe"].astype(float)
     require(len(data) == 4000 and data.target.isin([0, 1]).all() and set(data.cohorte) == {2025, 2026}, "CONTRATO_EVALUACION")
     thresholds = {**trained["umbrales"], "dummy": .5, BUSINESS: .5}
     predicted = {name: measure(data.target, data[name], thresholds[name]) for name in (*MODELS, *BASELINES)}
