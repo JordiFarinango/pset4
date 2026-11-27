@@ -1,0 +1,30 @@
+{
+  "alcance": "prototipo_sintetico_con_revision_humana",
+  "operacion_real_habilitada": false,
+  "api": {
+    "umbral_individual": "fijado en desarrollo por versión",
+    "idempotencia": "Idempotency-Key UUID remitido por el cliente",
+    "cupo_en_peticion_individual": false
+  },
+  "batch_propuesto": {
+    "frecuencia": "diaria",
+    "revision": "semanal UTC",
+    "cupo_por_semana": 0.10,
+    "orden": "score descendente; SHA256(lote:obligacion) ascendente",
+    "entrada": ["lote", "obligacion", "emision_utc", "score", "version", "run_id", "git_sha"],
+    "fuente": "instantánea OBT y claves por obligación",
+    "versionado": "una versión y tipo de score por lote y semana"
+  },
+  "retirada_propuesta": [
+    {"senal": "contrato, huella o linaje inválido", "criterio": "un caso confirmado", "accion": "bloquear registro de ese lote y activar respaldo"},
+    {"senal": "servicio del modelo indisponible", "criterio": "tres sondas de un minuto consecutivas resuelven fallback automático", "accion": "activar respaldo manual y evaluar rollback"},
+    {"senal": "deterioro de utilidad con etiquetas maduras", "criterio": "costo al cupo del 10 % superior a la regla en dos ventanas semanales maduras consecutivas", "accion": "retirar champion operativo del prototipo y revisar datos"}
+  ],
+  "simulacion_futura": {"produccion": 2027, "deriva": 2028, "reentrenamiento": 2029, "implementado": false},
+  "monitoreo_futuro": {
+    "eventos": ["version", "respaldo", "tipo_score", "latencia_ms", "prediccion_utc", "linaje"],
+    "etiquetas": "maduración al día 91; unir por lote y obligación",
+    "revision": ["calidad y deriva por cohorte", "costo al 10 % frente a la regla", "segmentos y tamaño", "revisión humana"]
+  },
+  "reentrenamiento_futuro": {"gate": "etiquetas maduras, comparación independiente y aprobación humana", "promocion_automatica": false}
+}

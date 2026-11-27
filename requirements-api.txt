@@ -1,0 +1,9 @@
+-r requirements.txt
+fastapi==0.165.0
+pydantic==2.14.4
+uvicorn==0.54.0
+mlflow-skinny==3.18.0
+scikit-learn==1.7.2
+skops==0.16.0
+snowflake-connector-python==4.8.0
+psutil==7.2.2

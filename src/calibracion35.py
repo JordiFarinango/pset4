@@ -5,8 +5,10 @@ from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score, brier_score_loss, log_loss
 
-from src.analitica import TARGET
 from src.comparacion import candidate, metrics
+from src.pipeline import FEATURES
+
+TARGET = FEATURES.target
 
 
 class TemporalSVC(ClassifierMixin, BaseEstimator):

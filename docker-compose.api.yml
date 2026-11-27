@@ -1,0 +1,36 @@
+services:
+  api:
+    image: ${PSET4_API_IMAGE:-pset4-api:local}
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.api
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,nosuid,size=128m,mode=1777"]
+    environment:
+      PSET4_MLFLOW_URI: "${PSET4_MLFLOW_URI:-http://mlflow:5000}"
+      PSET4_PERSISTIR_SNOWFLAKE: "${PSET4_PERSISTIR_SNOWFLAKE:-0}"
+      PSET4_MODO_RESPALDO: "${PSET4_MODO_RESPALDO:-0}"
+    volumes:
+      - type: bind
+        source: "${PSET4_API_CONTROL:-./.runtime/fase_4_1/control}"
+        target: /control
+        read_only: true
+        bind: {create_host_path: false}
+    ports: ["127.0.0.1:${PSET4_API_PORT:-8000}:8000"]
+    depends_on:
+      mlflow: {condition: service_healthy}
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 80
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/salud', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}

@@ -1,0 +1,29 @@
+{
+  "origen": "models:/pset4-predial-urbano-modelo@champion",
+  "run_id": "460a2ac4d2a84f6bae55cce0639177dc",
+  "filas": 4000,
+  "delta_max": 0.0,
+  "metricas_fase_3_5": {
+    "roc_auc": 0.5780870298015781,
+    "average_precision": 0.6308824965819507,
+    "precision": 0.615686274509804,
+    "recall": 0.6855895196506551,
+    "f1": 0.6487603305785123,
+    "balanced_accuracy": 0.5562450522229884,
+    "brier": 0.24030152593115064,
+    "log_loss": 0.6735269257837783
+  },
+  "archivos": {
+    "evaluacion.parquet": "f04d3502c1c4ebeffdb60a5f0aed889ae42b00d15acd129d263353b176d0253d",
+    "modelo/conda.yaml": "50dd5f54f93bbcfc43c356405113870d1cdd63b767048ab0b6570c644c4b4292",
+    "modelo/input_example.json": "47e14c6ddae3f282047400ae414ecf8c45c8493d5877828b1937030dc9264fcd",
+    "modelo/MLmodel": "7173859195ff36319115728e764a92cce3335b9bdecd08a01b955da06285f4d1",
+    "modelo/model.skops": "a4134ab6b504b215befe18a6a41a1093576a2f768e3f0cdb5be7372e1a172e91",
+    "modelo/python_env.yaml": "b488a7bd88be580fb0c02f4b20e34ba94da97e56ec313a10b59f724180b31d5d",
+    "modelo/requirements.txt": "99e4d7c288b9f94f02cf075213c5fb3400789951e12dccc7477bd873136105ac",
+    "modelo/serving_input_example.json": "81cd681e5fa4a83d949f370cc3f13b8a47674b494698da5bf036eeef9458a369",
+    "muestra.json": "f47c12b2451db9a9b7b11731178e9dab4217183e1264c971983ed4068daa5136",
+    "regla.skops": "28bc81ad2dcfb3275aafbc72d78e444e39f0e72dec698088572bdef6f4f8a719",
+    "serving.json": "6c3d8d228e8d712947301154a85ee7a9ddad7f04b595d870ad50ab4a34b0d38d"
+  }
+}

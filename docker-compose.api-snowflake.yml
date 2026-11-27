@@ -1,0 +1,10 @@
+services:
+  api:
+    environment:
+      PSET4_PERSISTIR_SNOWFLAKE: "1"
+    volumes:
+      - type: bind
+        source: "${PSET4_SNOWFLAKE_DIR:?Configura el directorio autorizado de Snowflake}"
+        target: /run/pset4-snowflake
+        read_only: true
+        bind: {create_host_path: false}
