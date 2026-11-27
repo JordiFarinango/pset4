@@ -33,7 +33,7 @@
     "n_estimators": 1,
     "n_preprocessing_jobs": 1,
     "cpu_hilos": 2,
-    "lote_prediccion": 64,
+    "lote_prediccion": 512,
     "memoria_inicio_gib": 6,
     "tiempo_max_seg_fold": 900
   },
