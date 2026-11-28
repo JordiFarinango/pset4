@@ -40,6 +40,10 @@ Todos los comandos parten de la raíz. Mantener cerradas las escrituras de inges
 
 Para repetir el diagnóstico contra la lectura real de Snowflake de la Fase 2.4, usar `python -B -m tests.diagnosticar_calidad` con los recibos del [paquete académico de verificación](docs/fase_2_5.md).
 
+## Video de demostración
+
+[Video de demostración del PSet #4](https://youtu.be/9lrpJTnBM4g).
+
 ## Pruebas y entrega
 
 ### Reentrenamiento verificado en dos escenarios
